@@ -100,3 +100,11 @@ UCA mistake-bridge 1784427908106: 移项漏变号
 - status: open
 - confidence: 练习中
 - memory_id: `urn:dder:memory:evt-mistake-19f78310c0a`
+
+### [2026-07-19] 错题 {#urn:dder:memory:evt-2489af57640a}
+
+飞书路径冒烟：2026-07-19T10:30:25+08:00 移项漏变号
+
+- status: open
+- confidence: 练习中
+- memory_id: `urn:dder:memory:evt-2489af57640a`
