@@ -120,6 +120,7 @@ def main() -> None:
         action="store_true",
         help="Write wiki only (no memory_pipeline). Prefer mistake_pipeline.",
     )
+    parser.add_argument("--event-id", default="", help="Memory event id anchor")
     args = parser.parse_args()
 
     if args.intent == "mistake" and not args.direct:
@@ -132,7 +133,13 @@ def main() -> None:
             text=args.text,
         )
     elif args.intent == "mistake":
-        result = ingest_mistake(args.person, args.subject, args.text, args.actor)
+        result = ingest_mistake(
+            args.person,
+            args.subject,
+            args.text,
+            args.actor,
+            event_id=args.event_id or None,
+        )
     else:
         result = {"ok": False, "error": "unsupported intent"}
 

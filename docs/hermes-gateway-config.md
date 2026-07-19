@@ -1,32 +1,26 @@
-# Hermes Gateway 配置片段（WSL 内 ~/.hermes/config.yaml）
+# Hermes Gateway 配置片段（~/.hermes/config.yaml）
 
-飞书 F1 错题入库需要 Gateway 在 dder 工作区运行，并启用完整飞书工具集。
+飞书错题入库需要 Gateway 的 **terminal cwd = dder 根目录**，并加载 `dder-wiki` skill。
 
 ```yaml
 terminal:
-  cwd: /mnt/e/code/dder
-
-platform_toolsets:
-  feishu:
-    - hermes-feishu
+  cwd: /home/beta/code/dder   # 绝对路径；勿用 "."（会落在 hermes-agent 安装目录）
 ```
-
-同时在 `~/.hermes/.env` 建议设置：
 
 ```bash
-# 已弃用：请只用 config.yaml 的 terminal.cwd
-# MESSAGING_CWD=/mnt/e/code/dder
+# 安装 / 刷新 skill
+bash /home/beta/code/dder/scripts/install-hermes-dder-skill.sh
+
+# 改 config 后必须重启（不热加载）
+systemctl --user restart hermes-gateway.service
 ```
 
-修改 `~/.hermes/config.yaml` 后**重启 Gateway**（配置不会热加载）。
+错题用 **`scripts/mistake_pipeline.py`**（Memory → wiki；Forgejo 默认关）。
 
-错题入库须用 **`scripts/mistake_pipeline.py`**（一条命令：Forgejo Issue + wiki + events），勿只跑 `wiki_ingest.py`。
+建议先发 `/new` 清空旧会话，再发：`婵咪 数学 错题：…`
 
-建议先发 `/new` 清空旧会话（避免之前「找不到仓库」的上下文干扰），再发 F1 测试消息。
+本机无 Gateway 冒烟：
 
 ```bash
-# 前台运行时 Ctrl+C 停止，再：
-bash /mnt/e/code/dder/scripts/start-hermes-gateway.sh
+bash /home/beta/code/dder/scripts/run-feishu-path-smoke.sh
 ```
-
-验证 cwd：飞书发消息后，Gateway 日志或 Agent 回复中工作目录应为 dder。
