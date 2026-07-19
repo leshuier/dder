@@ -136,6 +136,7 @@ def main() -> None:
     parser.add_argument("--tags", default="", help="comma-separated")
     parser.add_argument("--simulation", action="store_true")
     parser.add_argument("--idempotency-key", default="")
+    parser.add_argument("--id", default="", help="Optional stable event id")
     parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args()
 
@@ -181,6 +182,7 @@ def main() -> None:
         tags=tags,
         simulation=args.simulation,
         idempotency_key=args.idempotency_key or None,
+        event_id=args.id or None,
     )
     print(json.dumps(result, ensure_ascii=False))
 

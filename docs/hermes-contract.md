@@ -55,10 +55,13 @@ python3 scripts/lint_wiki.py
 
 人名必须在 `registry/users.yaml` 的 `wiki_person` 或句首匹配婵咪/媛咪。
 
-## Memory SoT
+## 本地冒烟（无飞书 Gateway）
 
-- 文件：`memory/events.jsonl`
-- UCA Identity：`urn:uca:dder:identity:{users.id}`（如 `chanmi`）
+```bash
+bash scripts/install-hermes-dder-skill.sh
+bash scripts/run-feishu-path-smoke.sh
+python3 scripts/archive_memory_noise.py   # 归档 simulation / legacy-test
+```
 
 ## Forgejo Issue（可选）
 

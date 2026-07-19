@@ -84,3 +84,11 @@ pipeline委托测试-二次函数
 - status: open
 - confidence: 练习中
 - memory_id: `urn:dder:memory:evt-1b79c7d5d86e`
+
+### [2026-07-19] 错题 {#urn:dder:memory:evt-cf905bcb62a3}
+
+飞书路径冒烟：2026-07-19T10:16:29+08:00 移项漏变号
+
+- status: open
+- confidence: 练习中
+- memory_id: `urn:dder:memory:evt-cf905bcb62a3`
