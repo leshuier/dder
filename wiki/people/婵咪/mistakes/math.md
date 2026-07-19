@@ -124,3 +124,11 @@ skill-harden 验收：移项漏变号
 - status: open
 - confidence: 练习中
 - memory_id: `urn:dder:memory:evt-e0fae2241a93`
+
+### [2026-07-19] 错题 {#urn:dder:memory:evt-9a23b29108a9}
+
+飞书验收 11:02 移项漏变号
+
+- status: open
+- confidence: 练习中
+- memory_id: `urn:dder:memory:evt-9a23b29108a9`

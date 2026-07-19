@@ -166,3 +166,7 @@
 ## [2026-07-19] ingest | 婵咪 | 错题-移项漏变号
 - actor: hermes
 - 更新: wiki/people/婵咪/mistakes/math.md, wiki/log.md
+
+## [2026-07-19] ingest | 婵咪 | 错题-飞书验收 11:02 移项漏变号
+- actor: hermes
+- 更新: wiki/people/婵咪/mistakes/math.md, wiki/log.md
