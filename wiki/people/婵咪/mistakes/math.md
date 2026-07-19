@@ -109,21 +109,7 @@ UCA mistake-bridge 1784427908106: 移项漏变号
 - confidence: 练习中
 - memory_id: `urn:dder:memory:evt-2489af57640a`
 
-### [2026-07-19] 错题 {#urn:dder:memory:evt-936c103e9b78}
 
-?
-
-- status: open
-- confidence: 练习中
-- memory_id: `urn:dder:memory:evt-936c103e9b78`
-
-### [2026-07-19] 错题 {#urn:dder:memory:evt-e0fae2241a93}
-
-skill-harden 验收：移项漏变号
-
-- status: open
-- confidence: 练习中
-- memory_id: `urn:dder:memory:evt-e0fae2241a93`
 
 ### [2026-07-19] 错题 {#urn:dder:memory:evt-9a23b29108a9}
 
