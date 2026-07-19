@@ -14,3 +14,4 @@
 {"ts": "2026-07-19T02:30:26.155972+00:00", "actor": "hermes", "action": "ingest_mistake", "forgejo_issue": null, "files": ["wiki/people/婵咪/mistakes/math.md", "wiki/log.md", "memory/events.jsonl"], "summary": "婵咪 数学 飞书路径冒烟：2026-07-19T10:30:25+08:00 移项漏变号"}
 {"ts": "2026-07-19T02:38:22.990471+00:00", "actor": "hermes", "action": "ingest_mistake", "forgejo_issue": null, "files": ["wiki/people/婵咪/mistakes/math.md", "wiki/log.md", "memory/events.jsonl"], "summary": "婵咪 数学 ?"}
 {"ts": "2026-07-19T02:45:10.863225+00:00", "actor": "hermes", "action": "ingest_mistake", "forgejo_issue": null, "files": ["wiki/people/婵咪/mistakes/math.md", "wiki/log.md", "memory/events.jsonl"], "summary": "婵咪 数学 skill-harden 验收：移项漏变号"}
+{"ts": "2026-07-19T02:48:26.176057+00:00", "actor": "hermes", "action": "ingest_mistake", "forgejo_issue": null, "files": ["wiki/people/婵咪/mistakes/math.md", "wiki/log.md", "memory/events.jsonl"], "summary": "婵咪 数学 移项漏变号"}

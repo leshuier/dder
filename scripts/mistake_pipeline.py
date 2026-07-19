@@ -100,11 +100,18 @@ def _reject_placeholder_text(text: str) -> None:
         )
 
 
-def _already_in_wiki(person: str, subject: str, text: str) -> bool:
+def _already_exact_body_in_wiki(person: str, subject: str, text: str) -> bool:
+    """True only if a wiki body line equals text exactly (not a substring hit)."""
     path = _wiki_path(person, subject)
     if not path.exists():
         return False
-    return text.strip() in path.read_text(encoding="utf-8")
+    needle = text.strip()
+    return any(line.strip() == needle for line in path.read_text(encoding="utf-8").splitlines())
+
+
+def _duplicate_reply(*, wiki_path: str, memory_id: str | None = None) -> str:
+    mid = f"（{memory_id}）" if memory_id else ""
+    return f"这条之前已入库，未重复追加。wiki: {wiki_path}{mid}"
 
 
 def _run_py(script: str, args: list[str]) -> dict:
@@ -140,7 +147,7 @@ def run_pipeline(
 ) -> dict:
     load_env()
     from registry_users import person_id_for_wiki_name
-    from memory_event import append_event
+    from memory_event import append_event, find_by_idempotency
     from wiki_ingest import ingest_mistake
 
     person = person.strip()
@@ -157,7 +164,26 @@ def run_pipeline(
     if not person_id:
         raise SystemExit(f"unknown person (not in registry): {person}")
 
-    if skip_if_exists and _already_in_wiki(person, subject, text):
+    idem = _idempotency_key(person_id, subj_file, text)
+    existing = find_by_idempotency(idem)
+    if skip_if_exists and existing:
+        return {
+            "ok": True,
+            "duplicate": True,
+            "person": person,
+            "person_id": person_id,
+            "subject": subject,
+            "wiki": wiki_path,
+            "memory_id": existing.get("id"),
+            "forgejo_issue": existing.get("forgejo_issue"),
+            "forgejo_url": None,
+            "reply": _duplicate_reply(
+                wiki_path=wiki_path, memory_id=existing.get("id")
+            ),
+            "memory": existing,
+        }
+
+    if skip_if_exists and _already_exact_body_in_wiki(person, subject, text):
         return {
             "ok": True,
             "duplicate": True,
@@ -167,10 +193,9 @@ def run_pipeline(
             "wiki": wiki_path,
             "forgejo_issue": None,
             "forgejo_url": None,
-            "reply": f"已入库，未重复追加。wiki: {wiki_path}",
+            "reply": _duplicate_reply(wiki_path=wiki_path),
         }
 
-    idem = _idempotency_key(person_id, subj_file, text)
     memory = append_event(
         person_id=person_id,
         kind="mistake",
@@ -180,6 +205,23 @@ def run_pipeline(
         wiki_paths=[wiki_path],
         idempotency_key=idem,
     )
+    if memory.get("duplicate"):
+        event = memory["event"]
+        return {
+            "ok": True,
+            "duplicate": True,
+            "person": person,
+            "person_id": person_id,
+            "subject": subject,
+            "wiki": wiki_path,
+            "memory_id": event.get("id"),
+            "forgejo_issue": event.get("forgejo_issue"),
+            "forgejo_url": None,
+            "reply": _duplicate_reply(
+                wiki_path=wiki_path, memory_id=event.get("id")
+            ),
+            "memory": event,
+        }
     event = memory["event"]
     event_id = event["id"]
 
