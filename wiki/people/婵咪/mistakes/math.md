@@ -92,3 +92,11 @@ pipeline委托测试-二次函数
 - status: open
 - confidence: 练习中
 - memory_id: `urn:dder:memory:evt-cf905bcb62a3`
+
+### [2026-07-19] 错题 {#urn:dder:memory:evt-mistake-19f78310c0a}
+
+UCA mistake-bridge 1784427908106: 移项漏变号
+
+- status: open
+- confidence: 练习中
+- memory_id: `urn:dder:memory:evt-mistake-19f78310c0a`
