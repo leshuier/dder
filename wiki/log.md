@@ -138,3 +138,7 @@
 ## [2026-07-11] ingest | 图片 | 飞书单词背诵截图
 - actor: hermes
 - 更新: wiki/domains/01-school/assets/english-vocab-2026-07-11-1.jpg, wiki/domains/01-school/assets/english-vocab-2026-07-11-2.jpg
+
+## [2026-07-19] ingest | 婵咪 | 错题-合理性改造验收：移项漏变号
+- actor: hermes
+- 更新: wiki/people/婵咪/mistakes/math.md, wiki/log.md

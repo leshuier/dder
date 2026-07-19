@@ -1,19 +1,21 @@
 # Wiki Schema — 成长知识库维护指南
 
 > Agent 执行 Ingest / Query / Lint 时，**以本文档为准**。  
-> 项目根：`E:\code\dder`
+> 项目根：`$DDER_ROOT`（例 `/home/beta/code/dder`）。  
+> Memory vs Knowledge：[docs/ADR-001-memory-vs-knowledge.md](../docs/ADR-001-memory-vs-knowledge.md)
 
 ---
 
-## 一、三层架构 + 编排
+## 一、三层真相 + 编排
 
 | 层 | 路径 | 谁写 | 说明 |
 |---|---|---|---|
+| **Memory** | `memory/events.jsonl` | Agent / CLI | **追加式成长事件 SoT**（错题等） |
 | **Raw** | `raw/` | 人类 / 扫描脚本 | 外部资料只读引用 + catalog |
-| **Wiki** | `wiki/` | Agent / Hermes CLI | 结构化知识、画像、错题 |
+| **Wiki** | `wiki/` | Agent / Hermes CLI | Knowledge 合成：画像、错题汇总页、概念 |
 | **Schema** | `schema/` | 人类 + Agent | 本文件 + `AGENTS.md` |
-| **Work** | **Forgejo**（内网） | 人类 + Hermes | Issue/Milestone — **工作真相源** |
-| **编排** | **Hermes**（`E:\code\hermes`） | 进程 | 飞书、Forgejo API、dder CLI |
+| **Work（可选）** | Forgejo | 人类 + Hermes | Issue/Milestone — **非**记忆 SoT |
+| **编排** | Hermes（`~/.hermes`） | 进程 | 飞书、可选 Forgejo、dder CLI |
 
 详见 `docs/方案-总览.md`、`docs/hermes-contract.md`。
 
@@ -22,39 +24,23 @@
 ## 二、目录结构
 
 ```
-E:\code\dder\
+$DDER_ROOT/
+├── memory/
+│   └── events.jsonl             # Memory SoT
 ├── raw/
-│   ├── sources.manifest.json    # 三处资料源 + 出版社规则
+│   ├── sources.manifest.json
 │   └── catalog/
-│       ├── textbooks.json
-│       └── supplementary.json
-├── registry/                    # 主体：飞书 ↔ Forgejo ↔ wiki person
+├── registry/
 │   ├── users.yaml
 │   └── groups.yaml
-├── deploy/forgejo/              # 内网 Issue 看板
-├── docs/方案-总览.md
-│   ├── index.md                 # 内容索引（每次 ingest 必更新）
-│   ├── log.md                   # 追加式日志
-│   ├── overview.md              # 全局概览
-│   ├── people/                  # 【双人个人区】
-│   │   ├── README.md
-│   │   ├── 婵咪/
-│   │   │   ├── portrait/        # 画像
-│   │   │   ├── mistakes/        # 错题（唯一路径）
-│   │   │   └── achievements.md
-│   │   └── 媛咪/
-│   ├── domains/
-│   │   ├── 01-school/           # 【共享学校域】
-│   │   │   ├── sources/         # 资料摘要（名著、单元、讲义）
-│   │   │   ├── concepts/        # 知识点
-│   │   │   ├── summaries/       # 周复盘、月报
-│   │   │   ├── reading/         # 名著 Wiki 摘要页
-│   │   │   ├── subjects/        # 分科导航
-│   │   │   └── textbooks-catalog.md
-│   │   └── 02-health … 09-meta/
-│   ├── projects/
-│   ├── queries/
-│   └── _archive/                # 已停用（微信 demo 等）
+├── deploy/forgejo/              # 可选 Issue 看板
+├── docs/ADR-001-memory-vs-knowledge.md
+├── wiki/
+│   ├── index.md
+│   ├── log.md
+│   ├── people/{婵咪|媛咪}/mistakes/   # 错题合成页（由 Memory 驱动）
+│   ├── domains/01-school/ …
+│   └── events.jsonl             # ops audit（非 Memory SoT）
 └── scripts/
 ```
 
@@ -68,7 +54,19 @@ E:\code\dder\
 | 个人 | `people/{婵咪\|媛咪}/` | **必填** `person` frontmatter |
 | 指令 | 句首写名字 | `婵咪 错题：…`；共享用 `/shared` |
 
-**错题唯一路径：** `people/{名字}/mistakes/`（禁止写入 `domains/01-school/mistakes/`）
+**错题唯一路径：** Memory 事件（`kind=mistake`）+ 合成页 `people/{名字}/mistakes/`（禁止写入 `domains/01-school/mistakes/`）
+
+---
+
+## 二点五、Memory 事件（SoT）
+
+追加到 `memory/events.jsonl`，字段见 `scripts/memory_event.py` / ADR-001。最小示例：
+
+```json
+{"id":"urn:dder:memory:evt-…","ts":"…","person_id":"chanmi","kind":"mistake","subject":"math","summary":"…","status":"open","wiki_paths":["wiki/people/婵咪/mistakes/math.md"],"actor":"hermes"}
+```
+
+错题 Ingest：**先** `memory_event.append`，**再** 更新合成页（标题锚点含 `id`），可选 Forgejo。
 
 ---
 

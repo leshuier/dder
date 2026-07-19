@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
-"""Basic wiki health checks for dder growth wiki."""
+"""Basic wiki + Memory health checks for dder growth wiki."""
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS = ROOT / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+
+from memory_event import EVENTS, KINDS, load_events, validate_event  # noqa: E402
+from registry_users import known_person_ids  # noqa: E402
+
 WIKI = ROOT / "wiki"
 INDEX = WIKI / "index.md"
 ARCHIVE = WIKI / "_archive"
 DEPRECATED_MISTAKES = WIKI / "domains" / "01-school" / "mistakes"
+MEMORY_README = ROOT / "memory" / "README.md"
 
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
-WIKILINK_RE = re.compile(r"\[\[([^\]]+)\]\]")
 
 
 def collect_md_files() -> list[Path]:
@@ -24,6 +31,43 @@ def collect_md_files() -> list[Path]:
             continue
         files.append(p)
     return files
+
+
+def lint_memory() -> list[str]:
+    issues: list[str] = []
+    if not EVENTS.exists():
+        issues.append("missing memory/events.jsonl (run migrate_memory_events.py or ingest)")
+        return issues
+
+    person_ids = known_person_ids()
+    for i, row in enumerate(load_events(), start=1):
+        for err in validate_event(row):
+            issues.append(f"memory/events.jsonl L{i}: {err}")
+        if row.get("person_id") not in person_ids:
+            issues.append(
+                f"memory/events.jsonl L{i}: unknown person_id {row.get('person_id')}"
+            )
+        if row.get("kind") == "mistake":
+            paths = row.get("wiki_paths") or []
+            if not paths:
+                issues.append(f"memory/events.jsonl L{i}: mistake missing wiki_paths")
+            else:
+                for rel in paths:
+                    if not (ROOT / rel).exists():
+                        issues.append(
+                            f"memory/events.jsonl L{i}: wiki_path missing on disk: {rel}"
+                        )
+            event_id = row.get("id")
+            tags = row.get("tags") or []
+            if event_id and paths:
+                wiki = ROOT / paths[0]
+                if wiki.exists() and event_id not in wiki.read_text(encoding="utf-8"):
+                    # migrated / ops-audit rows may lack anchors until re-synth
+                    if "legacy-migrated" not in tags and "legacy-ops-audit" not in tags:
+                        issues.append(
+                            f"memory/events.jsonl L{i}: event id not found in {paths[0]}"
+                        )
+    return issues
 
 
 def main() -> int:
@@ -51,8 +95,13 @@ def main() -> int:
             target = m.group(1).split("#")[0]
             if not target or target.startswith(("http", "file:", "../")):
                 continue
+            # optional media under assets/ may be local-only
+            if "/assets/" in target or target.startswith("./assets/"):
+                continue
             if target not in rel_paths and not (WIKI / target).exists():
                 issues.append(f"Broken link in {rel}: {target}")
+
+    issues.extend(lint_memory())
 
     if issues:
         print("lint_wiki: issues found\n")
@@ -60,7 +109,10 @@ def main() -> int:
             print(f"  - {i}")
         return 1
 
-    print(f"lint_wiki: OK ({len(md_files)} pages checked)")
+    n_events = len(load_events()) if EVENTS.exists() else 0
+    print(
+        f"lint_wiki: OK ({len(md_files)} pages, {n_events} memory events, kinds={sorted(KINDS)})"
+    )
     return 0
 
 
