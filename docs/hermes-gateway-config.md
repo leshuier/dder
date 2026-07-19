@@ -17,7 +17,8 @@ systemctl --user restart hermes-gateway.service
 
 错题用 **`scripts/mistake_pipeline.py`**（Memory → wiki；Forgejo 默认关）。
 
-建议先发 `/new` 清空旧会话，再发：`婵咪 数学 错题：…`
+建议先发 `/new` 清空旧会话，再发：`婵咪 数学 错题：移项漏变号`  
+（「错题：」后必须有摘要；Agent 会自己跑 pipeline，无需你执行脚本。）
 
 本机无 Gateway 冒烟：
 

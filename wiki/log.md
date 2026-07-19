@@ -154,3 +154,11 @@
 ## [2026-07-19] ingest | 婵咪 | 错题-飞书路径冒烟：2026-07-19T10:30:25+08:00 移项漏变号
 - actor: hermes
 - 更新: wiki/people/婵咪/mistakes/math.md, wiki/log.md
+
+## [2026-07-19] ingest | 婵咪 | 错题-?
+- actor: hermes
+- 更新: wiki/people/婵咪/mistakes/math.md, wiki/log.md
+
+## [2026-07-19] ingest | 婵咪 | 错题-skill-harden 验收：移项漏变号
+- actor: hermes
+- 更新: wiki/people/婵咪/mistakes/math.md, wiki/log.md

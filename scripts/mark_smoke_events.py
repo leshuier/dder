@@ -23,10 +23,12 @@ SMOKE_HINTS = (
 
 
 def is_smoke(row: dict) -> bool:
-    summary = row.get("summary") or ""
+    summary = (row.get("summary") or "").strip()
     tags = row.get("tags") or []
     if "legacy-test" in tags or row.get("simulation") is True:
         return False  # already noise
+    if summary in {"?", "？"}:
+        return True
     return any(h in summary for h in SMOKE_HINTS)
 
 

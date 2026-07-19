@@ -69,6 +69,37 @@ def _wiki_path(person: str, subject: str) -> Path:
     return ROOT / _wiki_rel(person, subject)
 
 
+_PLACEHOLDER_TEXT = frozenset(
+    {
+        "",
+        "?",
+        "？",
+        ".",
+        "..",
+        "...",
+        "…",
+        "错题",
+        "正文",
+        "摘要",
+        "todo",
+        "tbd",
+        "n/a",
+        "na",
+        "none",
+        "null",
+    }
+)
+
+
+def _reject_placeholder_text(text: str) -> None:
+    cleaned = re.sub(r"\s+", " ", (text or "").strip())
+    if cleaned.lower() in _PLACEHOLDER_TEXT or len(cleaned) < 2:
+        raise SystemExit(
+            "refuse placeholder --text; need a real mistake summary "
+            f"(got {text!r})"
+        )
+
+
 def _already_in_wiki(person: str, subject: str, text: str) -> bool:
     path = _wiki_path(person, subject)
     if not path.exists():
@@ -115,6 +146,7 @@ def run_pipeline(
     person = person.strip()
     subject = subject.strip() or "数学"
     text = text.strip()
+    _reject_placeholder_text(text)
     summary = re.sub(r"\s+", " ", text)[:40]
     subj_file = SUBJECT_FILE.get(subject, subject)
     if subj_file not in SUBJECT_FILE.values():

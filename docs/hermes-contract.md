@@ -55,6 +55,9 @@ python3 scripts/lint_wiki.py
 
 人名必须在 `registry/users.yaml` 的 `wiki_person` 或句首匹配婵咪/媛咪。
 
+Agent **自己**跑 `mistake_pipeline.py`，勿让用户执行命令。  
+`--text` 禁止占位（`?` / `…` / 空）；正文为空时只追问一次摘要。
+
 ## 本地冒烟（无飞书 Gateway）
 
 ```bash
