@@ -48,6 +48,11 @@ else
   echo "skip UCA joint (UCA_ROOT missing): $UCA_ROOT"
 fi
 
+echo "== cleanup/4 eng-smoke → simulation + archive =="
+# Keep Memory SoT clean; wiki anchors from smoke remain as Knowledge traces.
+python3 scripts/mark_smoke_events.py --and-archive
+python3 scripts/lint_wiki.py
+
 echo
-echo "Feishu-path local smoke OK (memory_id=$MEMORY_ID)"
+echo "Feishu-path local smoke OK (memory_id=$MEMORY_ID, archived as eng-smoke)"
 echo "Real Feishu: Hermes Gateway cwd=\$DDER_ROOT + skill dder-wiki; same CLI as step 2."
