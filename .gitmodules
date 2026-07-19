@@ -1,0 +1,3 @@
+[submodule "playground/dder-games"]
+	path = playground/dder-games
+	url = git@github.com:leshuier/dder-games.git
