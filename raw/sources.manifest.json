@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "updated": "2026-07-10",
+  "description": "外部原始资料路径（只读引用，不复制内容）",
+  "sources": [
+    {
+      "id": "china-textbook-junior",
+      "label": "初中教材库 ChinaTextbook",
+      "path": "E:\\code\\ubuntu-dd\\ChinaTextbook\\初中",
+      "role": "textbook",
+      "priority": {
+        "default_publisher": "人教版-人民教育出版社",
+        "english_publisher": "外研版-new"
+      },
+      "notes": "主教材源；英语以外研版-new为准，其余科目人教版"
+    },
+    {
+      "id": "diandou",
+      "label": "点豆资料",
+      "path": "E:\\code\\点豆资料",
+      "role": "supplementary",
+      "notes": "学校与学科补充资料、成绩等"
+    },
+    {
+      "id": "data-home",
+      "label": "D盘个人资料",
+      "path": "D:\\data",
+      "role": "reading-guides",
+      "notes": "名著沉浸式导读、value、ai_models 等"
+    }
+  ],
+  "publisher_rules": {
+    "语文": "统编版-人民教育出版社",
+    "数学": "人教版-人民教育出版社",
+    "英语": "外研版-new",
+    "物理": "人教版-人民教育出版社",
+    "化学": "人教版-人民教育出版社",
+    "生物学": "人教版-人民教育出版社",
+    "历史": "统编版-人民教育出版社",
+    "地理": "人教版-人民教育出版社",
+    "道德与法治": "统编版-人民教育出版社",
+    "音乐": "人教版（五线谱）-人民教育出版社",
+    "美术": "人教版-人民教育出版社",
+    "体育与健康": "人教版-人民教育出版社"
+  }
+}

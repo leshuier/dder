@@ -1,0 +1,7 @@
+{
+  "wechat_data_dir": "C:\\Users\\shich\\Documents\\xwechat_files\\wxid_9si8o3e8yf2p22_ff30",
+  "db_storage": "C:\\Users\\shich\\Documents\\xwechat_files\\wxid_9si8o3e8yf2p22_ff30\\db_storage",
+  "raw_exports_dir": "E:\\code\\dder\\raw\\exports",
+  "wiki_dir": "E:\\code\\dder\\wiki",
+  "export_tool_notes": "使用 wechat-decrypt 等工具导出后，将 JSON 放入 raw_exports_dir/YYYY-MM-DD/{talker_id}/"
+}

@@ -1,0 +1,38 @@
+# 家庭主体注册表
+# Hermes 用 channels.feishu_open_id 解析发件人；Forgejo 用 forgejo_username 指派
+
+users:
+  - id: chanmi
+    display_name: 婵咪
+    wiki_person: 婵咪
+    forgejo_username: chanmi
+    roles: [student]
+    channels:
+      feishu_open_id: ""  # 飞书绑定后填写
+    visibility_default: private
+
+  - id: yuanmi
+    display_name: 媛咪
+    wiki_person: 媛咪
+    forgejo_username: yuanmi
+    roles: [student]
+    channels:
+      feishu_open_id: ""
+    visibility_default: private
+
+  - id: parent
+    display_name: 家长
+    wiki_person: null
+    forgejo_username: parent
+    roles: [parent, admin]
+    channels:
+      feishu_open_id: "ou_9d12231c05b8001218331736caac5d6d"
+    visibility_default: family
+
+  - id: hermes-agent
+    display_name: Hermes
+    wiki_person: null
+    forgejo_username: hermes
+    roles: [agent, bot]
+    channels: {}
+    visibility_default: system

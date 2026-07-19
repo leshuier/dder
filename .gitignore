@@ -1,0 +1,31 @@
+# 原始微信导出（含隐私，勿提交）
+raw/exports/**/*
+!raw/exports/.gitkeep
+
+# 点豆成绩等隐私图片
+raw/external/**
+
+# 本地配置
+scripts/config.json
+
+# Forgejo 凭据（勿提交）
+deploy/forgejo/.credentials.env
+deploy/forgejo/backups/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Obsidian（可选，按需取消注释）
+# .obsidian/
+
+# 内嵌 git 仓库
+playground/dder-games/

@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>单词大冒险 · Day 5-6</title>
+  <style>
+    :root {
+      --bg: #f0f4ff;
+      --card: #fff;
+      --text: #1a2332;
+      --muted: #5c6b7e;
+      --accent: #4f46e5;
+      --accent-soft: #e0e7ff;
+      --good: #059669;
+      --good-soft: #d1fae5;
+      --warn: #f59e0b;
+      --warn-soft: #fef3c7;
+      --gold: #fbbf24;
+      --shadow: 0 12px 40px rgba(79, 70, 229, 0.1);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(165deg, #dbeafe 0%, var(--bg) 40%, #fdf4ff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 36px;
+      overflow-x: hidden;
+    }
+    .wrap { max-width: 520px; margin: 0 auto; position: relative; }
+    .float-emoji {
+      position: fixed; font-size: 1.4rem; opacity: .15;
+      pointer-events: none; animation: drift 8s ease-in-out infinite;
+    }
+    .float-emoji:nth-child(1) { top: 8%; left: 6%; animation-delay: 0s; }
+    .float-emoji:nth-child(2) { top: 20%; right: 8%; animation-delay: 2s; }
+    .float-emoji:nth-child(3) { bottom: 25%; left: 10%; animation-delay: 4s; }
+    @keyframes drift {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(8deg); }
+    }
+    header { text-align: center; margin-bottom: 14px; }
+    header h1 {
+      font-size: 1.45rem; font-weight: 800;
+      background: linear-gradient(120deg, #4f46e5, #7c3aed);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header p { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+    .buddy-bar {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--card); border-radius: 18px;
+      padding: 12px 14px; margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .buddy { font-size: 2.4rem; line-height: 1; transition: transform .3s; }
+    .buddy.bounce { animation: buddyBounce .5s ease; }
+    @keyframes buddyBounce {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.25) rotate(-8deg); }
+      70% { transform: scale(1.1) rotate(5deg); }
+    }
+    .buddy-info { flex: 1; min-width: 0; }
+    .buddy-info .line1 {
+      font-weight: 700; font-size: 0.92rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .buddy-info .line2 { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .xp-pill {
+      text-align: right; flex-shrink: 0;
+    }
+    .xp-pill b { display: block; color: var(--accent); font-size: 1.1rem; }
+    .xp-pill span { font-size: 0.7rem; color: var(--muted); }
+    .combo {
+      display: none; text-align: center; margin-bottom: 10px;
+      font-weight: 800; font-size: 1rem; color: #ea580c;
+      animation: comboPop .35s ease;
+    }
+    .combo.show { display: block; }
+    @keyframes comboPop {
+      from { transform: scale(.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 8px; margin-bottom: 12px;
+    }
+    .stat {
+      background: var(--card); border-radius: 14px;
+      padding: 10px 6px; text-align: center; box-shadow: var(--shadow);
+    }
+    .stat b { display: block; font-size: 1.3rem; color: var(--accent); }
+    .stat span { font-size: 0.72rem; color: var(--muted); }
+    .progress-wrap { margin-bottom: 12px; }
+    .progress-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.75rem; color: var(--muted); margin-bottom: 4px;
+    }
+    .progress-bar {
+      height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden;
+    }
+    .progress-bar i {
+      display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #a78bfa, #fbbf24);
+      border-radius: 99px; transition: width .35s ease;
+    }
+    .modes { display: flex; gap: 8px; margin-bottom: 12px; }
+    .mode-btn {
+      flex: 1; border: none; padding: 10px; border-radius: 12px;
+      background: var(--card); color: var(--muted); font-weight: 600;
+      cursor: pointer; box-shadow: var(--shadow); transition: .15s;
+    }
+    .mode-btn.active { background: var(--accent-soft); color: var(--accent); }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      justify-content: center; margin-bottom: 14px;
+    }
+    .chip {
+      border: none; background: var(--card); color: var(--muted);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.82rem;
+      cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.05);
+      transition: .15s;
+    }
+    .chip.active { background: var(--accent); color: #fff; transform: scale(1.05); }
+    .toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-80px);
+      background: #1e1b4b; color: #fff; padding: 10px 18px;
+      border-radius: 999px; font-size: 0.9rem; font-weight: 600;
+      z-index: 100; opacity: 0; transition: .35s ease; pointer-events: none;
+      white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .card-area { perspective: 1200px; margin-bottom: 16px; }
+    .card {
+      position: relative; min-height: 270px;
+      transform-style: preserve-3d;
+      transition: transform .45s cubic-bezier(.4,.2,.2,1);
+      cursor: pointer;
+    }
+    .card.flipped { transform: rotateY(180deg); }
+    .card.shake { animation: shake .4s ease; }
+    .card.pop { animation: pop .35s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0) rotateY(var(--ry, 0deg)); }
+      20% { transform: translateX(-8px) rotateY(var(--ry, 0deg)); }
+      40% { transform: translateX(8px) rotateY(var(--ry, 0deg)); }
+      60% { transform: translateX(-5px) rotateY(var(--ry, 0deg)); }
+    }
+    @keyframes pop {
+      0% { transform: scale(1) rotateY(var(--ry, 0deg)); }
+      50% { transform: scale(1.04) rotateY(var(--ry, 0deg)); }
+      100% { transform: scale(1) rotateY(var(--ry, 0deg)); }
+    }
+    .face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      background: var(--card); border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 20px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      border: 2px solid transparent;
+    }
+    .face.front { border-color: #e0e7ff; }
+    .face.back { transform: rotateY(180deg); border-color: #d1fae5; }
+    .group-badge {
+      position: absolute; top: 14px; right: 14px;
+      font-size: 0.72rem; padding: 4px 10px;
+      border-radius: 999px; background: var(--accent-soft);
+      color: var(--accent); font-weight: 600;
+    }
+    .word {
+      font-size: clamp(1.8rem, 7vw, 2.5rem);
+      font-weight: 800; color: var(--accent); line-height: 1.2;
+    }
+    .phonetic { color: var(--muted); margin-top: 8px; font-size: 0.95rem; }
+    .meaning { font-size: 1.1rem; line-height: 1.6; margin-top: 10px; }
+    .hint { margin-top: auto; padding-top: 16px; font-size: 0.78rem; color: var(--muted); }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      border: none; padding: 15px; border-radius: 14px;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      transition: transform .1s;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn.bad { background: var(--warn-soft); color: #b45309; }
+    .btn.good { background: var(--good-soft); color: var(--good); }
+    .btn.ghost {
+      grid-column: 1 / -1; background: var(--card);
+      color: var(--muted); box-shadow: var(--shadow);
+    }
+    .done-box {
+      display: none; text-align: center; background: var(--card);
+      border-radius: var(--radius); padding: 28px 18px; box-shadow: var(--shadow);
+    }
+    .done-box.show { display: block; animation: fadeUp .4s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-area.hide, .actions.hide { display: none; }
+    .stars { font-size: 2rem; letter-spacing: 6px; margin: 12px 0; }
+    .story {
+      margin-top: 18px; background: rgba(255,255,255,.7);
+      border-radius: var(--radius); padding: 14px 16px;
+      font-size: 0.84rem; line-height: 1.55; color: var(--muted);
+      border: 1px dashed #c7d2fe;
+    }
+    .particle {
+      position: fixed; pointer-events: none; z-index: 99;
+      font-size: 1.2rem; animation: particleFly .8s ease forwards;
+    }
+    @keyframes particleFly {
+      0% { opacity: 1; transform: translate(0,0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.3); }
+    }
+    .play-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 6px; margin-bottom: 12px;
+    }
+    .play-tab {
+      border: none; padding: 9px 4px; border-radius: 12px;
+      background: var(--card); color: var(--muted); font-weight: 700;
+      font-size: 0.72rem; cursor: pointer; box-shadow: var(--shadow);
+      transition: .15s;
+    }
+    .play-tab.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff; transform: translateY(-1px);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .game-box {
+      background: var(--card); border-radius: var(--radius);
+      padding: 18px 14px; box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+    .game-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; gap: 8px;
+    }
+    .game-head h3 { font-size: 0.95rem; font-weight: 800; }
+    .game-head .sub { font-size: 0.75rem; color: var(--muted); }
+    .timer-ring {
+      font-size: 1.35rem; font-weight: 800; color: var(--accent);
+      min-width: 3.2rem; text-align: right;
+    }
+    .timer-ring.urgent { color: #dc2626; animation: pulse .6s ease infinite; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .memory-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .mem-card {
+      aspect-ratio: 1; border: none; border-radius: 14px;
+      background: linear-gradient(145deg, #e0e7ff, #c7d2fe);
+      color: var(--accent); font-weight: 700; font-size: 0.78rem;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(79,70,229,.12);
+      transition: transform .15s, background .2s;
+      padding: 8px; line-height: 1.25;
+      word-break: break-word;
+    }
+    .mem-card:active { transform: scale(0.96); }
+    .mem-card.open {
+      background: #fff; border: 2px solid var(--accent-soft);
+      color: var(--text);
+    }
+    .mem-card.matched {
+      background: var(--good-soft); color: var(--good);
+      pointer-events: none; opacity: .85;
+    }
+    .mem-card.back-face { color: transparent; }
+    .quiz-word {
+      text-align: center; margin: 8px 0 14px;
+    }
+    .quiz-word .word { font-size: 2rem; }
+    .quiz-options {
+      display: grid; gap: 8px;
+    }
+    .quiz-opt {
+      border: 2px solid #e2e8f0; background: #fff;
+      border-radius: 12px; padding: 12px 14px; text-align: left;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      transition: .15s;
+    }
+    .quiz-opt:hover { border-color: var(--accent-soft); }
+    .quiz-opt.correct { border-color: var(--good); background: var(--good-soft); }
+    .quiz-opt.wrong { border-color: #fca5a5; background: #fef2f2; }
+    .spell-prompt {
+      text-align: center; font-size: 1.15rem; line-height: 1.5;
+      margin-bottom: 14px; font-weight: 600;
+    }
+    .spell-input {
+      width: 100%; border: 2px solid #e2e8f0; border-radius: 12px;
+      padding: 14px 16px; font-size: 1.1rem; font-weight: 700;
+      text-align: center; outline: none; margin-bottom: 10px;
+    }
+    .spell-input:focus { border-color: var(--accent); }
+    .spell-input.ok { border-color: var(--good); background: var(--good-soft); }
+    .spell-input.bad { border-color: #f59e0b; background: var(--warn-soft); }
+    .game-actions { display: grid; gap: 8px; margin-top: 12px; }
+    .game-actions .btn { width: 100%; }
+    .game-result {
+      display: none; text-align: center; padding: 8px 0 4px;
+    }
+    .game-result.show { display: block; animation: fadeUp .35s ease; }
+    .game-result .big { font-size: 2.4rem; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="float-emoji">✈️</div>
+  <div class="float-emoji">🗺️</div>
+  <div class="float-emoji">🎒</div>
+
+  <div class="toast" id="toast"></div>
+  <div class="wrap">
+    <header>
+      <h1>单词大冒险</h1>
+      <p>Day 5 旅游 · Day 6 节日 · 闪卡 + 小游戏练单词</p>
+    </header>
+
+    <div class="play-tabs" id="playTabs">
+      <button class="play-tab active" data-play="flash">📇 闪卡</button>
+      <button class="play-tab" data-play="match">🃏 翻牌</button>
+      <button class="play-tab" data-play="quiz">⏱️ 闯关</button>
+      <button class="play-tab" data-play="spell">⌨️ 拼写</button>
+    </div>
+
+    <div class="buddy-bar">
+      <div class="buddy" id="buddy">🧳</div>
+      <div class="buddy-info">
+        <div class="line1" id="buddyMsg">出发吧，小探险家！</div>
+        <div class="line2" id="buddySub">Lv.1 新手游客</div>
+      </div>
+      <div class="xp-pill">
+        <b id="xpTotal">0</b>
+        <span>累计 XP</span>
+      </div>
+    </div>
+
+    <div class="combo" id="combo"></div>
+
+    <div class="stats">
+      <div class="stat"><b id="s-total">0</b><span id="l-total">本轮</span></div>
+      <div class="stat"><b id="s-good">0</b><span id="l-good">征服</span></div>
+      <div class="stat"><b id="s-left">0</b><span id="l-left">待挑战</span></div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>冒险进度</span>
+        <span id="progPct">0%</span>
+      </div>
+      <div class="progress-bar"><i id="prog"></i></div>
+    </div>
+
+    <div class="toolbar" id="groups"></div>
+
+    <div class="panel active" id="panelFlash">
+    <div class="modes">
+      <button class="mode-btn active" data-mode="en2zh">英 → 中</button>
+      <button class="mode-btn" data-mode="zh2en">中 → 英</button>
+    </div>
+
+    <div class="card-area" id="cardArea">
+      <div class="card" id="card">
+        <div class="face front">
+          <span class="group-badge" id="groupBadge">✈️ 出行</span>
+          <div class="word" id="frontText">ready</div>
+          <div class="phonetic" id="phonetic"></div>
+          <div class="hint">点击或按 空格 翻牌 ✨</div>
+        </div>
+        <div class="face back">
+          <div class="meaning" id="backText"></div>
+          <div class="phonetic" id="phonetic2"></div>
+          <div class="hint">← 再想想 · 记住了 →</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions" id="actions">
+      <button class="btn bad" id="btnBad">😅 再想想</button>
+      <button class="btn good" id="btnGood">🎉 记住了！</button>
+      <button class="btn ghost" id="btnRestart">🔄 重新冒险</button>
+    </div>
+
+    <div class="done-box" id="doneBox">
+      <div style="font-size:3rem" id="doneEmoji">🏆</div>
+      <h2 id="doneTitle">冒险完成！</h2>
+      <div class="stars" id="stars">⭐⭐⭐</div>
+      <p id="doneMsg" style="margin:8px 0;color:var(--muted);font-size:0.9rem"></p>
+      <p id="doneXp" style="color:var(--accent);font-weight:700;margin-bottom:12px"></p>
+      <button class="btn good" id="btnAgain" style="width:100%">🔁 再战不熟词</button>
+      <button class="btn ghost" id="btnAll" style="width:100%;margin-top:8px">🌍 复习全部</button>
+    </div>
+    </div>
+
+    <div class="panel" id="panelMatch">
+      <div class="game-box">
+        <div class="game-head">
+          <div>
+            <h3>🃏 翻牌配对</h3>
+            <div class="sub">翻开英文和中文，配成一对</div>
+          </div>
+          <div class="sub" id="matchMeta">步数 0</div>
+        </div>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <div class="game-result" id="matchResult">
+          <div class="big">🎊</div>
+          <p id="matchResultMsg" style="font-weight:700;margin-bottom:4px"></p>
+          <p id="matchResultXp" style="color:var(--accent);font-size:0.88rem"></p>
+        </div>
+        <div class="game-actions">
+          <button class="btn good" id="btnMatchRestart">🔁 再来一局</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panelQuiz">
+      <div class="game-box">
+        <div class="game-head">
+          <div>
+            <h3>⏱️ 60 秒闯关</h3>
+            <div class="sub">看英文，点正确中文</div>
+          </div>
+          <div class="timer-ring" id="quizTimer">60</div>
+        </div>
+        <div class="quiz-word" id="quizArea">
+          <div class="word" id="quizWord">ready</div>
+          <div class="phonetic" id="quizPhonetic"></div>
+        </div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="game-result" id="quizResult">
+          <div class="big" id="quizResultEmoji">🏅</div>
+          <p id="quizResultMsg" style="font-weight:700;margin-bottom:4px"></p>
+          <p id="quizResultXp" style="color:var(--accent);font-size:0.88rem"></p>
+        </div>
+        <div class="game-actions">
+          <button class="btn good" id="btnQuizStart">🚀 开始闯关</button>
+          <button class="btn ghost" id="btnQuizAgain" style="display:none">🔁 再战</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panelSpell">
+      <div class="game-box">
+        <div class="game-head">
+          <div>
+            <h3>⌨️ 拼写挑战</h3>
+            <div class="sub">看中文，打出英文单词</div>
+          </div>
+          <div class="sub" id="spellMeta">0 / 10</div>
+        </div>
+        <div class="spell-prompt" id="spellPrompt">点击开始</div>
+        <input class="spell-input" id="spellInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入英文…" disabled />
+        <div class="game-result" id="spellResult">
+          <div class="big" id="spellResultEmoji">✍️</div>
+          <p id="spellResultMsg" style="font-weight:700;margin-bottom:4px"></p>
+          <p id="spellResultXp" style="color:var(--accent);font-size:0.88rem"></p>
+        </div>
+        <div class="game-actions">
+          <button class="btn good" id="btnSpellStart">🚀 开始拼写</button>
+          <button class="btn ghost" id="btnSpellHint" style="display:none">💡 提示首字母</button>
+          <button class="btn ghost" id="btnSpellAgain" style="display:none">🔁 再来</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="story">
+      <strong>小提示：</strong>闪卡连击加 XP；翻牌步数越少奖励越高；60 秒闯关看谁能答最多；拼写挑战练拼写。
+    </div>
+  </div>
+
+  <script>
+    const WORDS = [
+      { w: "account", p: "/əˈkaʊnt/", m: "n. 账户；v. 认为是", g: "travel" },
+      { w: "ad", p: "/æd/", m: "n. 广告", g: "travel" },
+      { w: "address", p: "/əˈdres/", m: "n. 地址；v. 演讲；称呼", g: "travel" },
+      { w: "afford", p: "/əˈfɔːd/", m: "v. 买得起；承担得起", g: "travel" },
+      { w: "arrive", p: "/əˈraɪv/", m: "v. 到达", g: "travel" },
+      { w: "bridge", p: "/brɪdʒ/", m: "n. 桥", g: "place" },
+      { w: "camera", p: "/ˈkæmərə/", m: "n. 照相机", g: "place" },
+      { w: "central", p: "/ˈsentrəl/", m: "adj. 中央的", g: "place" },
+      { w: "centre", p: "/ˈsentə/", m: "n. 中心；中心区", g: "place" },
+      { w: "cinema", p: "/ˈsɪnəmə/", m: "n. 电影院", g: "place" },
+      { w: "crowded", p: "/ˈkraʊdɪd/", m: "adj. 拥挤的", g: "place" },
+      { w: "customer", p: "/ˈkʌstəmə/", m: "n. 顾客", g: "travel" },
+      { w: "direct", p: "/dəˈrekt/", m: "adj. 直接的；adv. 直接", g: "travel" },
+      { w: "east", p: "/iːst/", m: "n. 东方；adj. 东方的", g: "place" },
+      { w: "farm", p: "/fɑːm/", m: "n. 农场；v. 种田", g: "place" },
+      { w: "fashion", p: "/ˈfæʃn/", m: "n. 时尚", g: "travel" },
+      { w: "free", p: "/friː/", m: "adj. 免费的；自由的", g: "travel" },
+      { w: "fresh", p: "/freʃ/", m: "adj. 新鲜的", g: "travel" },
+      { w: "guest", p: "/ɡest/", m: "n. 客人", g: "travel" },
+      { w: "hike", p: "/haɪk/", m: "n.&v. 远足", g: "travel" },
+      { w: "home town", p: "/həʊm taʊn/", m: "n. 家乡", g: "place" },
+      { w: "hotel", p: "/həʊˈtel/", m: "n. 旅馆", g: "travel" },
+      { w: "journey", p: "/ˈdʒɜːni/", m: "n. 长途旅行", g: "travel" },
+      { w: "kite", p: "/kaɪt/", m: "n. 风筝", g: "place" },
+      { w: "land", p: "/lænd/", m: "n. 陆地；v. 着陆", g: "travel" },
+      { w: "landscape", p: "/ˈlændskeɪp/", m: "n. 风景", g: "place" },
+      { w: "leave", p: "/liːv/", m: "v. 离开；n. 休假", g: "travel" },
+      { w: "list", p: "/lɪst/", m: "n. 清单；v. 列清单", g: "travel" },
+      { w: "lost", p: "/lɒst/", m: "adj. 迷路的；失去的", g: "travel" },
+      { w: "market", p: "/ˈmɑːkɪt/", m: "n. 市场", g: "place" },
+      { w: "middle", p: "/ˈmɪdl/", m: "n. 中间；adj. 中间的", g: "place" },
+      { w: "modern", p: "/ˈmɒdn/", m: "adj. 现代的", g: "place" },
+      { w: "museum", p: "/mjuˈziːəm/", m: "n. 博物馆", g: "place" },
+      { w: "near", p: "/nɪə/", m: "prep. 靠近；adj. 近的", g: "place" },
+      { w: "new", p: "/njuː/", m: "adj. 新的", g: "travel" },
+      { w: "north", p: "/nɔːθ/", m: "n. 北方", g: "place" },
+      { w: "pack", p: "/pæk/", m: "v. 收拾行李；n. 一包", g: "travel" },
+      { w: "passport", p: "/ˈpɑːspɔːt/", m: "n. 护照", g: "travel" },
+      { w: "photo", p: "/ˈfəʊtəʊ/", m: "n. 照片", g: "place" },
+      { w: "picture", p: "/ˈpɪktʃə/", m: "n. 图画；照片", g: "place" },
+      { w: "plan", p: "/plæn/", m: "v.&n. 计划", g: "travel" },
+      { w: "planet", p: "/ˈplænɪt/", m: "n. 行星", g: "place" },
+      { w: "play", p: "/pleɪ/", m: "v. 玩；演奏；n. 戏剧", g: "travel" },
+      { w: "reach", p: "/riːtʃ/", m: "v. 到达", g: "travel" },
+      { w: "return", p: "/rɪˈtɜːn/", m: "v.&n. 返回", g: "travel" },
+      { w: "separate", p: "/ˈseprət/", m: "adj. 单独的", g: "travel" },
+      { w: "south", p: "/saʊθ/", m: "n. 南方", g: "place" },
+      { w: "space", p: "/speɪs/", m: "n. 太空；空间", g: "place" },
+      { w: "stamp", p: "/stæmp/", m: "n. 邮票", g: "travel" },
+      { w: "store", p: "/stɔː/", m: "n. 商店；v. 存储", g: "place" },
+      { w: "street", p: "/striːt/", m: "n. 街道", g: "place" },
+      { w: "supermarket", p: "/ˈsuːpəmɑːkɪt/", m: "n. 超市", g: "place" },
+      { w: "tent", p: "/tent/", m: "n. 帐篷", g: "travel" },
+      { w: "theatre", p: "/ˈθɪətə/", m: "n. 剧院", g: "place" },
+      { w: "ticket", p: "/ˈtɪkɪt/", m: "n. 票", g: "travel" },
+      { w: "tour", p: "/tʊə/", m: "n. 游览", g: "travel" },
+      { w: "tourist", p: "/ˈtʊərɪst/", m: "n. 游客", g: "travel" },
+      { w: "travel", p: "/ˈtrævl/", m: "v.&n. 旅行", g: "travel" },
+      { w: "trip", p: "/trɪp/", m: "n. 短途旅行", g: "travel" },
+      { w: "universe", p: "/ˈjuːnɪvɜːs/", m: "n. 宇宙", g: "place" },
+      { w: "view", p: "/vjuː/", m: "n. 风景；看法；v. 看待", g: "place" },
+      { w: "visit", p: "/ˈvɪzɪt/", m: "v.&n. 参观", g: "travel" },
+      { w: "welcome", p: "/ˈwelkəm/", m: "v.&n. 欢迎", g: "travel" },
+      { w: "west", p: "/west/", m: "n. 西方", g: "place" },
+      { w: "wonder", p: "/ˈwʌndə/", m: "n. 奇迹；v. 想知道", g: "place" },
+      { w: "zoo", p: "/zuː/", m: "n. 动物园", g: "place" },
+      { w: "birthday", p: "/ˈbɜːθdeɪ/", m: "n. 生日", g: "festival" },
+      { w: "candle", p: "/ˈkændl/", m: "n. 蜡烛", g: "festival" },
+      { w: "celebrate", p: "/ˈselɪbreɪt/", m: "v. 庆祝", g: "festival" },
+      { w: "Christmas", p: "/ˈkrɪsməs/", m: "n. 圣诞节", g: "festival" },
+      { w: "count", p: "/kaʊnt/", m: "v. 数数", g: "festival" },
+      { w: "festival", p: "/ˈfestɪvl/", m: "n. 节日", g: "festival" },
+      { w: "holiday", p: "/ˈhɒlədeɪ/", m: "n. 假期", g: "festival" },
+      { w: "vacation", p: "/vəˈkeɪʃn/", m: "n. 假期", g: "festival" },
+    ];
+
+    const GROUPS = {
+      all: { label: "全部", icon: "🌍" },
+      travel: { label: "出行", icon: "✈️" },
+      place: { label: "地点", icon: "🏛️" },
+      festival: { label: "节日", icon: "🎉" },
+    };
+
+    const LEVELS = [
+      [0, "Lv.1 新手游客", "🧳"],
+      [50, "Lv.2 背包客", "🎒"],
+      [120, "Lv.3 导游", "🗺️"],
+      [220, "Lv.4 环球客", "✈️"],
+      [350, "Lv.5 单词达人", "👑"],
+    ];
+
+    const CHEERS = [
+      "漂亮！", "太强了！", "记住啦！", "脑力 +1！", "单词拿下！",
+      "继续冲！", "无敌！", "小意思～", "大脑升级中…", "稳！",
+    ];
+    const COMBO_MSG = ["连击！", "火力全开！", "超神连击！", "单词收割机！"];
+    const OOPS = ["没事，再来！", "这词有点皮", "下次一定！", "标记了，待会复仇"];
+
+    let mode = "en2zh";
+    let playMode = "flash";
+    let group = "all";
+    let queue = [];
+    let total = 0;
+    let good = 0;
+    let flipped = false;
+    let combo = 0;
+    let roundXp = 0;
+    let totalXp = +(localStorage.getItem("vocab-xp") || 0);
+
+    let matchOpen = [];
+    let matchBusy = false;
+    let matchSteps = 0;
+    let matchPairs = 0;
+    let matchMatched = 0;
+
+    let quizTimer = null;
+    let quizLeft = 60;
+    let quizScore = 0;
+    let quizCombo = 0;
+    let quizActive = false;
+    let quizRoundXp = 0;
+
+    let spellQueue = [];
+    let spellIdx = 0;
+    let spellCorrect = 0;
+    let spellWrong = 0;
+    let spellActive = false;
+    let spellRoundXp = 0;
+    let spellHinted = false;
+
+    const STAT_LABELS = {
+      flash: ["本轮", "征服", "待挑战"],
+      match: ["已配对", "步数", "剩余对"],
+      quiz: ["得分", "连击", "剩余秒"],
+      spell: ["正确", "错误", "剩余"],
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function shortMeaning(m) {
+      return m.split("；")[0].replace(/^[a-z.&]+\s*/i, "");
+    }
+
+    function awardXp(amount, msg) {
+      totalXp += amount;
+      localStorage.setItem("vocab-xp", totalXp);
+      $("xpTotal").textContent = totalXp;
+      if (msg) toast(msg + " +" + amount + " XP");
+      updateBuddy();
+    }
+
+    function restartCurrentPlay() {
+      if (playMode === "flash") startRound();
+      else if (playMode === "match") startMatch();
+      else if (playMode === "quiz") resetQuizUi();
+      else if (playMode === "spell") resetSpellUi();
+    }
+
+    function setStatLabels(kind) {
+      const labels = STAT_LABELS[kind];
+      $("l-total").textContent = labels[0];
+      $("l-good").textContent = labels[1];
+      $("l-left").textContent = labels[2];
+    }
+
+    function switchPlay(next) {
+      if (quizTimer) { clearInterval(quizTimer); quizTimer = null; quizActive = false; }
+      playMode = next;
+      document.querySelectorAll(".play-tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.play === next);
+      });
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      $("panel" + next.charAt(0).toUpperCase() + next.slice(1)).classList.add("active");
+      $("combo").classList.toggle("show", false);
+      $("progress-wrap").style.display = next === "flash" ? "" : "none";
+      setStatLabels(next);
+      if (next === "flash") {
+        updateBuddy("点击卡片，开始单词大冒险！");
+        startRound();
+      } else if (next === "match") {
+        updateBuddy("翻牌配对，考验记忆力！");
+        startMatch();
+      } else if (next === "quiz") {
+        updateBuddy("60 秒能答对几个？");
+        resetQuizUi();
+      } else if (next === "spell") {
+        updateBuddy("看中文，拼出英文！");
+        resetSpellUi();
+      }
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function levelInfo(xp) {
+      let cur = LEVELS[0];
+      for (const lv of LEVELS) if (xp >= lv[0]) cur = lv;
+      return { title: cur[1], emoji: cur[2] };
+    }
+
+    function updateBuddy(msg) {
+      const lv = levelInfo(totalXp);
+      $("buddy").textContent = lv.emoji;
+      $("buddySub").textContent = lv.title;
+      if (msg) $("buddyMsg").textContent = msg;
+      $("xpTotal").textContent = totalXp;
+    }
+
+    function toast(text) {
+      const t = $("toast");
+      t.textContent = text;
+      t.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => t.classList.remove("show"), 1600);
+    }
+
+    function particles(x, y, emojis) {
+      emojis.forEach((em, i) => {
+        const el = document.createElement("div");
+        el.className = "particle";
+        el.textContent = em;
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        const ang = (i / emojis.length) * Math.PI * 2;
+        el.style.setProperty("--dx", Math.cos(ang) * 60 + "px");
+        el.style.setProperty("--dy", Math.sin(ang) * 60 - 30 + "px");
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 800);
+      });
+    }
+
+    function animCard(cls) {
+      const c = $("card");
+      c.classList.remove("shake", "pop");
+      void c.offsetWidth;
+      c.classList.add(cls);
+      setTimeout(() => c.classList.remove(cls), 400);
+    }
+
+    function buddyJump() {
+      const b = $("buddy");
+      b.classList.remove("bounce");
+      void b.offsetWidth;
+      b.classList.add("bounce");
+    }
+
+    function filtered() {
+      return group === "all" ? WORDS : WORDS.filter((x) => x.g === group);
+    }
+
+    function startRound(onlyWeak = false) {
+      const key = "vocab-weak-" + group;
+      let pool = filtered();
+      if (onlyWeak) {
+        const weak = JSON.parse(localStorage.getItem(key) || "[]");
+        pool = pool.filter((x) => weak.includes(x.w));
+        if (!pool.length) pool = filtered();
+      }
+      queue = shuffle(pool);
+      total = queue.length;
+      good = 0;
+      combo = 0;
+      roundXp = 0;
+      flipped = false;
+      $("combo").classList.remove("show");
+      $("doneBox").classList.remove("show");
+      $("cardArea").classList.remove("hide");
+      $("actions").classList.remove("hide");
+      updateBuddy("新的冒险开始！");
+      updateStats();
+      showCard();
+    }
+
+    function updateStats() {
+      $("s-total").textContent = total;
+      $("s-good").textContent = good;
+      $("s-left").textContent = queue.length;
+      const pct = total ? Math.round(((total - queue.length) / total) * 100) : 0;
+      $("prog").style.width = pct + "%";
+      $("progPct").textContent = pct + "%";
+    }
+
+    function showCard() {
+      const c = $("card");
+      c.classList.remove("flipped");
+      c.style.setProperty("--ry", "0deg");
+      flipped = false;
+      if (!queue.length) return finish();
+      const item = queue[0];
+      const g = GROUPS[item.g] || GROUPS.travel;
+      $("groupBadge").textContent = g.icon + " " + g.label;
+      const ph = $("phonetic");
+      const ph2 = $("phonetic2");
+      if (mode === "en2zh") {
+        $("frontText").textContent = item.w;
+        $("backText").textContent = item.m;
+        ph.textContent = item.p;
+        ph2.textContent = item.p;
+        ph.style.display = "block";
+        ph2.style.display = "block";
+      } else {
+        $("frontText").textContent = item.m.split("；")[0].replace(/^[a-z.&]+\s*/, "");
+        $("backText").textContent = item.w;
+        ph.style.display = "none";
+        ph2.textContent = item.p;
+        ph2.style.display = "block";
+      }
+    }
+
+    function flip() {
+      if (!queue.length) return;
+      flipped = !flipped;
+      const c = $("card");
+      c.classList.toggle("flipped", flipped);
+      c.style.setProperty("--ry", flipped ? "180deg" : "0deg");
+    }
+
+    function mark(ok) {
+      if (!queue.length) return;
+      const item = queue.shift();
+      const rect = $("card").getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      if (ok) {
+        good++;
+        combo++;
+        const bonus = combo >= 5 ? 15 : combo >= 3 ? 10 : 5;
+        roundXp += bonus;
+        totalXp += bonus;
+        localStorage.setItem("vocab-xp", totalXp);
+        animCard("pop");
+        buddyJump();
+        particles(cx, cy, combo >= 3 ? ["⭐", "✨", "🎉"] : ["✨", "💫"]);
+        toast(CHEERS[Math.floor(Math.random() * CHEERS.length)] + " +" + bonus + " XP");
+        if (combo >= 3) {
+          $("combo").textContent = "🔥 " + combo + " 连击！+" + (combo >= 5 ? "超神" : "加成") + " XP";
+          $("combo").classList.add("show");
+          updateBuddy(COMBO_MSG[Math.min(combo - 3, COMBO_MSG.length - 1)]);
+        } else {
+          updateBuddy("不错哦，继续！");
+        }
+        const key = "vocab-weak-" + group;
+        let weak = JSON.parse(localStorage.getItem(key) || "[]");
+        weak = weak.filter((w) => w !== item.w);
+        localStorage.setItem(key, JSON.stringify(weak));
+      } else {
+        combo = 0;
+        $("combo").classList.remove("show");
+        queue.push(item);
+        animCard("shake");
+        toast(OOPS[Math.floor(Math.random() * OOPS.length)]);
+        updateBuddy("没关系，这词待会再来～");
+        const key = "vocab-weak-" + group;
+        let weak = JSON.parse(localStorage.getItem(key) || "[]");
+        if (!weak.includes(item.w)) weak.push(item.w);
+        localStorage.setItem(key, JSON.stringify(weak));
+      }
+      updateStats();
+      updateBuddy();
+      showCard();
+    }
+
+    function finish() {
+      $("cardArea").classList.add("hide");
+      $("actions").classList.add("hide");
+      $("combo").classList.remove("show");
+      const rate = total ? good / total : 0;
+      let stars = rate >= 0.9 ? "⭐⭐⭐" : rate >= 0.7 ? "⭐⭐☆" : rate >= 0.5 ? "⭐☆☆" : "☆☆☆";
+      $("stars").textContent = stars;
+      $("doneEmoji").textContent = rate >= 0.9 ? "🏆" : rate >= 0.7 ? "🎖️" : "🌱";
+      $("doneTitle").textContent = rate >= 0.9 ? "传奇探险家！" : rate >= 0.7 ? "冒险成功！" : "完成一轮！";
+      $("doneMsg").textContent = `征服了 ${good} / ${total} 个单词`;
+      $("doneXp").textContent = `本轮 +${roundXp} XP · 累计 ${totalXp} XP`;
+      $("doneBox").classList.add("show");
+      updateBuddy(rate >= 0.9 ? "太强了，单词大师！" : "休息一下，马上再战！");
+    }
+
+    function startMatch() {
+      const pool = shuffle(filtered());
+      const n = Math.min(6, pool.length);
+      if (n < 2) {
+        toast("词太少啦，换一组试试");
+        return;
+      }
+      const picked = pool.slice(0, n);
+      matchPairs = n;
+      matchMatched = 0;
+      matchSteps = 0;
+      matchOpen = [];
+      matchBusy = false;
+      $("matchResult").classList.remove("show");
+      $("memoryGrid").style.display = "grid";
+
+      const cards = [];
+      picked.forEach((item, i) => {
+        cards.push({ id: i, kind: "en", text: item.w, word: item.w });
+        cards.push({ id: i, kind: "zh", text: shortMeaning(item.m), word: item.w });
+      });
+      const deck = shuffle(cards);
+      const grid = $("memoryGrid");
+      grid.innerHTML = "";
+      deck.forEach((c, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "mem-card back-face";
+        btn.dataset.id = c.id;
+        btn.dataset.kind = c.kind;
+        btn.dataset.text = c.text;
+        btn.dataset.word = c.word;
+        btn.onclick = () => flipMemCard(btn);
+        grid.appendChild(btn);
+      });
+      updateMatchStats();
+    }
+
+    function updateMatchStats() {
+      $("s-total").textContent = matchMatched;
+      $("s-good").textContent = matchSteps;
+      $("s-left").textContent = matchPairs - matchMatched;
+      $("matchMeta").textContent = "步数 " + matchSteps;
+      const pct = matchPairs ? Math.round((matchMatched / matchPairs) * 100) : 0;
+      $("prog").style.width = pct + "%";
+      $("progPct").textContent = pct + "%";
+    }
+
+    function flipMemCard(btn) {
+      if (matchBusy || btn.classList.contains("matched") || btn.classList.contains("open")) return;
+      btn.classList.remove("back-face");
+      btn.classList.add("open");
+      btn.textContent = btn.dataset.text;
+      matchOpen.push(btn);
+      if (matchOpen.length < 2) return;
+
+      matchBusy = true;
+      matchSteps++;
+      const [a, b] = matchOpen;
+      const ok = a.dataset.id === b.dataset.id && a.dataset.kind !== b.dataset.kind;
+
+      if (ok) {
+        matchMatched++;
+        a.classList.add("matched");
+        b.classList.add("matched");
+        const bonus = 6;
+        awardXp(bonus, "配对成功");
+        buddyJump();
+        matchOpen = [];
+        matchBusy = false;
+        updateMatchStats();
+        if (matchMatched >= matchPairs) finishMatch();
+      } else {
+        setTimeout(() => {
+          a.classList.remove("open");
+          b.classList.remove("open");
+          a.classList.add("back-face");
+          b.classList.add("back-face");
+          a.textContent = "";
+          b.textContent = "";
+          matchOpen = [];
+          matchBusy = false;
+          updateMatchStats();
+        }, 700);
+      }
+      updateMatchStats();
+    }
+
+    function finishMatch() {
+      $("memoryGrid").style.display = "none";
+      const perfect = matchSteps <= matchPairs + 2;
+      const bonus = perfect ? 25 : matchSteps <= matchPairs + 5 ? 15 : 8;
+      awardXp(bonus, perfect ? "记忆大师" : "全部配对");
+      const best = +(localStorage.getItem("vocab-match-best") || 999);
+      if (matchSteps < best) localStorage.setItem("vocab-match-best", matchSteps);
+      $("matchResultMsg").textContent = `${matchPairs} 对全部搞定！用了 ${matchSteps} 步` +
+        (matchSteps <= best ? " · 新纪录！" : best < 999 ? ` · 最佳 ${best} 步` : "");
+      $("matchResultXp").textContent = `通关奖励 +${bonus} XP`;
+      $("matchResult").classList.add("show");
+      updateBuddy(perfect ? "记忆力超强！" : "不错，再来一局？");
+    }
+
+    function resetQuizUi() {
+      if (quizTimer) { clearInterval(quizTimer); quizTimer = null; }
+      quizActive = false;
+      quizLeft = 60;
+      quizScore = 0;
+      quizCombo = 0;
+      quizRoundXp = 0;
+      $("quizTimer").textContent = "60";
+      $("quizTimer").classList.remove("urgent");
+      $("quizResult").classList.remove("show");
+      $("quizArea").style.display = "";
+      $("quizOptions").style.display = "grid";
+      $("quizOptions").innerHTML = "";
+      $("quizWord").textContent = "准备好了吗？";
+      $("quizPhonetic").textContent = "";
+      $("btnQuizStart").style.display = "";
+      $("btnQuizAgain").style.display = "none";
+      $("s-total").textContent = "0";
+      $("s-good").textContent = "0";
+      $("s-left").textContent = "60";
+    }
+
+    function startQuiz() {
+      const pool = filtered();
+      if (pool.length < 4) { toast("词太少啦"); return; }
+      resetQuizUi();
+      quizActive = true;
+      quizLeft = 60;
+      $("btnQuizStart").style.display = "none";
+      $("btnQuizAgain").style.display = "none";
+      $("quizResult").classList.remove("show");
+      nextQuizQuestion(pool);
+      quizTimer = setInterval(() => {
+        quizLeft--;
+        $("quizTimer").textContent = quizLeft;
+        $("s-left").textContent = quizLeft;
+        if (quizLeft <= 10) $("quizTimer").classList.add("urgent");
+        if (quizLeft <= 0) endQuiz();
+      }, 1000);
+    }
+
+    function nextQuizQuestion(pool) {
+      if (!quizActive) return;
+      const item = pool[Math.floor(Math.random() * pool.length)];
+      $("quizWord").textContent = item.w;
+      $("quizPhonetic").textContent = item.p;
+      const wrong = shuffle(pool.filter((x) => x.w !== item.w)).slice(0, 3);
+      const opts = shuffle([item, ...wrong]);
+      const box = $("quizOptions");
+      box.innerHTML = "";
+      opts.forEach((o) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-opt";
+        btn.textContent = shortMeaning(o.m);
+        btn.dataset.correct = o.w === item.w ? "1" : "0";
+        btn.onclick = () => pickQuiz(btn, o.w === item.w, pool);
+        box.appendChild(btn);
+      });
+    }
+
+    function pickQuiz(btn, ok, pool) {
+      if (!quizActive) return;
+      document.querySelectorAll(".quiz-opt").forEach((b) => (b.disabled = true));
+      if (ok) {
+        btn.classList.add("correct");
+        quizScore++;
+        quizCombo++;
+        const bonus = quizCombo >= 5 ? 12 : quizCombo >= 3 ? 10 : 8;
+        quizRoundXp += bonus;
+        awardXp(bonus, CHEERS[Math.floor(Math.random() * CHEERS.length)]);
+        buddyJump();
+        if (quizCombo >= 3) {
+          $("combo").textContent = "🔥 " + quizCombo + " 连击！";
+          $("combo").classList.add("show");
+        }
+      } else {
+        btn.classList.add("wrong");
+        quizCombo = 0;
+        $("combo").classList.remove("show");
+        document.querySelectorAll('.quiz-opt[data-correct="1"]').forEach((b) => b.classList.add("correct"));
+      }
+      $("s-total").textContent = quizScore;
+      $("s-good").textContent = quizCombo;
+      setTimeout(() => nextQuizQuestion(pool), ok ? 280 : 520);
+    }
+
+    function endQuiz() {
+      if (!quizActive && quizLeft > 0) return;
+      quizActive = false;
+      if (quizTimer) { clearInterval(quizTimer); quizTimer = null; }
+      $("quizArea").style.display = "none";
+      $("quizOptions").style.display = "none";
+      $("combo").classList.remove("show");
+      const best = +(localStorage.getItem("vocab-quiz-best") || 0);
+      const isRecord = quizScore > best;
+      if (isRecord) localStorage.setItem("vocab-quiz-best", quizScore);
+      const finishBonus = quizScore >= 15 ? 20 : quizScore >= 10 ? 12 : quizScore >= 5 ? 6 : 0;
+      if (finishBonus) awardXp(finishBonus, "闯关奖励");
+      $("quizResultEmoji").textContent = quizScore >= 15 ? "🏆" : quizScore >= 10 ? "🥇" : "🎯";
+      $("quizResultMsg").textContent = `答对 ${quizScore} 题` + (isRecord ? " · 新纪录！" : best ? ` · 最佳 ${best}` : "");
+      $("quizResultXp").textContent = `本轮 +${quizRoundXp + finishBonus} XP`;
+      $("quizResult").classList.add("show");
+      $("btnQuizAgain").style.display = "";
+      updateBuddy(quizScore >= 15 ? "闯关王者！" : "休息一下再战～");
+    }
+
+    function resetSpellUi() {
+      spellActive = false;
+      spellIdx = 0;
+      spellCorrect = 0;
+      spellWrong = 0;
+      spellRoundXp = 0;
+      spellQueue = [];
+      $("spellResult").classList.remove("show");
+      $("spellPrompt").textContent = "点击开始，看中文拼英文";
+      $("spellInput").value = "";
+      $("spellInput").disabled = true;
+      $("spellInput").classList.remove("ok", "bad");
+      $("btnSpellStart").style.display = "";
+      $("btnSpellHint").style.display = "none";
+      $("btnSpellAgain").style.display = "none";
+      $("spellMeta").textContent = "0 / 10";
+      $("s-total").textContent = "0";
+      $("s-good").textContent = "0";
+      $("s-left").textContent = "10";
+    }
+
+    function startSpell() {
+      const pool = shuffle(filtered());
+      if (!pool.length) { toast("没有单词"); return; }
+      spellQueue = pool.slice(0, Math.min(10, pool.length));
+      spellIdx = 0;
+      spellCorrect = 0;
+      spellWrong = 0;
+      spellRoundXp = 0;
+      spellActive = true;
+      spellHinted = false;
+      $("spellResult").classList.remove("show");
+      $("btnSpellStart").style.display = "none";
+      $("btnSpellHint").style.display = "";
+      $("btnSpellAgain").style.display = "none";
+      $("spellInput").disabled = false;
+      showSpellWord();
+    }
+
+    function showSpellWord() {
+      if (spellIdx >= spellQueue.length) return finishSpell();
+      spellHinted = false;
+      const item = spellQueue[spellIdx];
+      $("spellPrompt").textContent = shortMeaning(item.m);
+      $("spellInput").value = "";
+      $("spellInput").classList.remove("ok", "bad");
+      $("spellInput").focus();
+      $("spellMeta").textContent = spellCorrect + " / " + spellQueue.length;
+      $("s-total").textContent = spellCorrect;
+      $("s-good").textContent = spellWrong;
+      $("s-left").textContent = spellQueue.length - spellIdx;
+    }
+
+    function normWord(s) {
+      return s.trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function submitSpell() {
+      if (!spellActive || spellIdx >= spellQueue.length) return;
+      const item = spellQueue[spellIdx];
+      const ans = normWord($("spellInput").value);
+      const target = normWord(item.w);
+      if (!ans) return;
+      if (ans === target) {
+        spellCorrect++;
+        const bonus = spellHinted ? 5 : 10;
+        spellRoundXp += bonus;
+        awardXp(bonus, "拼对了");
+        $("spellInput").classList.add("ok");
+        buddyJump();
+        spellIdx++;
+        setTimeout(showSpellWord, 450);
+      } else {
+        spellWrong++;
+        $("spellInput").classList.add("bad");
+        $("s-good").textContent = spellWrong;
+        toast("正确写法：" + item.w);
+        setTimeout(() => {
+          spellIdx++;
+          showSpellWord();
+        }, 900);
+      }
+    }
+
+    function hintSpell() {
+      if (!spellActive || spellHinted) return;
+      const item = spellQueue[spellIdx];
+      if (!item) return;
+      spellHinted = true;
+      $("spellInput").value = item.w.charAt(0);
+      $("spellInput").focus();
+      toast("提示：首字母 " + item.w.charAt(0).toUpperCase());
+    }
+
+    function finishSpell() {
+      spellActive = false;
+      $("spellInput").disabled = true;
+      const rate = spellQueue.length ? spellCorrect / spellQueue.length : 0;
+      const bonus = rate >= 0.9 ? 18 : rate >= 0.7 ? 10 : 4;
+      awardXp(bonus, "拼写完成");
+      $("spellResultEmoji").textContent = rate >= 0.9 ? "✨" : rate >= 0.7 ? "👍" : "💪";
+      $("spellResultMsg").textContent = `拼对 ${spellCorrect} / ${spellQueue.length}`;
+      $("spellResultXp").textContent = `本轮 +${spellRoundXp + bonus} XP`;
+      $("spellResult").classList.add("show");
+      $("btnSpellHint").style.display = "none";
+      $("btnSpellAgain").style.display = "";
+      updateBuddy(rate >= 0.9 ? "拼写高手！" : "多练几次更熟～");
+    }
+
+    function buildGroups() {
+      const bar = $("groups");
+      Object.entries(GROUPS).forEach(([k, { label, icon }]) => {
+        const b = document.createElement("button");
+        b.className = "chip" + (k === group ? " active" : "");
+        b.textContent = icon + " " + label;
+        b.onclick = () => {
+          group = k;
+          document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+          b.classList.add("active");
+          restartCurrentPlay();
+        };
+        bar.appendChild(b);
+      });
+    }
+
+    document.querySelectorAll(".play-tab").forEach((btn) => {
+      btn.onclick = () => switchPlay(btn.dataset.play);
+    });
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.onclick = () => {
+        mode = btn.dataset.mode;
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        startRound();
+      };
+    });
+
+    $("card").onclick = flip;
+    $("btnBad").onclick = () => { if (!flipped) flip(); else mark(false); };
+    $("btnGood").onclick = () => { if (!flipped) flip(); else mark(true); };
+    $("btnRestart").onclick = () => startRound(false);
+    $("btnAgain").onclick = () => startRound(true);
+    $("btnAll").onclick = () => startRound(false);
+    $("btnMatchRestart").onclick = () => startMatch();
+    $("btnQuizStart").onclick = () => startQuiz();
+    $("btnQuizAgain").onclick = () => startQuiz();
+    $("btnSpellStart").onclick = () => startSpell();
+    $("btnSpellAgain").onclick = () => startSpell();
+    $("btnSpellHint").onclick = () => hintSpell();
+    $("spellInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); submitSpell(); }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (playMode !== "flash") return;
+      if (e.code === "Space") { e.preventDefault(); flip(); }
+      if (e.code === "ArrowLeft") { if (!flipped) flip(); else mark(false); }
+      if (e.code === "ArrowRight") { if (!flipped) flip(); else mark(true); }
+    });
+
+    buildGroups();
+    updateBuddy("点击卡片，开始单词大冒险！");
+    switchPlay("flash");
+  </script>
+</body>
+</html>

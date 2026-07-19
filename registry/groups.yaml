@@ -1,0 +1,6 @@
+groups:
+  - id: family
+    display_name: 全家
+    members: [chanmi, yuanmi, parent]
+    forgejo_org: family-growth
+    default_repo: family-growth/dder

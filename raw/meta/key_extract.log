@@ -1,0 +1,25 @@
+﻿[*] 数据库目录: C:\Users\shich\Documents\xwechat_files\wxid_9si8o3e8yf2p22_ff30\db_storage
+找到 19 个数据库, 19 个不同的 salt
+[+] Weixin.exe PID=33128 (696MB)
+[+] Weixin.exe PID=31136 (163MB)
+[+] Weixin.exe PID=28956 (143MB)
+[+] Weixin.exe PID=40756 (96MB)
+[+] Weixin.exe PID=38456 (87MB)
+
+扫描完成: 1.1s, 5 个进程
+C:\src\depot_tools\python3.bat : Traceback (most recent call last):
+At E:\code\dder\scripts\_run_key_extract.ps1:2 char:1
++ C:\src\depot_tools\python3.bat wcdb_key_tool_windows.py -v extract -- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "E:\code\wcdb-key-tool\wcdb_key_tool_windows.py", line 783, in <module>
+    main()
+  File "E:\code\wcdb-key-tool\wcdb_key_tool_windows.py", line 773, in main
+    cmd_extract(args)
+  File "E:\code\wcdb-key-tool\wcdb_key_tool_windows.py", line 694, in cmd_extract
+    _scan_memory_raw_key(db_dir, out_file)
+  File "E:\code\wcdb-key-tool\wcdb_key_tool_windows.py", line 272, in _scan_memory_raw_key
+    raise RuntimeError(
+RuntimeError: 未能从进程内存提取到密钥。若微信已是 4.1+ 版本，raw key 不再缓存在内存中，内存扫描本身就找不到东西——可以试试 capture-experimental（未验证，见文件头说明）。

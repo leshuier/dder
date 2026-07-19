@@ -1,0 +1,7 @@
+﻿公网链接: https://bold-shape-7649.zerodeploy.app
+
+无需密码，直接发给朋友打开即可。
+有效期至: 2026-07-15T09:07:39.842Z （约 72 小时）
+
+过期后：双击「一键发布.bat」重新生成新链接。
+永久保留（可选）: https://dashboard.zerodeploy.dev/drop-claim?token=zdr_a4120853ce21cc04e0dabaa4cb41ddda45c58ccbed68ab8a01fa1b29085b28f2

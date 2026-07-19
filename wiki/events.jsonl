@@ -1,0 +1,11 @@
+{"ts": "2026-07-11T03:40:11.173123+00:00", "actor": "hermes", "action": "ingest_mistake", "forgejo_issue": null, "files": ["wiki/people/婵咪/mistakes/math.md", "wiki/log.md"], "summary": "婵咪 错题"}
+{"ts": "2026-07-11T03:44:24.080142+00:00", "actor": "test", "action": "ingest_mistake", "forgejo_issue": null, "files": ["wiki/people/婵咪/mistakes/math.md"], "summary": "MVP联调测试"}
+{"ts": "2026-07-11T09:21:58.461346+00:00", "actor": "hermes", "action": "ingest_mistake", "forgejo_issue": null, "files": ["wiki/people/婵咪/mistakes/math.md", "wiki/log.md"], "summary": ""}
+{"ts": "2026-07-11T10:26:57.571774+00:00", "actor": "parent", "action": "ingest_mistake", "forgejo_issue": 1, "files": ["wiki/people/婵咪/mistakes/math.md", "wiki/log.md"], "summary": "婵咪 数学 因式分解符号搞反（补录）"}
+{"ts": "2026-07-11T10:40:23.765754+00:00", "actor": "test", "action": "ingest_mistake", "forgejo_issue": 2, "files": ["wiki/people/媛咪/mistakes/math.md", "wiki/log.md"], "summary": "媛咪 数学 工单联调测试-移项变号"}
+{"ts": "2026-07-11T10:45:28.487197+00:00", "actor": "test2", "action": "ingest_mistake", "forgejo_issue": 3, "files": ["wiki/people/婵咪/mistakes/math.md", "wiki/log.md"], "summary": "婵咪 数学 pipeline委托测试-二次函数"}
+{"ts": "2026-07-11T10:45:29.048684+00:00", "actor": "parent", "action": "ingest_mistake", "forgejo_issue": 4, "files": ["wiki/people/媛咪/mistakes/math.md", "wiki/log.md"], "summary": "媛咪 数学 应用题审题漏单位（补工单）"}
+{"ts": "2026-07-11T10:47:53.506033+00:00", "actor": "hermes", "action": "ingest_mistake", "forgejo_issue": 5, "files": ["wiki/people/媛咪/mistakes/math.md", "wiki/log.md"], "summary": "媛咪 数学 几何证明辅助线想不到"}
+{"ts": "2026-07-11T10:51:40.662111+00:00", "actor": "test", "action": "ingest_concept", "forgejo_issue": 6, "files": ["wiki/domains/01-school/concepts/concept-9b2ca5ef.md", "wiki/log.md"], "summary": "concept 因式分解"}
+{"ts": "2026-07-11T10:51:41.943070+00:00", "actor": "test", "action": "ingest_reading", "forgejo_issue": 7, "files": ["wiki/domains/01-school/reading/reading-f02467f3.md", "wiki/log.md", "wiki/domains/01-school/reading-guides.md"], "summary": "reading 红楼梦人物速记"}
+{"ts": "2026-07-11T10:57:01.965393+00:00", "actor": "hermes", "action": "ingest_reading", "forgejo_issue": 8, "files": ["wiki/domains/01-school/reading/water-margin-trio.md", "wiki/log.md", "wiki/domains/01-school/reading-guides.md"], "summary": "reading 水浒传三大人物定位"}

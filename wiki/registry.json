@@ -1,0 +1,31 @@
+{
+  "pages": [
+    {
+      "path": "wiki/people/婵咪/portrait/overview.md",
+      "title": "婵咪 · 成长概览",
+      "type": "portrait",
+      "person": "婵咪",
+      "summary": "个人画像入口"
+    },
+    {
+      "path": "wiki/people/媛咪/portrait/overview.md",
+      "title": "媛咪 · 成长概览",
+      "type": "portrait",
+      "person": "媛咪",
+      "summary": "个人画像入口"
+    },
+    {
+      "path": "wiki/domains/01-school/sources/jane-eyre-immersive.md",
+      "title": "《简爱》沉浸式导读",
+      "type": "source",
+      "summary": "名著资料摘要（示例 ingest）"
+    },
+    {
+      "path": "wiki/domains/01-school/reading/jane-eyre.md",
+      "title": "简爱",
+      "type": "concept",
+      "summary": "人物主题速记"
+    }
+  ],
+  "archived": "wiki/_archive/wechat/ — 微信 demo，见 registry 历史 commit"
+}

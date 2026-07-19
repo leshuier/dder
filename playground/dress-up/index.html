@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>婵咪媛咪工作室</title>
+  <style>
+    :root {
+      --bg: #1a1228;
+      --panel: #261a3d;
+      --panel2: #322454;
+      --accent: #ff6eb4;
+      --accent2: #a78bfa;
+      --text: #f8f4ff;
+      --muted: #b8a8d4;
+      --line: rgba(255,255,255,.08);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 0%, #4c1d95 0%, transparent 50%),
+        radial-gradient(ellipse 70% 50% at 100% 20%, #831843 0%, transparent 45%),
+        linear-gradient(160deg, #120a22 0%, #1a1228 40%, #221638 100%);
+      overflow-x: hidden;
+    }
+    .spark-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.35) 0, transparent 100%),
+        radial-gradient(1px 1px at 80% 20%, rgba(255,255,255,.25) 0, transparent 100%),
+        radial-gradient(1.5px 1.5px at 60% 70%, rgba(255,182,255,.4) 0, transparent 100%);
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { from { opacity: .5; } to { opacity: 1; } }
+    .app {
+      position: relative; z-index: 1;
+      max-width: 1280px; margin: 0 auto;
+      padding: 14px 14px 20px;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .brand h1 {
+      font-size: 1.35rem; font-weight: 800;
+      background: linear-gradient(90deg, #fda4af, #f0abfc, #93c5fd);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .brand p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      border: 1px solid var(--line); background: var(--panel2);
+      color: var(--text); padding: 8px 14px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      transition: .15s;
+    }
+    .pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .pill.primary { background: linear-gradient(135deg, #ec4899, #8b5cf6); border: none; }
+    .main {
+      flex: 1; display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 12px; min-height: 0;
+    }
+    @media (max-width: 900px) { .main { grid-template-columns: 1fr; } }
+    .stage-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      min-height: 520px;
+    }
+    .stage-head {
+      padding: 12px 16px; border-bottom: 1px solid var(--line);
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .stage-head .row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .stage-head b { color: var(--accent2); }
+    .stage-head .sub {
+      margin-top: 6px; font-size: 0.72rem; color: #d8c4f8; line-height: 1.45;
+    }
+    .stage {
+      flex: 1; position: relative;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 10px; overflow: hidden;
+      transition: background .5s;
+    }
+    .stage-fx, .stage-acc {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    }
+    .stage-acc { z-index: 3; }
+    .doll-wrap {
+      position: relative; z-index: 2;
+      width: min(340px, 88vw);
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+      border-radius: 8px;
+      background: rgba(255,255,255,.02);
+    }
+    .doll-layers {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 467 / 946;
+      contain: layout paint style;
+    }
+    .doll-layers .layer {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      pointer-events: none;
+      transition: opacity .18s ease;
+    }
+    #doll { display: none; }
+    .loading {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(20,10,40,.35);
+      font-size: 0.8rem; color: var(--muted);
+      opacity: 0; pointer-events: none; transition: .2s; z-index: 5;
+    }
+    .loading.show { opacity: 1; }
+    .stage-foot {
+      padding: 10px 16px 14px; border-top: 1px solid var(--line);
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    }
+    .tag {
+      font-size: 0.72rem; padding: 5px 10px; border-radius: 999px;
+      background: rgba(167,139,250,.15); color: #e9d5ff; font-weight: 600;
+    }
+    .tag.accent { background: rgba(236,72,153,.2); color: #fbcfe8; }
+    .credit {
+      font-size: 0.65rem; color: var(--muted); opacity: .75;
+      padding: 0 16px 10px;
+    }
+    .wardrobe {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      display: flex; flex-direction: column;
+      min-height: 520px;
+      overflow: hidden;
+    }
+    .cats {
+      display: flex; gap: 4px; padding: 10px 10px 0;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat {
+      flex-shrink: 0; border: none; background: var(--panel2);
+      color: var(--muted); padding: 8px 11px; border-radius: 12px;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer;
+      transition: .15s; white-space: nowrap;
+    }
+    .cat.active {
+      background: linear-gradient(135deg, rgba(236,72,153,.35), rgba(139,92,246,.35));
+      color: #fff; box-shadow: 0 0 0 1px rgba(255,110,180,.35);
+    }
+    .cat .n { display: block; font-size: 0.6rem; opacity: .7; margin-top: 1px; }
+    .panel { flex: 1; padding: 12px; display: flex; flex-direction: column; min-height: 0; }
+    .search {
+      width: 100%; border: 1px solid var(--line); background: #1e1433;
+      color: var(--text); border-radius: 12px; padding: 9px 12px;
+      font-size: 0.82rem; margin-bottom: 10px; outline: none;
+    }
+    .search:focus { border-color: var(--accent2); }
+    .grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 8px; overflow-y: auto; flex: 1;
+      padding-right: 2px; align-content: start;
+    }
+    @media (max-width: 500px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    .item {
+      border: 2px solid transparent; background: #1e1433;
+      border-radius: 14px; padding: 6px; cursor: pointer;
+      text-align: center; transition: .12s;
+    }
+    .item:hover { border-color: rgba(167,139,250,.4); transform: translateY(-2px); }
+    .item.active { border-color: var(--accent); background: #2a1a45; box-shadow: 0 0 12px rgba(236,72,153,.15); }
+    .item .thumb {
+      height: 68px; display: flex; align-items: center; justify-content: center;
+      border-radius: 10px; background: rgba(255,255,255,.04);
+      overflow: hidden; position: relative;
+    }
+    .item .thumb.img img,
+    .sw .preview img {
+      width: 130%; height: 130%;
+      object-fit: cover;
+      margin: -15%;
+    }
+    .item .thumb.img.hair img, .sw.hair .preview img { object-position: center 8%; }
+    .item .thumb.img.eyes img, .sw.eyes .preview img { object-position: center 36%; }
+    .item .thumb.img.top img, .item .thumb.img.topColor img { object-position: center 46%; width: 165%; height: 165%; margin: -32%; }
+    .item .thumb.img.bottom img, .item .thumb.img.bottomColor img { object-position: center 62%; width: 165%; height: 165%; margin: -32%; }
+    .item .thumb.img.skin img { object-position: center 30%; }
+    .item .thumb.img.outfit { background: linear-gradient(180deg, #2a1a45 0%, #1e1433 100%); }
+    .item .thumb.img.outfit img {
+      position: absolute; width: 140%; height: 140%; object-fit: cover; margin: 0;
+      left: 50%; transform: translateX(-50%);
+    }
+    .item .thumb.img.outfit .ly-h { top: -8%; z-index: 3; object-position: center 10%; }
+    .item .thumb.img.outfit .ly-t { top: 18%; z-index: 2; object-position: center 46%; width: 150%; height: 150%; }
+    .item .thumb.img.outfit .ly-b { top: 38%; z-index: 1; object-position: center 62%; width: 150%; height: 150%; }
+    .item .thumb.img.topAll img { object-position: center 46%; width: 165%; height: 165%; margin: -32%; }
+    .item .thumb.img.bottomAll img { object-position: center 62%; width: 165%; height: 165%; margin: -32%; }
+    .item .thumb.img.combo { background: linear-gradient(180deg, #2a1a45 0%, #1e1433 100%); position: relative; }
+    .item .thumb.img.combo img { position: absolute; width: 140%; height: 140%; object-fit: cover; margin: 0; left: 50%; transform: translateX(-50%); }
+    .item .thumb .emoji { font-size: 1.45rem; }
+    .item .name {
+      font-size: 0.6rem; color: var(--muted); margin-top: 5px;
+      line-height: 1.25; font-weight: 600;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .colors {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 10px; padding-top: 10px;
+      border-top: 1px solid var(--line);
+      max-height: 150px; overflow-y: auto;
+    }
+    .colors.hide { display: none; }
+    .clabel { width: 100%; font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+    .sw {
+      width: 54px; border-radius: 10px; border: 2px solid #3b2a5c;
+      cursor: pointer; transition: transform .1s;
+      overflow: hidden; padding: 0 0 4px; background: #1e1433;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .sw .preview { width: 38px; height: 38px; overflow: hidden; border-radius: 8px; }
+    .sw .sw-name {
+      font-size: 0.55rem; color: var(--muted); line-height: 1.1;
+      max-width: 50px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .sw:hover { transform: scale(1.08); }
+    .sw.on { outline: 2px solid #fff; outline-offset: 2px; border-color: var(--accent); }
+    .bottombar {
+      margin-top: 12px; display: grid;
+      grid-template-columns: repeat(5, 1fr); gap: 8px;
+    }
+    @media (max-width: 700px) { .bottombar { grid-template-columns: repeat(3, 1fr); } }
+    .btn {
+      border: none; border-radius: 14px; padding: 12px 8px;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      background: var(--panel2); color: var(--text);
+      border: 1px solid var(--line); transition: .1s;
+    }
+    .btn:hover { border-color: var(--accent2); }
+    .btn.primary { background: linear-gradient(135deg, #ec4899, #8b5cf6); border: none; }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(70px);
+      background: rgba(20,10,40,.92); color: #fff;
+      padding: 11px 20px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; z-index: 99;
+      opacity: 0; transition: .3s; pointer-events: none;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .modal {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(0,0,0,.65); display: none;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal.show { display: flex; }
+    .modal-box {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 20px; padding: 20px; max-width: 720px; width: 100%;
+    }
+    .modal-box h3 { margin-bottom: 12px; font-size: 1rem; }
+    .compare-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: center;
+    }
+    .compare-row canvas { width: 100%; max-height: 300px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 16px; justify-content: flex-end; }
+  </style>
+</head>
+<body>
+  <div class="spark-bg"></div>
+  <div class="toast" id="toast"></div>
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <h3 id="modalTitle">造型对比</h3>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="btn" id="modalClose">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <h1>婵咪媛咪工作室</h1>
+        <p>全立绘 PNG 图层换装 · 无图形拼凑</p>
+      </div>
+      <div class="top-actions">
+        <button class="pill" id="btnLoad">读取存档</button>
+        <button class="pill primary" id="btnSaveTop">保存造型</button>
+      </div>
+    </div>
+
+    <div class="main">
+      <section class="stage-card">
+        <div class="stage-head">
+          <div class="row">
+            <span>当前造型：<b id="modelName">学院少女</b></span>
+            <span>已装备 <b id="equipCount">0</b> 件</span>
+          </div>
+          <div class="sub" id="lookSummary">炭灰黑发姬切 · 蓝紫渐变瞳 · 衬衫背心 · 百褶短裙</div>
+        </div>
+        <div class="stage" id="stage">
+          <div class="stage-fx" id="stageFx"></div>
+          <div class="stage-acc" id="stageAcc"></div>
+          <div class="doll-wrap">
+            <div class="doll-layers" id="dollLayers">
+              <img class="layer" id="ly-base" alt="" decoding="async" />
+              <img class="layer" id="ly-bottom" alt="" decoding="async" />
+              <img class="layer" id="ly-top" alt="" decoding="async" />
+              <img class="layer" id="ly-brow" alt="" decoding="async" />
+              <img class="layer" id="ly-eyes" alt="" decoding="async" />
+              <img class="layer" id="ly-mouth" alt="" decoding="async" />
+              <img class="layer" id="ly-misc1" alt="" decoding="async" />
+              <img class="layer" id="ly-misc2" alt="" decoding="async" />
+              <img class="layer" id="ly-misc3" alt="" decoding="async" />
+              <img class="layer" id="ly-hair" alt="" decoding="async" />
+            </div>
+            <canvas id="doll" width="467" height="946"></canvas>
+            <div class="loading" id="loading">首次加载立绘…</div>
+          </div>
+        </div>
+        <div class="stage-foot" id="tags"></div>
+        <div class="credit">立绘素材：Keri by Konett · 换装模板 LunaLucid</div>
+      </section>
+
+      <section class="wardrobe">
+        <div class="cats" id="cats"></div>
+        <div class="panel">
+          <input class="search" id="search" type="search" placeholder="搜索单品…" />
+          <div class="grid" id="grid"></div>
+          <div class="colors hide" id="colors"><span class="clabel">配色</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="bottombar">
+      <button class="btn primary" id="btnRandom">随机搭配</button>
+      <button class="btn" id="btnReset">重置</button>
+      <button class="btn" id="btnCompare">造型对比</button>
+      <button class="btn" id="btnExport">导出图片</button>
+      <button class="btn" id="btnClearFx">清除特效</button>
+    </div>
+  </div>
+
+  <script>
+    const CDN = "https://cdn.jsdelivr.net/gh/lunalucid/Keri-Dressup-RenPy-Template@master/game/Create_Character";
+    const W = 467, H = 946;
+    const SAVE_KEY = "anime-dressup-v8";
+
+    /* 姬切长发 hair1 实测色卡 — 标签与素材编号严格对应 */
+    const HAIR_COLORS = [
+      "铂金浅金", "灰金", "暖金", "米金棕", "浅褐", "深栗棕", "炭灰黑发", "暗酒红",
+      "鲑鱼粉", "姜橙", "淡樱粉", "天蓝", "冰蓝", "薰衣草紫", "薄荷绿"
+    ];
+    const EYE_COLORS = [
+      "暖棕", "琥珀棕", "橄榄绿", "草绿", "青碧",
+      "蓝紫渐变", "灰蓝", "薰衣草紫", "金琥珀", "炭灰异色"
+    ];
+    const TOP_BASE = ["水手制服", "衬衫背心", "针织开衫", "休闲卫衣", "简约T恤"];
+    const BOTTOM_BASE = ["百褶短裙", "牛仔短裤", "飘逸长裙"];
+
+    const BGS = [
+      "linear-gradient(165deg, #dff1fb 0%, #d8f0e4 42%, #efe8ff 100%)",
+      "linear-gradient(180deg, #1e1b4b 0%, #4c1d95 50%, #831843 100%)",
+      "linear-gradient(180deg, #fff1f2 0%, #fce7f3 50%, #fae8ff 100%)",
+      "linear-gradient(180deg, #ecfdf5 0%, #d1fae5 55%, #99f6e4 100%)",
+      "linear-gradient(180deg, #fff7ed 0%, #ffedd5 50%, #fdba74 100%)",
+      "linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #334155 100%)",
+      "linear-gradient(180deg, #fdf4ff 0%, #e9d5ff 50%, #c4b5fd 100%)",
+      "linear-gradient(180deg, #fef2f2 0%, #fecaca 50%, #fca5a5 100%)",
+      "linear-gradient(180deg, #ecfeff 0%, #a5f3fc 50%, #67e8f9 100%)",
+      "linear-gradient(180deg, #f7fee7 0%, #d9f99d 50%, #bef264 100%)",
+      "linear-gradient(180deg, #2e1065 0%, #581c87 40%, #a21caf 100%)",
+      "linear-gradient(180deg, #422006 0%, #78350f 50%, #b45309 100%)",
+    ];
+
+    function buildTops() {
+      const items = [];
+      for (let t = 1; t <= 5; t++) {
+        for (let s = 1; s <= 6; s++) {
+          items.push({
+            id: (t - 1) * 6 + s,
+            topChoice: t, topStyle: s,
+            name: `${TOP_BASE[t - 1]} · 配色 ${s}`,
+            path: `Tops/top${t}_${s}.png`,
+          });
+        }
+      }
+      return items;
+    }
+
+    function buildBottoms() {
+      const items = [];
+      for (let b = 1; b <= 3; b++) {
+        for (let s = 1; s <= 6; s++) {
+          items.push({
+            id: (b - 1) * 6 + s,
+            bottomChoice: b, bottomStyle: s,
+            name: `${BOTTOM_BASE[b - 1]} · 配色 ${s}`,
+            path: b === 3 && s === 2 ? "Bottoms/bottom3_2.PNG" : `Bottoms/bottom${b}_${s}.png`,
+          });
+        }
+      }
+      return items;
+    }
+
+    const TOP_ITEMS = buildTops();
+    const BOTTOM_ITEMS = buildBottoms();
+
+    const TOP_STYLES = TOP_BASE.map((name, i) => ({
+      id: i + 1,
+      name,
+      topChoice: i + 1,
+      path: `Tops/top${i + 1}_1.png`,
+      cls: "top",
+    }));
+
+    const TOP_COLORS = [1, 2, 3, 4, 5, 6].map((s) => ({
+      id: s,
+      name: `配色 ${s}`,
+      topStyle: s,
+      cls: "top",
+    }));
+
+    const BOTTOM_STYLES = BOTTOM_BASE.map((name, i) => ({
+      id: i + 1,
+      name,
+      bottomChoice: i + 1,
+      path: i === 2 ? "Bottoms/bottom3_1.png" : `Bottoms/bottom${i + 1}_1.png`,
+      cls: "bottom",
+    }));
+
+    const HAIR_STYLE_NAMES = ["姬切长发", "双马尾", "清爽短发", "波浪中发", "飘逸长发"];
+    const EYE_SHAPE_NAMES = ["圆润杏眼", "温柔下垂眼", "锐利细眼"];
+
+    function buildHairLooks() {
+      const items = [];
+      let id = 1;
+      for (let h = 1; h <= 5; h++) {
+        for (let c = 1; c <= 15; c++) {
+          items.push({
+            id: id++,
+            name: `${HAIR_STYLE_NAMES[h - 1]} · ${HAIR_COLORS[c - 1]}`,
+            hairstyle: h, hairColor: c,
+            path: `Hair/hair${h}_${c}.png`,
+            cls: "hair",
+          });
+        }
+      }
+      return items;
+    }
+
+    function buildEyeLooks() {
+      const items = [];
+      let id = 1;
+      for (let e = 1; e <= 3; e++) {
+        for (let c = 1; c <= 10; c++) {
+          items.push({
+            id: id++,
+            name: `${EYE_SHAPE_NAMES[e - 1]} · ${EYE_COLORS[c - 1]}`,
+            eyes: e, eyeColor: c,
+            path: `Eyes/eyes${e}_${c}.png`,
+            cls: "eyes",
+          });
+        }
+      }
+      return items;
+    }
+
+    const HAIR_LOOKS = buildHairLooks();
+    const EYE_LOOKS = buildEyeLooks();
+
+    /* 服装搭配 — 仅 Keri 原生 PNG 上下装组合 */
+    const COMBO_DEFS = [
+      ["经典水手", 1, 1, 1, 1], ["粉白水手", 1, 2, 1, 5], ["蓝海制服", 1, 3, 1, 2],
+      ["学院衬衫裙", 2, 1, 1, 4], ["背心百褶", 2, 1, 1, 1], ["衬衫短裤", 2, 2, 2, 2],
+      ["针织温柔", 3, 2, 1, 5], ["开衫长裙", 3, 4, 3, 2], ["薄荷开衫", 3, 6, 1, 6],
+      ["卫衣街头", 4, 1, 2, 1], ["休闲牛仔", 4, 3, 2, 4], ["辣妹卫衣", 4, 5, 2, 5],
+      ["简约T恤裙", 5, 1, 1, 3], ["夏日T恤", 5, 3, 2, 4], ["清新T恤", 5, 2, 1, 6],
+      ["制服长裙", 1, 4, 3, 4], ["深色学院", 2, 6, 1, 1], ["哥特长裙", 2, 6, 3, 3],
+      ["公主礼服", 1, 5, 3, 5], ["暖色开衫", 3, 4, 3, 4], ["都市通勤", 5, 1, 3, 1],
+      ["运动短裤", 4, 1, 2, 1], ["酒红短裙", 2, 2, 1, 4], ["森林绿裙", 3, 6, 1, 6],
+    ];
+    const LOOK_COMBOS = COMBO_DEFS.map(([name, tc, ts, bc, bs], i) => ({
+      id: i,
+      name,
+      topChoice: tc, topStyle: ts, bottomChoice: bc, bottomStyle: bs,
+      cls: "combo",
+    }));
+
+    const BOTTOM_COLORS = [1, 2, 3, 4, 5, 6].map((s) => ({
+      id: s,
+      name: `配色 ${s}`,
+      bottomStyle: s,
+      cls: "bottom",
+    }));
+
+    const STYLE_OUTFITS = [
+      { id: 0, name: "学院少女", tag: "JK制服", skin: 1, hairstyle: 1, hairColor: 7, eyes: 1, eyeColor: 6, topChoice: 2, topStyle: 1, bottomChoice: 1, bottomStyle: 4, blush: 0, tears: 0, sweat: 0, stageAcc: 0, bg: 2 },
+      { id: 1, name: "樱花午后", tag: "温柔日常", skin: 1, hairstyle: 4, hairColor: 11, eyes: 2, eyeColor: 6, topChoice: 3, topStyle: 2, bottomChoice: 1, bottomStyle: 5, blush: 2, tears: 0, sweat: 0, stageAcc: 2, bg: 2 },
+      { id: 2, name: "甜酷街头", tag: "元气辣妹", skin: 2, hairstyle: 2, hairColor: 5, eyes: 1, eyeColor: 3, topChoice: 4, topStyle: 3, bottomChoice: 2, bottomStyle: 2, blush: 0, tears: 0, sweat: 0, stageAcc: 0, bg: 4 },
+      { id: 3, name: "清冷学霸", tag: "简约知性", skin: 1, hairstyle: 3, hairColor: 7, eyes: 3, eyeColor: 8, topChoice: 5, topStyle: 1, bottomChoice: 3, bottomStyle: 1, blush: 0, tears: 0, sweat: 0, stageAcc: 0, bg: 5 },
+      { id: 4, name: "公主茶会", tag: "华丽浪漫", skin: 1, hairstyle: 5, hairColor: 1, eyes: 1, eyeColor: 6, topChoice: 1, topStyle: 5, bottomChoice: 1, bottomStyle: 5, blush: 1, tears: 0, sweat: 0, stageAcc: 1, bg: 6 },
+      { id: 5, name: "夏日海风", tag: "清爽度假", skin: 2, hairstyle: 2, hairColor: 3, eyes: 1, eyeColor: 4, topChoice: 5, topStyle: 3, bottomChoice: 2, bottomStyle: 4, blush: 2, tears: 0, sweat: 0, stageAcc: 3, bg: 8 },
+      { id: 6, name: "暗夜魔女", tag: "神秘哥特", skin: 1, hairstyle: 1, hairColor: 14, eyes: 3, eyeColor: 6, topChoice: 2, topStyle: 6, bottomChoice: 3, bottomStyle: 3, blush: 0, tears: 0, sweat: 0, stageAcc: 4, bg: 1 },
+      { id: 7, name: "薄荷清晨", tag: "清新自然", skin: 1, hairstyle: 4, hairColor: 15, eyes: 2, eyeColor: 3, topChoice: 3, topStyle: 6, bottomChoice: 1, bottomStyle: 6, blush: 0, tears: 0, sweat: 0, stageAcc: 0, bg: 3 },
+      { id: 8, name: "秋日私语", tag: "复古文艺", skin: 3, hairstyle: 5, hairColor: 6, eyes: 2, eyeColor: 1, topChoice: 3, topStyle: 4, bottomChoice: 3, bottomStyle: 4, blush: 2, tears: 0, sweat: 0, stageAcc: 5, bg: 11 },
+      { id: 9, name: "泪光少女", tag: "情感戏", skin: 1, hairstyle: 1, hairColor: 7, eyes: 2, eyeColor: 4, topChoice: 2, topStyle: 2, bottomChoice: 1, bottomStyle: 2, blush: 1, tears: 3, sweat: 0, stageAcc: 0, bg: 7 },
+      { id: 10, name: "银发幻想", tag: "奇幻风", skin: 1, hairstyle: 5, hairColor: 2, eyes: 1, eyeColor: 10, topChoice: 1, topStyle: 4, bottomChoice: 3, bottomStyle: 5, blush: 0, tears: 0, sweat: 0, stageAcc: 6, bg: 10 },
+      { id: 11, name: "运动元气", tag: "活力系", skin: 2, hairstyle: 3, hairColor: 4, eyes: 1, eyeColor: 2, topChoice: 4, topStyle: 1, bottomChoice: 2, bottomStyle: 1, blush: 0, tears: 0, sweat: 1, stageAcc: 0, bg: 9 },
+      { id: 12, name: "深肤辣妹", tag: "自信酷飒", skin: 4, hairstyle: 2, hairColor: 8, eyes: 1, eyeColor: 7, topChoice: 4, topStyle: 5, bottomChoice: 2, bottomStyle: 5, blush: 2, tears: 0, sweat: 0, stageAcc: 7, bg: 1 },
+      { id: 13, name: "古典长裙", tag: "优雅礼服", skin: 1, hairstyle: 4, hairColor: 6, eyes: 2, eyeColor: 5, topChoice: 1, topStyle: 3, bottomChoice: 3, bottomStyle: 2, blush: 1, tears: 0, sweat: 0, stageAcc: 1, bg: 6 },
+      { id: 14, name: "紧张面试", tag: "剧情向", skin: 1, hairstyle: 3, hairColor: 6, eyes: 1, eyeColor: 1, topChoice: 2, topStyle: 1, bottomChoice: 1, bottomStyle: 1, blush: 0, tears: 0, sweat: 1, stageAcc: 0, bg: 0 },
+      { id: 15, name: "星空约会", tag: "梦幻夜", skin: 1, hairstyle: 1, hairColor: 11, eyes: 1, eyeColor: 6, topChoice: 3, topStyle: 5, bottomChoice: 1, bottomStyle: 3, blush: 1, tears: 0, sweat: 0, stageAcc: 6, bg: 1 },
+      { id: 16, name: "猫耳女仆", tag: "可爱系", skin: 1, hairstyle: 2, hairColor: 7, eyes: 2, eyeColor: 6, topChoice: 2, topStyle: 2, bottomChoice: 1, bottomStyle: 1, blush: 1, tears: 0, sweat: 0, stageAcc: 2, bg: 2 },
+      { id: 17, name: "兔耳甜心", tag: "萌系", skin: 1, hairstyle: 4, hairColor: 11, eyes: 1, eyeColor: 8, topChoice: 3, topStyle: 2, bottomChoice: 1, bottomStyle: 5, blush: 2, tears: 0, sweat: 0, stageAcc: 7, bg: 7 },
+      { id: 18, name: "魔女之夜", tag: "哥特", skin: 1, hairstyle: 5, hairColor: 14, eyes: 3, eyeColor: 6, topChoice: 2, topStyle: 6, bottomChoice: 3, bottomStyle: 3, blush: 0, tears: 0, sweat: 0, stageAcc: 4, bg: 1 },
+      { id: 19, name: "海滩草帽", tag: "度假", skin: 2, hairstyle: 2, hairColor: 3, eyes: 1, eyeColor: 4, topChoice: 5, topStyle: 3, bottomChoice: 2, bottomStyle: 4, blush: 2, tears: 0, sweat: 0, stageAcc: 3, bg: 8 },
+      { id: 20, name: "公主加冕", tag: "华丽", skin: 1, hairstyle: 5, hairColor: 1, eyes: 1, eyeColor: 6, topChoice: 1, topStyle: 5, bottomChoice: 3, bottomStyle: 2, blush: 1, tears: 0, sweat: 0, stageAcc: 1, bg: 6 },
+      { id: 21, name: "文艺知性", tag: "知性", skin: 1, hairstyle: 3, hairColor: 6, eyes: 2, eyeColor: 1, topChoice: 5, topStyle: 1, bottomChoice: 3, bottomStyle: 1, blush: 0, tears: 0, sweat: 0, stageAcc: 0, bg: 5 },
+      { id: 22, name: "酷飒街头", tag: "街头", skin: 2, hairstyle: 2, hairColor: 7, eyes: 1, eyeColor: 7, topChoice: 4, topStyle: 5, bottomChoice: 2, bottomStyle: 1, blush: 0, tears: 0, sweat: 0, stageAcc: 0, bg: 4 },
+      { id: 23, name: "护士温柔", tag: "治愈", skin: 1, hairstyle: 1, hairColor: 7, eyes: 2, eyeColor: 4, topChoice: 2, topStyle: 1, bottomChoice: 1, bottomStyle: 2, blush: 1, tears: 0, sweat: 0, stageAcc: 0, bg: 3 },
+      { id: 24, name: "花嫁圣洁", tag: "婚礼", skin: 1, hairstyle: 4, hairColor: 2, eyes: 2, eyeColor: 6, topChoice: 1, topStyle: 3, bottomChoice: 3, bottomStyle: 5, blush: 2, tears: 0, sweat: 0, stageAcc: 6, bg: 6 },
+      { id: 25, name: "恶魔少女", tag: "暗黑萌", skin: 1, hairstyle: 1, hairColor: 8, eyes: 3, eyeColor: 10, topChoice: 4, topStyle: 6, bottomChoice: 2, bottomStyle: 5, blush: 0, tears: 0, sweat: 0, stageAcc: 4, bg: 1 },
+      { id: 26, name: "天使降临", tag: "神圣", skin: 1, hairstyle: 5, hairColor: 2, eyes: 1, eyeColor: 9, topChoice: 3, topStyle: 1, bottomChoice: 3, bottomStyle: 2, blush: 0, tears: 0, sweat: 0, stageAcc: 1, bg: 10 },
+      { id: 27, name: "耳机宅女", tag: "二次元", skin: 1, hairstyle: 3, hairColor: 12, eyes: 1, eyeColor: 5, topChoice: 4, topStyle: 2, bottomChoice: 2, bottomStyle: 3, blush: 0, tears: 0, sweat: 0, stageAcc: 6, bg: 1 },
+      { id: 28, name: "围巾暖冬", tag: "冬日", skin: 1, hairstyle: 4, hairColor: 6, eyes: 2, eyeColor: 1, topChoice: 3, topStyle: 4, bottomChoice: 1, bottomStyle: 1, blush: 2, tears: 0, sweat: 0, stageAcc: 5, bg: 11 },
+      { id: 29, name: "制服肩章", tag: "军装风", skin: 1, hairstyle: 3, hairColor: 7, eyes: 3, eyeColor: 7, topChoice: 2, topStyle: 1, bottomChoice: 1, bottomStyle: 1, blush: 0, tears: 0, sweat: 0, stageAcc: 0, bg: 5 },
+      { id: 30, name: "贴纸元气", tag: "俏皮", skin: 2, hairstyle: 2, hairColor: 10, eyes: 1, eyeColor: 2, topChoice: 5, topStyle: 2, bottomChoice: 2, bottomStyle: 2, blush: 2, tears: 0, sweat: 0, stageAcc: 7, bg: 9 },
+      { id: 31, name: "和风浴衣", tag: "日系", skin: 1, hairstyle: 1, hairColor: 7, eyes: 2, eyeColor: 3, topChoice: 1, topStyle: 4, bottomChoice: 3, bottomStyle: 4, blush: 1, tears: 0, sweat: 0, stageAcc: 2, bg: 2 },
+    ];
+
+    const EXPR_ITEMS = [
+      { id: 0, name: "素颜", blush: 0, tears: 0, sweat: 0 },
+      { id: 1, name: "害羞脸红", blush: 1, tears: 0, sweat: 0 },
+      { id: 2, name: "淡淡红晕", blush: 2, tears: 0, sweat: 0 },
+      { id: 3, name: "含泪", blush: 0, tears: 1, sweat: 0 },
+      { id: 4, name: "泫然欲泣", blush: 1, tears: 2, sweat: 0 },
+      { id: 5, name: "梨花带雨", blush: 2, tears: 4, sweat: 0 },
+      { id: 6, name: "大哭", blush: 1, tears: 8, sweat: 0 },
+      { id: 7, name: "紧张流汗", blush: 0, tears: 0, sweat: 1 },
+      { id: 8, name: "又羞又急", blush: 1, tears: 0, sweat: 1 },
+      { id: 9, name: "微泪", blush: 0, tears: 9, sweat: 0 },
+      { id: 10, name: "泪痕", blush: 1, tears: 10, sweat: 0 },
+      { id: 11, name: "抽泣", blush: 2, tears: 11, sweat: 0 },
+      { id: 12, name: "泪光闪烁", blush: 0, tears: 12, sweat: 0 },
+      { id: 13, name: "强忍泪水", blush: 1, tears: 13, sweat: 0 },
+      { id: 14, name: "崩溃大哭", blush: 2, tears: 14, sweat: 0 },
+    ];
+
+    const ACC_ITEMS = [
+      { id: 0, name: "无装饰", stageAcc: 0 },
+      { id: 1, name: "金色光环", stageAcc: 1 },
+      { id: 2, name: "樱花飘落", stageAcc: 2 },
+      { id: 3, name: "海风泡泡", stageAcc: 3 },
+      { id: 4, name: "星尘闪烁", stageAcc: 4 },
+      { id: 5, name: "秋叶纷飞", stageAcc: 5 },
+      { id: 6, name: "魔法星光", stageAcc: 6 },
+      { id: 7, name: "爱心光晕", stageAcc: 7 },
+      { id: 8, name: "彩虹涟漪", stageAcc: 8 },
+      { id: 9, name: "雪花飘落", stageAcc: 9 },
+      { id: 10, name: "萤火虫", stageAcc: 10 },
+      { id: 11, name: "羽毛纷飞", stageAcc: 11 },
+      { id: 12, name: "泡泡雨", stageAcc: 12 },
+      { id: 13, name: "金光洒落", stageAcc: 13 },
+      { id: 14, name: "紫雾弥漫", stageAcc: 14 },
+      { id: 15, name: "纸鹤飞舞", stageAcc: 15 },
+    ];
+
+    const TEAR_PATHS = {
+      1: "Misc/tears.png",
+      2: "Misc/tears1.png",
+      3: "Misc/tears2.png",
+      4: "Misc/tears1_2.png",
+      5: "Misc/tears1_3.png",
+      6: "Misc/tears1_4.png",
+      7: "Misc/tears1_5.png",
+      8: "Misc/tears2_3.png",
+      9: "Misc/tears1_1.png",
+      10: "Misc/tears2_1.png",
+      11: "Misc/tears2_2.png",
+      12: "Misc/tears2_4.png",
+      13: "Misc/tears2_5.png",
+      14: "Misc/tears2.png",
+    };
+
+    const CATS = [
+      { id: "outfit", label: "套装" },
+      { id: "hairLook", label: "发色库" },
+      { id: "eyeLook", label: "瞳色库" },
+      { id: "skin", label: "肤色" },
+      { id: "hair", label: "发型" },
+      { id: "eyes", label: "眼型" },
+      { id: "topStyle", label: "上衣款" },
+      { id: "topColor", label: "上衣色" },
+      { id: "topAll", label: "上衣库" },
+      { id: "combo", label: "搭配" },
+      { id: "bottomStyle", label: "下装款" },
+      { id: "bottomColor", label: "下装色" },
+      { id: "bottomAll", label: "下装库" },
+      { id: "expr", label: "表情" },
+      { id: "acc", label: "场景" },
+      { id: "bg", label: "背景" },
+    ];
+
+    const WARDROBE = {
+      outfit: STYLE_OUTFITS,
+      hairLook: HAIR_LOOKS,
+      eyeLook: EYE_LOOKS,
+      skin: [
+        { id: 1, name: "瓷白肤", path: "Base/base1.png", cls: "skin" },
+        { id: 2, name: "自然肤", path: "Base/base2.png", cls: "skin" },
+        { id: 3, name: "小麦肤", path: "Base/base3.png", cls: "skin" },
+        { id: 4, name: "深肤色", path: "Base/base4.png", cls: "skin" },
+        { id: 5, name: "巧克力肤", path: "Base/base5.png", cls: "skin" },
+      ],
+      hair: [
+        { id: 1, name: "姬切长发", cls: "hair" },
+        { id: 2, name: "双马尾", cls: "hair" },
+        { id: 3, name: "清爽短发", cls: "hair" },
+        { id: 4, name: "波浪中发", cls: "hair" },
+        { id: 5, name: "飘逸长发", cls: "hair" },
+      ],
+      eyes: [
+        { id: 1, name: "圆润杏眼", cls: "eyes" },
+        { id: 2, name: "温柔下垂眼", cls: "eyes" },
+        { id: 3, name: "锐利细眼", cls: "eyes" },
+      ],
+      topStyle: TOP_STYLES,
+      topColor: TOP_COLORS,
+      topAll: TOP_ITEMS.map((x) => ({ ...x, cls: "topAll" })),
+      combo: LOOK_COMBOS,
+      bottomStyle: BOTTOM_STYLES,
+      bottomColor: BOTTOM_COLORS,
+      bottomAll: BOTTOM_ITEMS.map((x) => ({ ...x, cls: "bottomAll" })),
+      expr: EXPR_ITEMS,
+      acc: ACC_ITEMS,
+      bg: [
+        "晨光蕾丝", "星空紫夜", "樱花粉", "薄荷清晨", "午后暖阳", "都市夜景",
+        "薰衣草梦", "珊瑚晚霞", "冰雪蓝", "春日嫩绿", "魔法紫", "秋叶棕",
+      ].map((name, i) => ({ id: i, name })),
+    };
+
+    const DEFAULT = {
+      outfit: 0,
+      skin: 1, hairstyle: 1, hairColor: 7, eyes: 1, eyeColor: 6,
+      topChoice: 2, topStyle: 1, bottomChoice: 1, bottomStyle: 4,
+      blush: 0, tears: 0, sweat: 0, stageAcc: 0, bg: 2,
+    };
+
+    let state = { ...DEFAULT };
+    let cat = "outfit";
+    const $ = (id) => document.getElementById(id);
+    const imgCache = new Map();
+    const layerEls = {
+      base: $("ly-base"), bottom: $("ly-bottom"), top: $("ly-top"),
+      brow: $("ly-brow"), eyes: $("ly-eyes"), mouth: $("ly-mouth"),
+      misc1: $("ly-misc1"), misc2: $("ly-misc2"), misc3: $("ly-misc3"),
+      hair: $("ly-hair"),
+    };
+    const prevLayerPaths = {};
+    const pendingLayerPaths = {};
+    let firstPaint = true;
+    let renderQueued = false;
+    let gridDirty = true;
+    let colorsDirty = true;
+
+    function asset(path) { return `${CDN}/${path}`; }
+
+    function bottomPath(choice, style) {
+      if (choice === 3 && style === 2) return "Bottoms/bottom3_2.PNG";
+      return `Bottoms/bottom${choice}_${style}.png`;
+    }
+
+    function miscLayerPaths(s) {
+      const paths = [];
+      if (s.blush === 1) paths.push("Misc/blush.png");
+      if (s.blush === 2) paths.push("Misc/blush_2.png");
+      if (s.tears && TEAR_PATHS[s.tears]) paths.push(TEAR_PATHS[s.tears]);
+      if (s.sweat) paths.push("Misc/sweat.png");
+      return paths;
+    }
+
+    function layerEntries(s) {
+      const misc = miscLayerPaths(s);
+      return {
+        base: `Base/base${s.skin}.png`,
+        bottom: bottomPath(s.bottomChoice, s.bottomStyle),
+        top: `Tops/top${s.topChoice}_${s.topStyle}.png`,
+        brow: `Eyebrows/eyebrows${s.skin}_1.png`,
+        eyes: `Eyes/eyes${s.eyes}_${s.eyeColor}.png`,
+        mouth: `Mouth/mouth${s.skin}_1.png`,
+        misc1: misc[0] || "",
+        misc2: misc[1] || "",
+        misc3: misc[2] || "",
+        hair: `Hair/hair${s.hairstyle}_${s.hairColor}.png`,
+      };
+    }
+
+    function preloadImage(url) {
+      if (imgCache.has(url)) return imgCache.get(url);
+      const p = new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.decoding = "async";
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error(url));
+        img.src = url;
+      });
+      imgCache.set(url, p);
+      return p;
+    }
+
+    function setLayerSrc(key, path) {
+      const el = layerEls[key];
+      if (!path) {
+        el.removeAttribute("src");
+        prevLayerPaths[key] = "";
+        delete pendingLayerPaths[key];
+        return;
+      }
+      if (prevLayerPaths[key] === path) return;
+      pendingLayerPaths[key] = path;
+      const url = asset(path);
+      preloadImage(url).then(() => {
+        if (pendingLayerPaths[key] !== path) return;
+        el.src = url;
+        prevLayerPaths[key] = path;
+        delete pendingLayerPaths[key];
+      }).catch(() => delete pendingLayerPaths[key]);
+    }
+
+    function invalidateLayers() {
+      Object.keys(prevLayerPaths).forEach((k) => { prevLayerPaths[k] = ""; });
+    }
+
+    function updateLayers(s = state) {
+      const layers = layerEntries(s);
+      for (const key of Object.keys(layerEls)) setLayerSrc(key, layers[key]);
+    }
+
+    function renderStageAcc() {
+      const box = $("stageAcc");
+      const id = state.stageAcc;
+      const html = {
+        0: "",
+        1: `<div style="position:absolute;left:50%;top:8%;width:120px;height:24px;transform:translateX(-50%);border:3px solid rgba(251,191,36,.75);border-radius:50%;box-shadow:0 0 18px rgba(251,191,36,.4)"></div>`,
+        2: `<div style="position:absolute;inset:0;overflow:hidden">${Array.from({length:14},(_,i)=>`<span style="position:absolute;left:${8+i*6}%;top:${5+(i%4)*8}%;font-size:${10+(i%3)*4}px;opacity:.55;animation:float ${2+i%3}s ease-in-out infinite">🌸</span>`).join("")}</div>`,
+        3: `<div style="position:absolute;inset:0">${Array.from({length:10},(_,i)=>`<span style="position:absolute;left:${10+i*8}%;bottom:${8+(i%3)*12}%;width:${8+i%4}px;height:${8+i%4}px;border-radius:50%;background:rgba(147,197,253,.45)"></span>`).join("")}</div>`,
+        4: `<div style="position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:24px 24px;opacity:.22"></div>`,
+        5: `<div style="position:absolute;inset:0">${Array.from({length:12},(_,i)=>`<span style="position:absolute;left:${6+i*7}%;top:${10+(i%5)*10}%;opacity:.5">🍂</span>`).join("")}</div>`,
+        6: `<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 20%, rgba(192,132,252,.25) 0%, transparent 45%)"></div>`,
+        7: `<div style="position:absolute;inset:0">${Array.from({length:8},(_,i)=>`<span style="position:absolute;left:${12+i*10}%;top:${15+(i%3)*6}%;font-size:12px;opacity:.45">💗</span>`).join("")}</div>`,
+        8: `<div style="position:absolute;inset:0;background:conic-gradient(from 0deg, transparent, rgba(244,114,182,.12), rgba(147,197,253,.12), transparent);opacity:.8"></div>`,
+        9: `<div style="position:absolute;inset:0;overflow:hidden">${Array.from({length:18},(_,i)=>`<span style="position:absolute;left:${5+i*5}%;top:${8+(i%6)*12}%;font-size:${8+(i%2)*4}px;opacity:.5;color:#fff">❄</span>`).join("")}</div>`,
+        10: `<div style="position:absolute;inset:0">${Array.from({length:12},(_,i)=>`<span style="position:absolute;left:${8+i*7}%;top:${20+(i%4)*15}%;font-size:10px;opacity:.6;color:#bef264">✦</span>`).join("")}</div>`,
+        11: `<div style="position:absolute;inset:0">${Array.from({length:10},(_,i)=>`<span style="position:absolute;left:${10+i*8}%;top:${12+(i%5)*12}%;opacity:.4;font-size:14px">🪶</span>`).join("")}</div>`,
+        12: `<div style="position:absolute;inset:0">${Array.from({length:16},(_,i)=>`<span style="position:absolute;left:${6+i*5}%;top:${10+(i%4)*18}%;width:${10+i%3}px;height:${10+i%3}px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(147,197,253,.2)"></span>`).join("")}</div>`,
+        13: `<div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 10%, rgba(251,191,36,.2) 0%, transparent 40%),radial-gradient(circle at 70% 20%, rgba(251,191,36,.15) 0%, transparent 35%)"></div>`,
+        14: `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 80%, rgba(139,92,246,.2) 0%, transparent 50%)"></div>`,
+        15: `<div style="position:absolute;inset:0">${Array.from({length:10},(_,i)=>`<span style="position:absolute;left:${8+i*8}%;top:${15+(i%4)*12}%;font-size:12px;opacity:.5">🕊</span>`).join("")}</div>`,
+      };
+      box.innerHTML = html[id] || "";
+    }
+
+    function renderFxOverlay() {
+      const box = $("stageFx");
+      const fx = state.bg;
+      const accents = ["#fda4af","#fbbf24","#fda4af","#34d399","#fdba74","#94a3b8","#c4b5fd","#fca5a5","#67e8f9","#bef264","#e879f9","#d97706"];
+      const c = accents[fx] || "#fff";
+      box.innerHTML = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%, ${c}22 0%, transparent 55%)"></div>`;
+    }
+
+    function topItem() {
+      const base = TOP_BASE[state.topChoice - 1] || "上衣";
+      return TOP_ITEMS.find((x) => x.topChoice === state.topChoice && x.topStyle === state.topStyle)
+        || { name: `${base} · 配色 ${state.topStyle}` };
+    }
+    function bottomItem() {
+      const base = BOTTOM_BASE[state.bottomChoice - 1] || "下装";
+      return BOTTOM_ITEMS.find((x) => x.bottomChoice === state.bottomChoice && x.bottomStyle === state.bottomStyle)
+        || { name: `${base} · 配色 ${state.bottomStyle}` };
+    }
+    function exprItem() { return EXPR_ITEMS.find((x) => x.blush === state.blush && x.tears === state.tears && x.sweat === state.sweat); }
+
+    function updateStageChrome() {
+      $("stage").style.background = BGS[state.bg] || BGS[0];
+      renderFxOverlay();
+      renderStageAcc();
+      const outfit = STYLE_OUTFITS[state.outfit];
+      $("modelName").textContent = outfit?.name || "自定义造型";
+      const hair = WARDROBE.hair.find((x) => x.id === state.hairstyle)?.name || "";
+      const hairC = HAIR_COLORS[state.hairColor - 1] || "";
+      const eyeC = EYE_COLORS[state.eyeColor - 1] || "";
+      const top = topItem()?.name || "";
+      const bottom = bottomItem()?.name || "";
+      $("lookSummary").textContent = `${hairC} · ${hair} · ${eyeC}瞳 · ${top} · ${bottom}`;
+      updateEquipCount();
+      updateTags();
+    }
+
+    function updateEquipCount() {
+      let n = 6;
+      if (state.blush || state.tears || state.sweat) n++;
+      if (state.stageAcc) n++;
+      $("equipCount").textContent = n;
+    }
+
+    function updateTags() {
+      const outfit = STYLE_OUTFITS[state.outfit];
+      const tags = [];
+      if (outfit?.tag) tags.push(outfit.tag);
+      tags.push(HAIR_COLORS[state.hairColor - 1]);
+      tags.push(EYE_COLORS[state.eyeColor - 1]);
+      if (exprItem() && exprItem().id) tags.push(exprItem().name);
+      if (state.stageAcc) tags.push(ACC_ITEMS[state.stageAcc]?.name || "");
+      $("tags").innerHTML = tags.filter(Boolean).map((t, i) =>
+        `<span class="tag${i === 0 ? " accent" : ""}">${t}</span>`).join("");
+    }
+
+    function renderDoll() {
+      if (renderQueued) return;
+      renderQueued = true;
+      requestAnimationFrame(() => {
+        renderQueued = false;
+        if (firstPaint) $("loading").classList.add("show");
+        updateLayers();
+        updateStageChrome();
+        if (firstPaint) {
+          Promise.allSettled(
+            Object.values(layerEntries(state)).filter(Boolean).map((p) => preloadImage(asset(p)))
+          ).finally(() => {
+            $("loading").classList.remove("show");
+            firstPaint = false;
+          });
+        }
+      });
+    }
+
+    async function drawState(canvas, s) {
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, W, H);
+      const layers = layerEntries(s);
+      const imgs = await Promise.all(
+        Object.values(layers).filter(Boolean).map(async (rel) => {
+          try { return await preloadImage(asset(rel)); } catch { return null; }
+        })
+      );
+      for (const img of imgs) if (img) ctx.drawImage(img, 0, 0, W, H);
+    }
+
+    function outfitThumbPaths(o) {
+      return {
+        hair: `Hair/hair${o.hairstyle}_${o.hairColor}.png`,
+        top: `Tops/top${o.topChoice}_${o.topStyle}.png`,
+        bottom: bottomPath(o.bottomChoice, o.bottomStyle),
+      };
+    }
+
+    function outfitThumbHtml(o) {
+      const p = outfitThumbPaths(o);
+      return `<div class="thumb img outfit">
+        <img class="ly-h" src="${asset(p.hair)}" alt="" loading="lazy" decoding="async" />
+        <img class="ly-t" src="${asset(p.top)}" alt="" loading="lazy" decoding="async" />
+        <img class="ly-b" src="${asset(p.bottom)}" alt="" loading="lazy" decoding="async" />
+      </div>`;
+    }
+
+    function comboThumbHtml(item) {
+      const top = `Tops/top${item.topChoice}_${item.topStyle}.png`;
+      const bot = bottomPath(item.bottomChoice, item.bottomStyle);
+      return `<div class="thumb img combo">
+        <img class="ly-t" src="${asset(top)}" alt="" loading="lazy" decoding="async" />
+        <img class="ly-b" src="${asset(bot)}" alt="" loading="lazy" decoding="async" />
+      </div>`;
+    }
+
+    function thumbPath(item) {
+      if (cat === "hairLook") return item.path;
+      if (cat === "eyeLook") return item.path;
+      if (cat === "hair") return `Hair/hair${item.id}_${state.hairColor}.png`;
+      if (cat === "eyes") return `Eyes/eyes${item.id}_${state.eyeColor}.png`;
+      if (cat === "topColor") return `Tops/top${state.topChoice}_${item.topStyle}.png`;
+      if (cat === "bottomColor") return bottomPath(state.bottomChoice, item.bottomStyle);
+      if (cat === "topAll" || cat === "bottomAll") return item.path;
+      if (item.path) return item.path;
+      return "";
+    }
+
+    function swatchPath(key, val) {
+      if (key === "hairColor") return `Hair/hair${state.hairstyle}_${val}.png`;
+      if (key === "eyeColor") return `Eyes/eyes${state.eyes}_${val}.png`;
+      return "";
+    }
+
+    function isActive(item) {
+      if (cat === "outfit") return state.outfit === item.id;
+      if (cat === "hairLook") return state.hairstyle === item.hairstyle && state.hairColor === item.hairColor;
+      if (cat === "eyeLook") return state.eyes === item.eyes && state.eyeColor === item.eyeColor;
+      if (cat === "skin") return state.skin === item.id;
+      if (cat === "hair") return state.hairstyle === item.id;
+      if (cat === "eyes") return state.eyes === item.id;
+      if (cat === "topStyle") return state.topChoice === item.topChoice;
+      if (cat === "topColor") return state.topStyle === item.topStyle;
+      if (cat === "bottomStyle") return state.bottomChoice === item.bottomChoice;
+      if (cat === "bottomColor") return state.bottomStyle === item.bottomStyle;
+      if (cat === "topAll") return state.topChoice === item.topChoice && state.topStyle === item.topStyle;
+      if (cat === "bottomAll") return state.bottomChoice === item.bottomChoice && state.bottomStyle === item.bottomStyle;
+      if (cat === "combo") return state.topChoice === item.topChoice && state.topStyle === item.topStyle && state.bottomChoice === item.bottomChoice && state.bottomStyle === item.bottomStyle;
+      if (cat === "expr") return state.blush === item.blush && state.tears === item.tears && state.sweat === item.sweat;
+      if (cat === "acc") return state.stageAcc === item.stageAcc;
+      if (cat === "bg") return state.bg === item.id;
+      return false;
+    }
+
+    function applyItem(item) {
+      if (cat === "outfit") {
+        const p = STYLE_OUTFITS[item.id];
+        if (p) Object.assign(state, { ...p });
+        state.outfit = item.id;
+        invalidateLayers();
+        colorsDirty = true;
+      } else if (cat === "hairLook") {
+        state.hairstyle = item.hairstyle;
+        state.hairColor = item.hairColor;
+        colorsDirty = true;
+      } else if (cat === "eyeLook") {
+        state.eyes = item.eyes;
+        state.eyeColor = item.eyeColor;
+        colorsDirty = true;
+      } else if (cat === "skin") {
+        state.skin = item.id;
+      } else if (cat === "hair") {
+        state.hairstyle = item.id;
+        colorsDirty = true;
+      } else if (cat === "eyes") {
+        state.eyes = item.id;
+        colorsDirty = true;
+      } else if (cat === "topStyle") {
+        state.topChoice = item.topChoice;
+        gridDirty = true;
+      } else if (cat === "topColor") {
+        state.topStyle = item.topStyle;
+      } else if (cat === "bottomStyle") {
+        state.bottomChoice = item.bottomChoice;
+        gridDirty = true;
+      } else if (cat === "bottomColor") {
+        state.bottomStyle = item.bottomStyle;
+      } else if (cat === "topAll") {
+        state.topChoice = item.topChoice;
+        state.topStyle = item.topStyle;
+      } else if (cat === "bottomAll") {
+        state.bottomChoice = item.bottomChoice;
+        state.bottomStyle = item.bottomStyle;
+      } else if (cat === "combo") {
+        state.topChoice = item.topChoice;
+        state.topStyle = item.topStyle;
+        state.bottomChoice = item.bottomChoice;
+        state.bottomStyle = item.bottomStyle;
+      } else if (cat === "expr") {
+        state.blush = item.blush;
+        state.tears = item.tears;
+        state.sweat = item.sweat;
+      } else if (cat === "acc") {
+        state.stageAcc = item.stageAcc;
+      } else if (cat === "bg") {
+        state.bg = item.id;
+        updateStageChrome();
+        updateActiveStates();
+        return;
+      }
+      renderDoll();
+      updateActiveStates();
+    }
+
+    function colorSection() {
+      if (cat === "hair") return { key: "hairColor", count: 15, labels: HAIR_COLORS, label: "发色", cls: "hair" };
+      if (cat === "eyes") return { key: "eyeColor", count: 10, labels: EYE_COLORS, label: "瞳色", cls: "eyes" };
+      return null;
+    }
+
+    function updateActiveStates() {
+      $("grid").querySelectorAll(".item").forEach((el) => {
+        const id = Number(el.dataset.id);
+        const item = (WARDROBE[cat] || []).find((x) => x.id === id);
+        el.classList.toggle("active", item ? isActive(item) : false);
+      });
+      const sec = colorSection();
+      if (!sec) return;
+      $("colors").querySelectorAll(".sw").forEach((el) => {
+        el.classList.toggle("on", Number(el.dataset.val) === state[sec.key]);
+      });
+    }
+
+    function buildCats() {
+      $("cats").innerHTML = "";
+      CATS.forEach((c) => {
+        const b = document.createElement("button");
+        b.className = "cat" + (c.id === cat ? " active" : "");
+        b.innerHTML = `${c.label}<span class="n">${WARDROBE[c.id]?.length || 0}</span>`;
+        b.onclick = () => {
+          cat = c.id;
+          $("search").value = "";
+          gridDirty = true;
+          colorsDirty = true;
+          buildCats();
+          buildGrid();
+        };
+        $("cats").appendChild(b);
+      });
+    }
+
+    function searchPlaceholder() {
+      if (cat === "topColor") return `当前 ${TOP_BASE[state.topChoice - 1] || "上衣"} 的 6 种配色…`;
+      if (cat === "bottomColor") return `当前 ${BOTTOM_BASE[state.bottomChoice - 1] || "下装"} 的 6 种配色…`;
+      if (cat === "topStyle") return "5 种上衣版型（水手服/衬衫背心/开衫/卫衣/T恤）…";
+      if (cat === "topAll") return "全部 30 件上衣（5 版型 × 6 配色）…";
+      if (cat === "combo") return "24 种原生 PNG 上下装搭配…";
+      if (cat === "bottomStyle") return "3 种下装版型（百褶裙/短裤/长裙）…";
+      if (cat === "bottomAll") return "全部 18 件下装（3 版型 × 6 配色）…";
+      if (cat === "hairLook") return "75 种发型+发色一键搭配…";
+      if (cat === "eyeLook") return "30 种眼型+瞳色一键搭配…";
+      return "搜索单品…";
+    }
+
+    function buildGrid() {
+      if (!gridDirty) { updateActiveStates(); return; }
+      gridDirty = false;
+      $("search").placeholder = searchPlaceholder();
+      const q = ($("search").value || "").trim().toLowerCase();
+      const list = (WARDROBE[cat] || []).filter((it) => !q || it.name.toLowerCase().includes(q));
+      const grid = $("grid");
+      grid.innerHTML = "";
+      list.forEach((item) => {
+        const el = document.createElement("button");
+        el.className = "item";
+        el.dataset.id = String(item.id);
+        const rel = thumbPath(item);
+        const bgEmoji = cat === "bg" ? ["🌅","🌌","🌸","🌿","☀️","🌃","💜","🌇","❄️","🍃","🔮","🍂"][item.id] : null;
+        const accEmoji = cat === "acc" ? ["✨","😇","🌸","🫧","⭐","🍂","🔮","💗","🌈","❄️","✦","🪶","🫧","✨","💜","🕊"][item.id] : null;
+        const exprEmoji = cat === "expr" ? ["😐","😊","☺️","🥺","😢","😭","😭","😅","😳","🥲","😿","😭","✨","😢","😭"][item.id] : null;
+        let thumb;
+        if (cat === "outfit") {
+          thumb = outfitThumbHtml(item);
+        } else if (cat === "combo") {
+          thumb = comboThumbHtml(item);
+        } else if (rel) {
+          thumb = `<div class="thumb img ${item.cls || cat}"><img src="${asset(rel)}" alt="" loading="lazy" decoding="async" /></div>`;
+        } else {
+          const em = accEmoji || exprEmoji || bgEmoji || "✨";
+          thumb = `<div class="thumb"><span class="emoji">${em}</span></div>`;
+        }
+        el.innerHTML = `${thumb}<div class="name">${item.name}</div>`;
+        el.onclick = () => applyItem(item);
+        grid.appendChild(el);
+      });
+      buildColors();
+      updateActiveStates();
+    }
+
+    function buildColors() {
+      const box = $("colors");
+      const sec = colorSection();
+      if (!sec) { box.classList.add("hide"); return; }
+      box.classList.remove("hide");
+      if (!colorsDirty && box.dataset.built === cat) { updateActiveStates(); return; }
+      colorsDirty = false;
+      box.dataset.built = cat;
+      box.innerHTML = `<span class="clabel">${sec.label}（编号对应素材原色，切换发型后以色块预览为准）</span>`;
+      for (let i = 1; i <= sec.count; i++) {
+        const btn = document.createElement("button");
+        btn.className = `sw ${sec.cls}`;
+        btn.dataset.val = String(i);
+        btn.title = sec.labels[i - 1] || `${sec.label} ${i}`;
+        const path = swatchPath(sec.key, i);
+        const label = sec.labels[i - 1] || `${i}`;
+        btn.innerHTML = `<div class="preview"><img src="${asset(path)}" alt="" loading="lazy" decoding="async" /></div><span class="sw-name">${label}</span>`;
+        btn.onclick = () => {
+          state[sec.key] = i;
+          if (cat === "hair") gridDirty = true;
+          renderDoll();
+          if (gridDirty) buildGrid();
+          else updateActiveStates();
+          updateStageChrome();
+        };
+        box.appendChild(btn);
+      }
+      updateActiveStates();
+    }
+
+    function randomState() {
+      const r = (n) => 1 + Math.floor(Math.random() * n);
+      state.outfit = Math.floor(Math.random() * STYLE_OUTFITS.length);
+      Object.assign(state, { ...STYLE_OUTFITS[state.outfit] });
+      state.skin = r(5);
+      state.hairstyle = r(5);
+      state.hairColor = r(15);
+      state.eyes = r(3);
+      state.eyeColor = r(10);
+      state.topChoice = r(5);
+      state.topStyle = r(6);
+      state.bottomChoice = r(3);
+      state.bottomStyle = r(6);
+      const expr = EXPR_ITEMS[Math.floor(Math.random() * EXPR_ITEMS.length)];
+      state.blush = expr.blush;
+      state.tears = expr.tears;
+      state.sweat = expr.sweat;
+      state.stageAcc = Math.random() > 0.55 ? r(ACC_ITEMS.length) - 1 : 0;
+      state.bg = Math.floor(Math.random() * BGS.length);
+      invalidateLayers();
+      colorsDirty = true;
+      gridDirty = true;
+      renderDoll();
+      buildGrid();
+      toast("随机搭配完成");
+    }
+
+    function resetState() {
+      state = { ...DEFAULT };
+      invalidateLayers();
+      colorsDirty = true;
+      gridDirty = true;
+      renderDoll();
+      buildGrid();
+      toast("已重置");
+    }
+
+    function saveState() {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      toast("造型已保存");
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem("anime-dressup-v7") || localStorage.getItem("anime-dressup-v6") || localStorage.getItem("anime-dressup-v5") || localStorage.getItem("anime-dressup-v4");
+        if (raw) {
+          state = { ...DEFAULT, ...JSON.parse(raw) };
+          if (state.misc != null) {
+            const m = EXPR_ITEMS.find((x) => x.id === state.misc) || EXPR_ITEMS[0];
+            state.blush = m.blush; state.tears = m.tears; state.sweat = m.sweat;
+            delete state.misc;
+          }
+          invalidateLayers();
+          colorsDirty = true;
+          gridDirty = true;
+          renderDoll();
+          buildGrid();
+          toast("存档已读取");
+        } else toast("暂无存档");
+      } catch (_) { toast("读取失败"); }
+    }
+
+    async function compareOutfit() {
+      const npc = { ...state };
+      const r = (n) => 1 + Math.floor(Math.random() * n);
+      npc.outfit = Math.floor(Math.random() * STYLE_OUTFITS.length);
+      npc.hairstyle = r(5);
+      npc.hairColor = r(15);
+      npc.topChoice = r(5);
+      npc.topStyle = r(6);
+      npc.bottomChoice = r(3);
+      npc.bottomStyle = r(6);
+      npc.eyeColor = r(10);
+      const expr = EXPR_ITEMS[r(EXPR_ITEMS.length) - 1];
+      npc.blush = expr.blush; npc.tears = expr.tears; npc.sweat = expr.sweat;
+      npc.stageAcc = Math.random() > 0.5 ? r(ACC_ITEMS.length) - 1 : 0;
+
+      $("modalTitle").textContent = "造型对比 · 你 vs 随机造型师";
+      $("modalBody").innerHTML = `
+        <div class="compare-row">
+          <div><p style="color:var(--muted);margin-bottom:8px;font-size:.82rem">你的造型</p>
+          <canvas id="cmpA" width="${W}" height="${H}"></canvas></div>
+          <div><p style="color:var(--muted);margin-bottom:8px;font-size:.82rem">NPC 造型师</p>
+          <canvas id="cmpB" width="${W}" height="${H}"></canvas></div>
+        </div>`;
+      $("modal").classList.add("show");
+      await drawState($("cmpA"), state);
+      await drawState($("cmpB"), npc);
+    }
+
+    function exportPng() {
+      drawState($("doll"), state).then(() => {
+        $("doll").toBlob((b) => {
+          if (!b) { toast("导出失败"); return; }
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(b);
+          a.download = "婵咪媛咪工作室.png";
+          a.click();
+          URL.revokeObjectURL(a.href);
+          toast("图片已导出");
+        }, "image/png");
+      });
+    }
+
+    function clearFx() {
+      state.blush = 0; state.tears = 0; state.sweat = 0; state.stageAcc = 0;
+      renderDoll();
+      updateActiveStates();
+      toast("已清除表情与场景特效");
+    }
+
+    $("search").oninput = () => { gridDirty = true; buildGrid(); };
+    $("btnRandom").onclick = randomState;
+    $("btnReset").onclick = resetState;
+    $("btnSaveTop").onclick = saveState;
+    $("btnLoad").onclick = loadState;
+    $("btnCompare").onclick = compareOutfit;
+    $("btnExport").onclick = exportPng;
+    $("btnClearFx").onclick = clearFx;
+    $("modalClose").onclick = () => $("modal").classList.remove("show");
+
+    function warmupAssets() {
+      const warm = new Set();
+      STYLE_OUTFITS.slice(0, 6).forEach((p) => {
+        Object.values(layerEntries({ ...DEFAULT, ...p })).forEach((path) => path && warm.add(asset(path)));
+      });
+      Object.values(layerEntries(DEFAULT)).forEach((p) => p && warm.add(asset(p)));
+      [...warm].forEach((url) => preloadImage(url).catch(() => {}));
+    }
+
+    buildCats();
+    buildGrid();
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (raw) state = { ...DEFAULT, ...JSON.parse(raw) };
+    } catch (_) {}
+    renderDoll();
+    warmupAssets();
+  </script>
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+  </style>
+</body>
+</html>

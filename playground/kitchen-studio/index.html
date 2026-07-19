@@ -1,0 +1,2827 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>婵咪媛咪工作室 · 厨房篇</title>
+  <style>
+    :root {
+      --ca-green: #1b6b3a;
+      --ca-green-dark: #0d4a28;
+      --ca-gold: #ffc107;
+      --ca-orange: #ff6b35;
+      --bg: #fff8e7;
+      --bg2: #fef0e4;
+      --wood: #a67c52;
+      --wood-dark: #6b4423;
+      --panel: rgba(255,255,255,.94);
+      --panel2: #fff;
+      --accent: #1b6b3a;
+      --accent2: #ffc107;
+      --pink: #ff6b35;
+      --text: #2b2b2b;
+      --muted: #5c6b5a;
+      --muted2: #7a6a55;
+      --line: rgba(27,107,58,.18);
+      --radius: 16px;
+      --good: #2f9e44;
+      --warn: #f59f00;
+      --bad: #e03131;
+      --shadow: 0 12px 40px rgba(27,107,58,.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(180deg, rgba(255,248,231,.92), rgba(255,248,231,.96)),
+        repeating-linear-gradient(90deg, #e9ecef 0 48px, #dee2e6 48px 50px);
+      overflow-x: hidden;
+    }
+    .app {
+      position: relative; z-index: 1;
+      max-width: 1180px; margin: 0 auto;
+      padding: 16px 16px 28px;
+      min-height: 100vh;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .brand h1 {
+      font-size: 1.45rem; font-weight: 900;
+      color: var(--wood-dark);
+      letter-spacing: .5px;
+    }
+    .brand p { font-size: .82rem; color: var(--muted2); margin-top: 3px; }
+    .pill {
+      border: 2px solid var(--line); background: var(--panel2);
+      color: var(--text); padding: 9px 16px; border-radius: 999px;
+      font-size: .82rem; font-weight: 800; cursor: pointer; transition: .15s;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+    .pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .pill.primary {
+      background: linear-gradient(135deg, var(--ca-green), #2d8a52);
+      border: none; color: #fff;
+    }
+    .pill.gold {
+      background: linear-gradient(135deg, #ffc107, #ff922b);
+      border: none; color: #3d2314;
+    }
+    .pill.ghost { background: transparent; }
+    .screen { display: none; animation: fade .3s ease; }
+    .screen.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .menu-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .menu-header h2 { font-size: 1.15rem; color: var(--wood-dark); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .recipe-card {
+      background: var(--panel2);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: .2s;
+      box-shadow: 0 4px 16px rgba(0,0,0,.06);
+    }
+    .recipe-card:hover:not(.locked) {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(232,93,4,.18);
+    }
+    .recipe-card.locked { opacity: .5; cursor: not-allowed; filter: grayscale(.4); }
+    .recipe-thumb {
+      height: 130px; position: relative; overflow: hidden;
+    }
+    .recipe-thumb .dish-cover {
+      width: 100%; height: 100%; object-fit: cover;
+      position: relative; z-index: 1;
+    }
+    .recipe-thumb .badge {
+      position: absolute; bottom: 8px; left: 10px; z-index: 2;
+      color: var(--wood-dark); font-size: .88rem; font-weight: 800;
+    }
+    .recipe-body { padding: 12px 14px 14px; }
+    .recipe-body h3 { font-size: 1rem; margin-bottom: 4px; }
+    .recipe-body p { font-size: .74rem; color: var(--muted2); }
+    .stars { color: #fab005; letter-spacing: 1px; font-size: .82rem; margin-top: 6px; }
+    .game-layout {
+      display: grid; grid-template-columns: 1fr 320px; gap: 14px;
+    }
+    @media (max-width: 860px) { .game-layout { grid-template-columns: 1fr; } }
+    .step-bar {
+      display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .step-dot {
+      flex: 1; min-width: 80px; text-align: center;
+      padding: 10px 8px; border-radius: 12px;
+      background: var(--panel2); border: 2px solid var(--line);
+      font-size: .74rem; font-weight: 700; color: var(--muted2);
+    }
+    .step-dot.current { border-color: var(--accent); color: var(--accent); background: #fff4e6; }
+    .step-dot.done { border-color: var(--good); color: var(--good); background: #ebfbee; }
+    .stage {
+      min-height: 480px; position: relative; overflow: hidden;
+      border-radius: calc(var(--radius) - 4px);
+    }
+    .stage-photo {
+      position: absolute; inset: 0;
+      transition: background .3s ease;
+    }
+    .stage-photo.pick {
+      background: linear-gradient(160deg, #fff4e6, #fdebd3),
+        repeating-linear-gradient(90deg, #c4956a 0 24px, #b08968 24px 26px);
+    }
+    .stage-photo.chop {
+      background: linear-gradient(160deg, #f8f0e3, #e8d5b7),
+        repeating-linear-gradient(0deg, rgba(139,94,60,.08) 0 8px, transparent 8px 16px);
+    }
+    .stage-photo.pour {
+      background: linear-gradient(160deg, #e7f5ff, #fff4e6);
+    }
+    .stage-photo.cook {
+      background: linear-gradient(160deg, #fff0e6, #ffd8a8);
+    }
+    .stage-photo.season {
+      background: linear-gradient(160deg, #fff5f5, #ffe8cc);
+    }
+    .stage-photo.serve {
+      background: linear-gradient(160deg, #fff5f5, #ffe3e3);
+    }
+    .stage-photo.bake {
+      background: linear-gradient(160deg, #fff3e6, #ffe0b2);
+    }
+    .drag-ghost {
+      position: fixed; z-index: 9999; pointer-events: none;
+      opacity: .92; transform: translate(-50%, -50%) scale(1.08);
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,.25));
+    }
+    .drag-ghost .food-visual { width: 64px; height: 64px; background: #fff; border-radius: 14px; padding: 4px; }
+    .draggable { cursor: grab; touch-action: none; }
+    .draggable:active { cursor: grabbing; }
+    .drop-zone {
+      border: 2px dashed var(--line); border-radius: 14px;
+      background: rgba(255,255,255,.7); transition: .15s;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    .drop-zone.hover { border-color: var(--accent); background: #fff4e6; transform: scale(1.03); }
+    .drop-zone.filled { border-style: solid; border-color: var(--good); background: #fff; }
+    .prep-board {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      width: min(100%, 400px); margin: 12px 0;
+    }
+    .prep-board .drop-zone { width: 88px; height: 100px; font-size: .65rem; color: var(--muted2); font-weight: 700; }
+    .chop-scene {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin: 12px auto; max-width: 480px; width: 100%;
+    }
+    .gfx-wrap {
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 30% 25%, #fff, #fff8ef 70%);
+      border-radius: 12px; overflow: hidden; flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(139,94,60,.12);
+    }
+    .gfx-wrap.gfx-3d {
+      background: linear-gradient(145deg, #fff9f0 0%, #f1f3f5 100%);
+      box-shadow: inset 0 0 0 1px rgba(139,94,60,.08), 0 4px 14px rgba(60,40,20,.1);
+    }
+    .gfx-wrap canvas { width: 100%; height: 100%; display: block; }
+    .gfx-wrap svg { width: 100%; height: 100%; display: block; }
+    .food-visual.gfx-wrap, .slot .gfx-wrap { width: 52px; height: 52px; }
+    .item-btn .gfx-wrap { width: 100%; height: 72px; border-radius: 12px 12px 0 0; }
+    .chop-knife.gfx-wrap { width: 72px; height: 72px; border: 3px solid #fff; box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+    .cutting-zone .chop-item.gfx-wrap { width: 88px; height: 88px; border: 3px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+    .chop-main .gfx-wrap { width: 88px; height: 88px; }
+    .chop-main {
+      position: absolute; left: 50%; top: 50%;
+      transition: transform .18s, opacity .18s, filter .18s, clip-path .18s;
+      z-index: 3;
+    }
+    .chop-pieces { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+    .chop-piece {
+      position: absolute; width: 32px; height: 32px;
+      animation: piecePop .35s ease backwards;
+    }
+    .chop-slices { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+    .slice-mark {
+      position: absolute; left: 8%; right: 8%; height: 2px;
+      background: rgba(255,255,255,.75); box-shadow: 0 0 4px rgba(0,0,0,.2);
+      animation: sliceFlash .25s ease;
+    }
+    @keyframes piecePop {
+      from { transform: scale(0) rotate(-20deg); opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes sliceFlash {
+      from { opacity: 0; transform: scaleX(0); }
+      to { opacity: 1; transform: scaleX(1); }
+    }
+    .chop-knife-flash { animation: knifeFlash .2s ease; }
+    @keyframes knifeFlash {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+    .heat-panel {
+      max-width: 320px; margin: 12px auto; text-align: center;
+      background: rgba(255,255,255,.92); border: 2px solid var(--line);
+      border-radius: 16px; padding: 14px;
+    }
+    .heat-readout {
+      font-size: 2rem; font-weight: 900; color: var(--ca-green-dark);
+      line-height: 1; margin-bottom: 4px;
+    }
+    .heat-readout-sub {
+      font-size: .78rem; color: var(--muted2); font-weight: 700; margin-bottom: 8px;
+    }
+    .heat-zone-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      font-size: .75rem; font-weight: 800; margin-bottom: 8px;
+      background: #fff4e6; color: #e67700; border: 2px solid #ffd8a8;
+    }
+    .heat-zone-badge.ok { background: #ebfbee; color: var(--good); border-color: #8ce99a; }
+    .heat-zone-badge.hot { background: #fff5f5; color: #e03131; border-color: #ffa8a8; }
+    .heat-zone-badge.cold { background: #e7f5ff; color: #1971c2; border-color: #74c0fc; }
+    .heat-zone-badge.adjust { background: #f3f0ff; color: #7048e8; border-color: #d0bfff; }
+    .wok-zone.has-3d { min-height: 240px; }
+    .heat-readout small { font-size: 1rem; color: var(--muted2); font-weight: 700; }
+    .heat-readout.hot { color: #e03131; }
+    .heat-readout.warm { color: #e67700; }
+    .heat-readout.ok { color: var(--good); }
+    .heat-track-wrap { position: relative; margin: 10px 0 6px; }
+    .heat-track-wrap .heat-slider { width: 100%; display: block; position: relative; z-index: 1; }
+    .heat-target-band {
+      position: absolute; top: 0; bottom: 0; border-radius: 999px;
+      background: rgba(47,158,68,.25); border-top: 2px solid var(--good); border-bottom: 2px solid var(--good);
+      pointer-events: none;
+    }
+    .flame-bar {
+      height: 8px; border-radius: 999px; margin-top: 8px;
+      background: linear-gradient(90deg, #74c0fc, #fab005, #e03131);
+      opacity: .35; transition: opacity .2s;
+    }
+    .flame-bar.active { opacity: 1; }
+    .vessel-gfx, .wok-gfx, .plate-gfx { position: absolute; inset: 0; pointer-events: none; }
+    .vessel-gfx svg, .wok-gfx svg, .plate-gfx svg { width: 100%; height: 100%; }
+    .dish-cover-wrap { width: 100%; height: 100%; }
+    .dish-cover-wrap svg { width: 100%; height: 100%; }
+    .intro-photo .gfx-wrap, .result-photo.gfx-wrap, #dishPhotoGfx .gfx-wrap { width: 100%; height: 100%; border-radius: 14px; }
+    #dishPhotoGfx, #introPhoto { width: 100%; height: 100%; }
+    .wok-food .gfx-wrap {
+      width: 110px; height: 110px; transition: transform .1s;
+      border: 3px solid #fff; border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    }
+    .wok-zone.stirring .wok-food .gfx-wrap { animation: sizzle .15s infinite; }
+    .dish-center .gfx-wrap { width: 168px; height: 168px; border: 3px solid #fff; border-radius: 14px; }
+    .cutting-zone {
+      flex: 1; min-width: 280px; width: 100%; height: 220px;
+      background: linear-gradient(180deg, #deb887, #c4956a);
+      border: 3px solid #8b5e3c; border-radius: 16px;
+      position: relative; overflow: hidden; touch-action: none; cursor: crosshair;
+      box-shadow: inset 0 4px 12px rgba(0,0,0,.15);
+    }
+    .scene-3d-chop, .scene-3d-cook {
+      position: absolute; inset: 0; z-index: 2;
+      min-width: 100%; min-height: 100%;
+    }
+    .scene-3d-chop canvas, .scene-3d-cook canvas {
+      width: 100% !important; height: 100% !important; display: block;
+    }
+    .wok-zone.has-3d {
+      background: transparent !important;
+      border-color: rgba(255,255,255,.35);
+      box-shadow: none;
+    }
+    .cutting-zone .chop-item {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      transition: transform .12s;
+    }
+    .knife-trail {
+      position: absolute; height: 3px; background: rgba(255,255,255,.8);
+      border-radius: 2px; pointer-events: none; transform-origin: left center;
+    }
+    .pot-area {
+      width: min(100%, 320px); margin: 10px auto; text-align: center;
+    }
+    .vessel-drop {
+      width: 200px; height: 200px; margin: 0 auto; border-radius: 50%;
+      background: radial-gradient(circle at 50% 55%, #495057, #212529);
+      position: relative;
+      border: 4px solid rgba(255,255,255,.85);
+      box-shadow: 0 16px 32px rgba(0,0,0,.22);
+      overflow: hidden;
+    }
+    .vessel-drop.pan-shape { border-radius: 18px; width: 220px; height: 140px; }
+    .vessel-overlay {
+      position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(circle at 50% 55%, rgba(255,232,204,.15), rgba(0,0,0,.35));
+      pointer-events: none; transition: background .35s;
+    }
+    .vessel-drop.filled .vessel-overlay {
+      background: radial-gradient(circle at 50% 55%, rgba(255,180,80,.45), rgba(0,0,0,.25));
+    }
+    .pot {
+      width: 180px; height: 120px; margin: 0 auto;
+      background: linear-gradient(180deg, #495057 0%, #212529 100%);
+      border-radius: 0 0 90px 90px; position: relative;
+      border: 4px solid #343a40;
+      box-shadow: 0 12px 24px rgba(0,0,0,.2);
+    }
+    .pot-inner {
+      position: absolute; left: 12px; right: 12px; bottom: 8px; height: 60px;
+      background: linear-gradient(180deg, #ffe8cc, #fab005);
+      border-radius: 0 0 70px 70px; opacity: .35; transition: .3s;
+    }
+    .pot-inner.fill-1 { opacity: .55; height: 70px; }
+    .pot-inner.fill-2 { opacity: .75; height: 80px; background: linear-gradient(180deg, #ffc078, #e8590c); }
+    .pot-inner.fill-3 { opacity: .95; height: 90px; }
+    .pour-source-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+    .wok-zone {
+      width: 260px; height: 260px; margin: 0 auto; border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #495057, #212529);
+      border: 5px solid #868e96; position: relative;
+      touch-action: none; cursor: grab; overflow: hidden;
+      box-shadow: 0 16px 32px rgba(0,0,0,.25);
+    }
+    .wok-zone.bake-mode {
+      border-radius: 18px; width: 240px; height: 180px;
+      background: linear-gradient(180deg, #495057, #343a40);
+    }
+    .wok-zone:active { cursor: grabbing; }
+    .wok-food {
+      position: absolute; inset: 20px; display: flex; align-items: center; justify-content: center;
+    }
+    .stir-meter, .chop-meter {
+      height: 10px; background: #fdebd3; border-radius: 999px;
+      overflow: hidden; margin: 10px auto; max-width: 280px;
+    }
+    .stir-meter > div, .chop-meter > div {
+      height: 100%; width: 0%; background: linear-gradient(90deg, var(--good), var(--accent));
+      transition: width .15s;
+    }
+    .heat-slider-wrap {
+      max-width: 280px; margin: 12px auto; text-align: center;
+    }
+    .heat-slider {
+      width: 100%; height: 32px; -webkit-appearance: none; appearance: none;
+      background: linear-gradient(90deg, #74c0fc, #fab005, #e03131);
+      border-radius: 999px; outline: none; cursor: pointer;
+    }
+    .heat-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 28px; height: 28px;
+      border-radius: 50%; background: #fff; border: 3px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+    .plate-zone {
+      width: 280px; height: 280px; margin: 0 auto; border-radius: 50%;
+      background: radial-gradient(circle at 50% 40%, #fff, #dee2e6);
+      border: 4px solid #ced4da; position: relative;
+      box-shadow: 0 12px 28px rgba(0,0,0,.12);
+    }
+    .plate-zone .dish-center {
+      position: absolute; inset: 24px; display: flex; align-items: center; justify-content: center;
+      border-radius: 14px; transition: outline-color .15s, background .15s;
+    }
+    .plate-zone .dish-center-inner {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .plate-zone .dish-center.plate-dish-drop.hover {
+      outline: 3px dashed var(--accent);
+      outline-offset: -4px;
+      background: rgba(255, 243, 230, .45);
+    }
+    .plate-zone .dish-center .gfx-wrap, .plate-dish.gfx-wrap {
+      width: 168px; height: 168px;
+      border: 3px solid #fff; border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.15);
+      pointer-events: none;
+    }
+    .plate-garnish {
+      position: absolute; width: 40px; height: 40px; z-index: 3;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,.2)); pointer-events: none;
+    }
+    .plate-garnish .gfx-wrap { width: 100%; height: 100%; }
+    .plate-garnish:nth-of-type(1) { top: 6%; left: 14%; }
+    .plate-garnish:nth-of-type(2) { top: 8%; right: 12%; }
+    .plate-garnish:nth-of-type(3) { bottom: 14%; left: 50%; transform: translateX(-50%); }
+    .step-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+    .chef-bubble {
+      position: absolute; top: 14px; left: 14px; right: 14px; z-index: 4;
+      background: rgba(255,255,255,.95);
+      border: 2px solid var(--line);
+      border-radius: 14px; padding: 12px 14px;
+      display: flex; gap: 12px; align-items: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      pointer-events: none;
+    }
+    .chef-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, #f48c06, #e64980);
+      display: grid; place-items: center;
+      color: #fff; font-weight: 900; font-size: 1rem; flex-shrink: 0;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 12px rgba(232,93,4,.3);
+    }
+    .chef-bubble p { font-size: .86rem; line-height: 1.45; color: var(--text); }
+    #stageContent {
+      position: relative; z-index: 3;
+      width: 100%; min-height: 480px;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 88px 16px 20px;
+    }
+    .side-panel .dish-photo {
+      width: 100%; height: 160px; border-radius: 14px;
+      margin-bottom: 12px; border: 2px solid var(--line);
+      overflow: hidden; background: #fffaf5;
+    }
+    .side-panel .dish-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .side-panel h3 { font-size: 1.05rem; color: var(--wood-dark); margin-bottom: 6px; }
+    .side-panel .hint { font-size: .78rem; color: var(--muted2); line-height: 1.55; margin-bottom: 12px; }
+    .score-ring {
+      background: linear-gradient(135deg, #fff4e6, #fff);
+      border: 2px solid var(--line);
+      border-radius: 14px; padding: 14px; text-align: center;
+    }
+    .score-ring strong { display: block; font-size: 2rem; color: var(--accent); line-height: 1; }
+    .score-ring span { font-size: .75rem; color: var(--muted2); }
+    .toolbar {
+      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px;
+    }
+    .slot-grid {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 10px 0;
+    }
+    .slot {
+      width: 88px; height: 100px;
+      border: 2px dashed var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.85);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 4px; cursor: pointer; transition: .15s;
+      position: relative;
+    }
+    .slot.filled { border-style: solid; border-color: var(--good); background: #fff; }
+    .slot.wrong { border-color: var(--bad); animation: shake .35s; }
+    .food-visual, .serve-plate, .result-photo, .dish-photo .gfx-wrap {
+      object-fit: contain; display: block;
+    }
+    .slot .food-visual, .slot .gfx-wrap {
+      width: 52px; height: 52px; border-radius: 12px;
+      border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    }
+    .item-btn .food-visual, .item-btn .gfx-wrap {
+      width: 100%; height: 72px; background: #fffaf5;
+    }
+    .chop-food, .cook-food {
+      width: 120px; height: 120px; margin: 0 auto 12px;
+      border: 4px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,.1);
+      border-radius: 16px; background: #fffaf5;
+    }
+    .cook-food { width: 140px; height: 140px; transition: transform .1s; }
+    .slot span { font-size: .65rem; color: var(--muted2); font-weight: 700; }
+    .slot .x {
+      position: absolute; top: 4px; right: 6px;
+      font-size: .65rem; color: var(--bad); font-weight: 900;
+    }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .pantry {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+      max-width: 560px;
+    }
+    .item-btn {
+      width: 84px; border: 2px solid var(--line);
+      border-radius: 14px; background: #fff;
+      cursor: pointer; overflow: hidden;
+      transition: .15s; box-shadow: 0 4px 12px rgba(0,0,0,.06);
+    }
+    .item-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .item-btn.used { opacity: .45; pointer-events: none; }
+    .item-btn.placed { opacity: .35; pointer-events: none; }
+    .item-btn span {
+      display: block; padding: 5px 4px 7px;
+      font-size: .68rem; font-weight: 700; color: var(--text);
+      text-align: center;
+    }
+    .action-btn {
+      margin-top: 14px; padding: 13px 32px;
+      border: none; border-radius: 999px;
+      background: linear-gradient(135deg, var(--ca-green), #2d8a52);
+      color: #fff; font-size: .95rem; font-weight: 900;
+      cursor: pointer; box-shadow: 0 8px 20px rgba(27,107,58,.35);
+      transition: .15s;
+    }
+    .action-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none !important; }
+    .action-btn:not(:disabled):hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .pick-hint { font-size: .86rem; color: var(--muted2); text-align: center; max-width: 420px; line-height: 1.5; }
+    .chop-board {
+      width: min(100%, 380px); text-align: center;
+      background: rgba(255,255,255,.9);
+      border: 2px solid var(--line); border-radius: 18px;
+      padding: 20px 18px; box-shadow: var(--shadow);
+    }
+    .chop-food {
+      width: 120px; height: 120px; border-radius: 16px;
+      object-fit: contain; margin: 0 auto 12px;
+      border: 4px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,.1);
+      background: #fffaf5;
+    }
+    .timing-track {
+      position: relative; height: 32px;
+      background: #fdebd3; border-radius: 999px;
+      overflow: hidden; border: 2px solid var(--line);
+    }
+    .timing-zone {
+      position: absolute; top: 0; bottom: 0;
+      background: rgba(47,158,68,.35);
+      border-left: 3px solid var(--good);
+      border-right: 3px solid var(--good);
+    }
+    .timing-cursor {
+      position: absolute; top: 3px; bottom: 3px; width: 8px;
+      background: var(--accent); border-radius: 4px;
+      box-shadow: 0 0 10px rgba(232,93,4,.6);
+      transform: translateX(-4px);
+    }
+    .cook-panel {
+      width: min(100%, 400px);
+      background: rgba(255,255,255,.92);
+      border: 2px solid var(--line); border-radius: 18px;
+      padding: 20px; text-align: center; box-shadow: var(--shadow);
+    }
+    .cook-food {
+      width: 140px; height: 140px; border-radius: 16px;
+      object-fit: contain; margin: 0 auto 12px;
+      border: 4px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,.1);
+      background: #fffaf5; transition: transform .1s;
+    }
+    .cook-food.sizzle { animation: sizzle .18s infinite; }
+    @keyframes sizzle {
+      0%,100% { transform: scale(1) rotate(-1deg); }
+      50% { transform: scale(1.04) rotate(1deg); }
+    }
+    .heat-meter {
+      height: 26px; background: #fdebd3; border-radius: 999px;
+      overflow: hidden; border: 2px solid var(--line); position: relative;
+    }
+    .heat-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #fab005, #e03131);
+      transition: width .08s linear;
+    }
+    .heat-target {
+      position: absolute; top: 0; bottom: 0;
+      background: rgba(47,158,68,.3);
+      border-left: 2px solid var(--good);
+      border-right: 2px solid var(--good);
+    }
+    .heat-btns button {
+      margin-top: 12px; padding: 12px 28px;
+      border-radius: 14px; border: 2px solid var(--line);
+      background: #fff; font-weight: 900; cursor: pointer;
+      font-size: .9rem;
+    }
+    .heat-btns button.active {
+      border-color: var(--accent); background: #fff4e6; color: var(--accent);
+    }
+    .cook-progress {
+      margin-top: 12px; height: 10px;
+      background: #fdebd3; border-radius: 999px; overflow: hidden;
+    }
+    .cook-progress > div {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--pink));
+      transition: width .1s linear;
+    }
+    .serve-plate-wrap { text-align: center; }
+    .serve-plate {
+      width: 160px; height: 160px; border-radius: 16px;
+      object-fit: cover; margin: 0 auto 14px;
+      border: 5px solid #fff; background: #fffaf5;
+      box-shadow: 0 12px 32px rgba(0,0,0,.12);
+    }
+    .result-photo {
+      width: min(100%, 480px); height: min(56vw, 380px); min-height: 300px;
+      border-radius: 18px; margin: 0 auto 16px; display: block;
+      border: 3px solid #fff; box-shadow: var(--shadow);
+      background: radial-gradient(circle at 50% 40%, #fff, #fff8ef);
+      overflow: hidden;
+    }
+    .result-photo .gfx-wrap, .result-photo.gfx-wrap, .result-dish.gfx-wrap {
+      width: 100% !important; height: 100% !important; border-radius: 14px;
+    }
+    .intro-photo .gfx-wrap, #dishPhotoGfx .gfx-wrap {
+      width: 100%; height: 100%; border-radius: 14px;
+    }
+    .intro-photo { min-height: 220px; }
+    .result-stars { font-size: 2.2rem; color: #fab005; letter-spacing: 8px; margin: 12px 0; }
+    .result-card p { color: var(--muted2); line-height: 1.65; font-size: .92rem; }
+    /* ---- Cooking Academy 风格 ---- */
+    .title-screen {
+      min-height: calc(100vh - 32px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 18px; padding: 24px;
+    }
+    .ca-logo {
+      position: relative; padding: 28px 36px 22px;
+      background: linear-gradient(180deg, #fff 0%, #f8f0e3 100%);
+      border: 6px solid var(--ca-green-dark);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.15);
+    }
+    .ca-logo::before {
+      content: "🍴"; position: absolute; left: -18px; top: 50%;
+      transform: translateY(-50%) rotate(-25deg); font-size: 2.4rem;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,.2));
+    }
+    .ca-logo::after {
+      content: "🥄"; position: absolute; right: -18px; top: 50%;
+      transform: translateY(-50%) rotate(25deg); font-size: 2.4rem;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,.2));
+    }
+    .ca-logo h1 {
+      font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 900; line-height: 1.15;
+      color: #c92a2a;
+      text-shadow: 0 2px 0 rgba(255,255,255,.8);
+    }
+    .ca-logo .sub {
+      font-size: 1rem; color: var(--ca-green-dark); font-weight: 800; margin-top: 6px;
+    }
+    .chef-duo {
+      display: flex; gap: 12px; justify-content: center; margin-top: 14px;
+    }
+    .chef-duo span {
+      width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+      font-weight: 900; color: #fff; font-size: 1.1rem;
+      border: 3px solid #fff; box-shadow: 0 6px 16px rgba(0,0,0,.15);
+    }
+    .chef-duo span:first-child { background: linear-gradient(135deg, #f48c06, #e64980); }
+    .chef-duo span:last-child { background: linear-gradient(135deg, #74c0fc, #5c7cfa); }
+    .mode-btn.rush { border-color: #ff922b; background: #fff4e6; }
+    .mode-btn.master { border-color: #e64980; background: #fff0f6; }
+    .challenge-badge {
+      padding: 6px 12px; border-radius: 10px; font-size: .72rem; font-weight: 800;
+      background: #fff0f6; border: 2px solid #f06595; color: #c2255c;
+      max-width: 200px; line-height: 1.35;
+    }
+    .combo-badge {
+      padding: 6px 12px; border-radius: 999px; font-size: .78rem; font-weight: 900;
+      background: #fff3bf; border: 2px solid #fab005; color: #e67700;
+      display: none;
+    }
+    .combo-badge.show { display: inline-block; animation: comboPop .3s ease; }
+    @keyframes comboPop {
+      0% { transform: scale(.8); } 50% { transform: scale(1.08); } 100% { transform: scale(1); }
+    }
+    .timing-game { width: min(100%, 360px); margin: 0 auto; text-align: center; }
+    .timing-track-lg {
+      position: relative; height: 36px; background: #fdebd3; border-radius: 999px;
+      border: 3px solid var(--line); overflow: hidden; margin: 16px 0;
+    }
+    .timing-zone-lg {
+      position: absolute; top: 0; bottom: 0; background: rgba(47,158,68,.4);
+      border-left: 3px solid var(--good); border-right: 3px solid var(--good);
+    }
+    .timing-cursor-lg {
+      position: absolute; top: 4px; bottom: 4px; width: 10px; margin-left: -5px;
+      background: var(--ca-orange); border-radius: 4px; box-shadow: 0 0 10px rgba(255,107,53,.6);
+    }
+    .memory-flash {
+      display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 14px 0;
+    }
+    .memory-flash .gfx-wrap { width: 72px; height: 72px; animation: memPop .4s ease backwards; }
+    @keyframes memPop {
+      from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; }
+    }
+    .catch-zone {
+      position: relative; width: min(100%, 360px); height: 260px; margin: 0 auto;
+      background: linear-gradient(180deg, #e7f5ff, #fff);
+      border: 3px solid var(--line); border-radius: 16px; overflow: hidden;
+      touch-action: none; cursor: crosshair;
+    }
+    .catch-basket {
+      position: absolute; bottom: 8px; width: 80px; height: 48px;
+      background: linear-gradient(180deg, #fab005, #e67700);
+      border-radius: 8px 8px 4px 4px; border: 3px solid #fff;
+      transform: translateX(-50%); box-shadow: 0 6px 16px rgba(0,0,0,.2);
+      pointer-events: none;
+    }
+    .catch-item {
+      position: absolute; width: 40px; height: 40px; pointer-events: none;
+      animation: fallItem linear forwards;
+    }
+    @keyframes fallItem {
+      from { transform: translateY(-40px) rotate(0deg); }
+      to { transform: translateY(280px) rotate(360deg); }
+    }
+    .chef-gate {
+      text-align: center; padding: 20px 10px;
+    }
+    .chef-gate-btns { display: flex; gap: 16px; justify-content: center; margin-top: 14px; }
+    .chef-gate-btns button {
+      width: 100px; padding: 16px 10px; border-radius: 16px; border: 3px solid var(--line);
+      background: #fff; font-weight: 900; cursor: pointer; transition: .15s;
+    }
+    .chef-gate-btns button.chan { border-color: #f48c06; }
+    .chef-gate-btns button.yuan { border-color: #74c0fc; }
+    .chef-gate-btns button:hover { transform: translateY(-3px); }
+    .ca-logo .ribbon {
+      display: inline-block; margin-top: 8px; padding: 6px 22px;
+      background: var(--ca-green-dark); color: var(--ca-gold);
+      font-weight: 900; letter-spacing: 3px; border-radius: 6px;
+      font-size: 1.1rem;
+    }
+    .title-screen p { color: var(--muted); max-width: 420px; line-height: 1.6; }
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px;
+    }
+    .cat-card {
+      background: var(--panel2); border: 3px solid var(--line);
+      border-radius: 18px; padding: 18px 14px; text-align: center;
+      cursor: pointer; transition: .2s; box-shadow: var(--shadow);
+    }
+    .cat-card:hover:not(.locked) { border-color: var(--ca-green); transform: translateY(-4px); }
+    .cat-card.locked { opacity: .45; cursor: not-allowed; filter: grayscale(.5); }
+    .cat-card .cat-icon { font-size: 2.4rem; margin-bottom: 8px; }
+    .cat-card h3 { font-size: 1.05rem; color: var(--ca-green-dark); margin-bottom: 4px; }
+    .cat-card p { font-size: .74rem; color: var(--muted2); }
+    .intro-card { max-width: 640px; margin: 0 auto; text-align: center; }
+    .intro-card .intro-photo {
+      width: 100%; height: min(52vw, 320px); min-height: 240px; border-radius: 18px; overflow: hidden;
+      border: 4px solid var(--ca-green); margin-bottom: 16px;
+    }
+    .intro-card .intro-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .intro-card .fact {
+      background: #fff; border: 2px dashed var(--line); border-radius: 14px;
+      padding: 14px; text-align: left; margin: 14px 0; line-height: 1.65;
+      font-size: .88rem; color: var(--muted);
+    }
+    .mode-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+    .mode-btn {
+      min-width: 160px; padding: 16px 20px; border-radius: 16px;
+      border: 3px solid var(--line); background: #fff; cursor: pointer;
+      font-weight: 900; transition: .15s;
+    }
+    .mode-btn:hover { border-color: var(--ca-green); transform: translateY(-2px); }
+    .mode-btn.train { border-color: #74c0fc; background: #e7f5ff; }
+    .mode-btn.cook { border-color: var(--ca-orange); background: #fff4e6; }
+    .mode-btn small { display: block; font-weight: 600; color: var(--muted2); margin-top: 4px; font-size: .72rem; }
+    .timer-bar {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+      background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px;
+    }
+    .timer-bar .egg { font-size: 1.4rem; }
+    .timer-track {
+      flex: 1; height: 14px; background: #fdebd3; border-radius: 999px; overflow: hidden;
+      border: 2px solid var(--line);
+    }
+    .timer-fill {
+      height: 100%; width: 100%; background: linear-gradient(90deg, var(--good), var(--ca-gold));
+      transition: width .2s linear;
+    }
+    .timer-fill.warn { background: linear-gradient(90deg, var(--warn), var(--bad)); }
+    .timer-text { font-size: .82rem; font-weight: 800; min-width: 42px; text-align: right; color: var(--ca-green-dark); }
+    .notebook {
+      background: #fffef5; border: 2px solid #d4a574; border-radius: 4px 18px 18px 4px;
+      box-shadow: inset 12px 0 0 #f8e8d0, var(--shadow);
+      padding: 14px 14px 14px 24px; min-height: 320px;
+    }
+    .notebook h4 {
+      font-size: .78rem; color: var(--muted2); text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 8px;
+    }
+    .notebook .page { font-size: .84rem; line-height: 1.6; color: var(--text); min-height: 180px; }
+    .notebook-nav { display: flex; justify-content: space-between; margin-top: 12px; }
+    .notebook-nav button {
+      border: 2px solid var(--line); background: #fff; border-radius: 10px;
+      padding: 6px 12px; font-weight: 800; cursor: pointer; font-size: .78rem;
+    }
+    .gesture-arrows {
+      position: absolute; inset: 0; pointer-events: none; z-index: 5;
+      display: flex; align-items: center; justify-content: center; gap: 24px;
+    }
+    .gesture-arrows.hidden { display: none; }
+    .arrow-g {
+      color: #40c057; font-size: 2.8rem; font-weight: 900;
+      text-shadow: 0 0 8px rgba(64,192,87,.6);
+      animation: arrowPulse 1s ease-in-out infinite;
+    }
+    .arrow-g.left { animation-delay: 0s; }
+    .arrow-g.right { animation-delay: .5s; }
+    .arrow-g.circle { animation: arrowSpin 2s linear infinite; font-size: 3.2rem; }
+    @keyframes arrowPulse {
+      0%,100% { opacity: .5; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(6px); }
+    }
+    @keyframes arrowSpin {
+      from { transform: rotate(0deg); opacity: .7; }
+      to { transform: rotate(360deg); opacity: 1; }
+    }
+    .conveyor {
+      margin-top: 12px; height: 52px; background: #343a40; border-radius: 12px;
+      overflow: hidden; position: relative; border: 3px solid #495057;
+    }
+    .conveyor-marker {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 4px;
+      background: var(--ca-gold); transform: translateX(-50%); z-index: 2;
+      box-shadow: 0 0 12px var(--ca-gold);
+    }
+    .conveyor-track {
+      display: flex; gap: 10px; position: absolute; top: 8px;
+      animation: conveyorMove 8s linear infinite;
+    }
+    @keyframes conveyorMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .conveyor-block {
+      flex-shrink: 0; padding: 8px 16px; background: #fff;
+      border-radius: 8px; font-size: .78rem; font-weight: 800; color: var(--ca-green-dark);
+      white-space: nowrap;
+    }
+    .smiley { font-size: 4.5rem; line-height: 1; margin: 8px 0 12px; }
+    .grade-badge {
+      display: inline-block; padding: 8px 24px; border-radius: 999px;
+      font-size: 1.6rem; font-weight: 900; color: #fff;
+      background: linear-gradient(135deg, var(--ca-green), #2d8a52);
+      margin-bottom: 8px;
+    }
+    .game-hud {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .mode-tag {
+      padding: 6px 12px; border-radius: 999px; font-size: .72rem; font-weight: 800;
+      background: #e7f5ff; color: #1864ab; border: 2px solid #74c0fc;
+    }
+    .stage-fx {
+      position: absolute; inset: 0; pointer-events: none; z-index: 12;
+      width: 100%; height: 100%;
+    }
+    .render-badge {
+      position: fixed; bottom: 10px; right: 10px; z-index: 9999;
+      padding: 6px 12px; border-radius: 999px; font-size: .72rem; font-weight: 800;
+      pointer-events: none; box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    }
+    .render-badge.ok { background: #ebfbee; color: #2f9e44; border: 2px solid #69db7c; }
+    .render-badge.fallback { background: #fff4e6; color: #e67700; border: 2px solid #ffc078; }
+    .mode-tag.cook { background: #fff4e6; color: #d9480f; border-color: #ffc078; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar" id="mainTopbar" style="display:none;">
+      <div class="brand">
+        <h1>婵咪媛咪工作室 · 厨房篇</h1>
+        <p>训练 · 挑战 · 外卖 Rush · 多种小游戏轮番上阵</p>
+      </div>
+      <div class="top-actions">
+        <button class="pill" id="btnMenu" type="button">课程菜单</button>
+        <button class="pill primary" id="btnSave" type="button">保存进度</button>
+      </div>
+    </header>
+
+    <section class="screen active" id="screenTitle">
+      <div class="title-screen">
+        <div class="ca-logo studio-logo">
+          <h1>婵咪媛咪工作室</h1>
+          <div class="ribbon">厨 房 篇</div>
+          <div class="sub">婵咪 & 媛咪 的双人小厨房</div>
+          <div class="chef-duo"><span>婵</span><span>媛</span></div>
+        </div>
+        <p>拖拽备料、节奏 QTE、记忆挑战、接食材小游戏……<br>20 道菜谱，四种模式，每局都有新花样。</p>
+        <button class="pill gold" id="btnStart" type="button" style="font-size:1rem;padding:14px 36px;">开始营业 · Start</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screenCategories">
+      <div class="card">
+        <div class="menu-header">
+          <h2>婵咪媛咪 · 今日菜单</h2>
+          <span style="font-size:.8rem;color:var(--muted2);">完成当前餐段全部菜品解锁下一餐段</span>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screenMenu">
+      <div class="card">
+        <div class="menu-header">
+          <h2 id="menuCategoryTitle">今日菜谱</h2>
+          <button class="pill ghost" id="btnBackCats" type="button">← 返回餐段</button>
+        </div>
+        <div class="menu-grid" id="recipeGrid"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screenIntro">
+      <div class="card intro-card">
+        <div class="intro-photo" id="introPhoto"></div>
+        <h2 id="introName">—</h2>
+        <div class="fact" id="introFact">—</div>
+        <p id="introTip" style="color:var(--muted2);font-size:.88rem;">—</p>
+        <button class="pill primary" id="btnToMode" type="button">下一步 · 选择模式</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screenMode">
+      <div class="card intro-card">
+        <h2 id="modeDishName">—</h2>
+        <p style="color:var(--muted2);margin:10px 0 4px;">选择游戏模式</p>
+        <div class="mode-row">
+          <button class="mode-btn train" id="btnTrain" type="button">
+            训练模式
+            <small>箭头提示 · 时间充裕 · 熟悉流程</small>
+          </button>
+          <button class="mode-btn cook" id="btnCook" type="button">
+            正式烹饪
+            <small>完整步骤 · 随机挑战卡 · 拿星解锁</small>
+          </button>
+          <button class="mode-btn rush" id="btnRush" type="button">
+            外卖 Rush
+            <small>精简步骤 · 随机小游戏 · 极速出餐</small>
+          </button>
+          <button class="mode-btn master" id="btnMaster" type="button">
+            大师挑战
+            <small>隐藏笔记本 · 默契搭档 · 高难度</small>
+          </button>
+        </div>
+        <div id="modeChallengePreview" style="margin-top:14px;font-size:.82rem;color:var(--muted2);"></div>
+        <button class="pill ghost" id="btnBackIntro" type="button" style="margin-top:18px;">← 返回介绍</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screenGame">
+      <div class="game-hud">
+        <span class="mode-tag" id="modeTag">训练</span>
+        <span class="challenge-badge" id="challengeBadge" style="display:none"></span>
+        <span class="combo-badge" id="comboBadge">连击 ×0</span>
+        <div class="timer-bar" id="timerBar" style="flex:1;max-width:360px;">
+          <span class="egg">⏳</span>
+          <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+          <span class="timer-text" id="timerText">--</span>
+        </div>
+      </div>
+      <div class="step-bar" id="stepBar"></div>
+      <div class="game-layout">
+        <div class="card stage" id="stage">
+          <canvas class="stage-fx" id="stageFx" aria-hidden="true"></canvas>
+          <div class="stage-photo" id="stagePhoto"></div>
+          <div id="stageContent"></div>
+        </div>
+        <aside class="card side-panel">
+          <div class="notebook">
+            <h4>📓 笔记本 Notebook</h4>
+            <div class="dish-photo" id="dishPhoto" style="height:100px;margin-bottom:10px;">
+              <div id="dishPhotoGfx"></div>
+            </div>
+            <h3 id="dishName" style="font-size:.95rem;margin-bottom:6px;">—</h3>
+            <div class="page" id="notebookPage">—</div>
+            <div class="notebook-nav">
+              <button type="button" id="btnPagePrev">← 上一页</button>
+              <span id="pageNum" style="font-size:.75rem;color:var(--muted2);align-self:center;">1/1</span>
+              <button type="button" id="btnPageNext">下一页 →</button>
+            </div>
+          </div>
+          <div class="score-ring" id="scoreRing" style="margin-top:12px;">
+            <strong id="liveScore">100</strong>
+            <span id="scoreLabel">当前得分</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen" id="screenResult">
+      <div class="card result-card">
+        <div class="smiley" id="resultSmiley">😊</div>
+        <div class="grade-badge" id="resultGrade">A</div>
+        <div class="result-photo" id="resultPhoto"></div>
+        <h2 id="resultTitle">上菜成功！</h2>
+        <div class="result-stars" id="resultStars">★★★</div>
+        <p id="resultMsg">—</p>
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap;">
+          <button class="pill primary" id="btnRetry" type="button">再做一次</button>
+          <button class="pill" id="btnBackMenu" type="button">回菜谱列表</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="art.js"></script>
+  <script src="art3d.js"></script>
+  <script>
+    const SAVE_KEY = "chanmi-kitchen-v6";
+    let flowSteps = [];
+    let gameMode = "train";
+    let currentCategory = null;
+    let notebookPage = 0;
+    let stepTimer = null;
+    let stepTimeLeft = 0;
+    let stepTimeMax = 0;
+    let stepTimedOut = false;
+    let activeChallenge = null;
+    let combo = 0;
+    let chefGateSteps = new Set();
+    let notebookHidden = false;
+
+    const CHALLENGES = [
+      { id: "fire", name: "🔥 火急订单", desc: "限时缩短 25%", timeMod: 0.75, scoreBonus: 12 },
+      { id: "blind", name: "🎭 盲盒备料", desc: "备料格不显示名称", blindPick: true },
+      { id: "chef", name: "🤝 默契搭档", desc: "关键步骤需选对主厨", chefGate: true },
+      { id: "steady", name: "🌡️ 稳火挑战", desc: "温度合适区间变窄", heatNarrow: 6 },
+      { id: "extra", name: "🔪 刀工加量", desc: "切配次数 +1", chopExtra: 1 },
+      { id: "lucky", name: "✨ 幸运加成", desc: "通关额外 +8 分", scoreBonus: 8 },
+    ];
+
+    const CATEGORIES = [
+      { id: "appetizer", name: "前菜 Appetizers", icon: "🥗", recipes: ["miso-soup", "spring-roll", "sushi-roll", "stir-veg", "garlic-bread"] },
+      { id: "breakfast", name: "早餐 Breakfast", icon: "🥞", recipes: ["steamed-egg", "pancake", "scallion-noodle", "crepe"] },
+      { id: "lunch", name: "午餐 Lunch", icon: "🍱", recipes: ["fried-rice", "hot-sour-soup", "pasta", "curry-rice", "noodle-soup"] },
+      { id: "dinner", name: "晚餐 Dinner", icon: "🍲", recipes: ["tomato-egg", "mapo-tofu", "sweet-ribs", "fish-eggplant", "borscht"] },
+      { id: "dessert", name: "甜点 Dessert", icon: "🍰", recipes: ["egg-tart", "chocolate-muffin", "fruit-cup"] },
+    ];
+
+    const RECIPE_META = {
+      "tomato-egg": { fact: "番茄炒蛋是中国家庭最经典的家常菜之一，酸甜番茄与嫩滑的鸡蛋完美结合。" },
+      "fried-rice": { fact: "扬州炒饭讲究「金包银、银包金」，隔夜饭粒粒分明，旺火快炒。" },
+      "miso-soup": { fact: "味噌汤是日本料理的灵魂，味噌需在关火后化入，避免高温破坏风味。" },
+      "mapo-tofu": { fact: "麻婆豆腐源自四川，「麻、辣、烫、香、酥、嫩、鲜、活」八字诀。" },
+      "sweet-ribs": { fact: "糖醋排骨讲究先煎后裹酱，酸甜比例约为 2:1。" },
+      "pancake": { fact: "美式松饼起源于欧洲薄饼，边缘冒泡即可翻面。" },
+      "curry-rice": { fact: "日式咖喱饭是国民料理，土豆胡萝卜需炖至软烂再加咖喱块。" },
+      "pasta": { fact: "意大利面 al dente 意为「有嚼劲」，酱要裹满每一根面条。" },
+      "sushi-roll": { fact: "加州卷是美式寿司代表，用蟹肉/虾与牛油果卷制，无需加热。" },
+      "stir-veg": { fact: "清炒时蔬讲究「热锅凉油、大火快炒」，保持蔬菜脆嫩。" },
+      "noodle-soup": { fact: "鸡汤面汤清面爽，面条烫至八成熟即可，余温会继续熟化。" },
+      "crepe": { fact: "可丽饼源自法国布列塔尼，薄如纸张，可甜可咸。" },
+      "borscht": { fact: "罗宋汤是俄式甜菜汤，甜菜赋予它标志性的紫红色。" },
+      "egg-tart": { fact: "葡式蛋挞源自澳门，蛋奶液需过筛，烤至表面焦糖斑。" },
+      "spring-roll": { fact: "春卷要包紧不露馅，油温够才酥脆，外脆里嫩是诀窍。" },
+      "steamed-egg": { fact: "蒸水蛋讲究温水调蛋液、小火蒸制，表面如镜才算成功。" },
+      "scallion-noodle": { fact: "葱油拌面的灵魂是慢熬葱油，葱要熬至焦黄出香。" },
+      "hot-sour-soup": { fact: "酸辣汤勾薄芡，醋要起锅前放，才能留住酸香。" },
+      "garlic-bread": { fact: "蒜香面包的黄油蒜酱要均匀涂抹，烤至边缘金黄。" },
+      "fish-eggplant": { fact: "鱼香茄子靠泡椒豆瓣调出鱼香，茄子先过油更软糯。" },
+      "chocolate-muffin": { fact: "巧克力马芬不要过度搅拌，保留少量颗粒口感更松软。" },
+      "fruit-cup": { fact: "水果杯讲究色彩层次，切法统一、淋少许蜂蜜提鲜。" },
+    };
+
+    const NOTEBOOK_PAGES = {
+      pick: ["按菜谱把食材拖到对应格子。", "拖错了可以再拖覆盖，或点格子取消。", "全部正确后点击「备料完成」。"],
+      chop: ["跟随绿色箭头方向滑动。", "切菜时食材会逐渐变小、碎块会落在砧板上。", "搅拌类步骤会看到蛋液逐渐混合。"],
+      pour: ["把正确的液体/油料拖到锅或炒锅里。", "有些菜需要分次倒油、倒汤。"],
+      boil: ["先把锅里的水或高汤加热至合适温度。", "沸水下入食材，保持计时条内完成。"],
+      cook: ["火力从 0°C 开始，拖动滑块加热。", "数字显示当前温度，绿色区间为合适火力。", "在锅里划圈翻炒，同时控温！"],
+      timing: ["观察滑动条，在绿色区域内点击「动手」。", "松饼翻面、蒸蛋出锅都需要看准时机。", "连续命中可触发连击加分。"],
+      memory: ["先记住闪过的食材顺序。", "消失后按相同顺序点击还原。", "记错了会扣分，但可以重试本步。"],
+      catch: ["拖动鼠标移动接篮。", "接住新鲜食材，躲开干扰项。", "接够数量就过关。"],
+      season: ["把调料拖到锅里，按顺序调味。", "味噌等敏感调料需关火后化入。"],
+      plate: ["把装饰食材直接拖到菜品中间。", "摆盘完成后点击上菜。"],
+    };
+
+    const SEASON_IDS = ["salt", "soy", "sugar", "vinegar", "miso", "mapo"];
+    const LIQUID_IDS = ["oil", "dashi", "milk", "butter"];
+
+    let chop3dHandle = null;
+    let cook3dHandle = null;
+    let stepAdvancing = false;
+
+    function gfxElCanvas(kind, key, cls = "gfx-wrap") {
+      if (window.Kitchen3D?.ready) return Kitchen3D.createIcon(kind, key, cls);
+      const el = document.createElement("div");
+      el.className = cls + " gfx-wrap";
+      el.setAttribute("role", "img");
+      el.dataset.gfxKind = kind;
+      el.dataset.gfxKey = key;
+      const logical = cls.includes("chop-piece") ? 64 : cls.includes("chop-item") || cls.includes("chop-knife") ? 128 : 96;
+      const canvas = document.createElement("canvas");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = logical * dpr;
+      canvas.height = logical * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      KitchenArt.paint(ctx, kind, key, logical);
+      el.appendChild(canvas);
+      return el;
+    }
+
+    function foodVisual(id, cls = "food-visual") {
+      return gfxElCanvas("food", id, cls);
+    }
+
+    function dishVisual(key, cls = "food-visual") {
+      return gfxElCanvas("dish", key, cls);
+    }
+
+    function toolVisual(name, cls = "tool-gfx") {
+      return gfxElCanvas("tool", name, cls);
+    }
+
+    function fillGfx(container, type, key, cls = "food-visual") {
+      if (!container) return;
+      container.querySelectorAll(".gfx-3d").forEach((el) => el._dispose3d?.());
+      container.innerHTML = "";
+      const el = type === "dish" ? dishVisual(key, cls)
+        : type === "tool" ? toolVisual(key, cls)
+        : foodVisual(key, cls);
+      container.appendChild(el);
+    }
+
+    function initStageFx() {
+      const fx = $("#stageFx");
+      if (fx) StageFx.attach(fx);
+    }
+
+    function showRenderBadge() {
+      let badge = document.getElementById("renderBadge");
+      if (!badge) {
+        badge = document.createElement("div");
+        badge.id = "renderBadge";
+        badge.className = "render-badge";
+        document.body.appendChild(badge);
+      }
+      const ok = !!(window.Kitchen3D?.ready);
+      badge.className = "render-badge " + (ok ? "ok" : "fallback");
+      badge.textContent = ok ? "● 3D WebGL 已启用" : "○ 2D 备用 — Three.js 未加载";
+      if (!ok) console.warn("[厨房篇] Three.js 未加载，已回退 2D。请双击 打开游戏.bat 通过本地服务器打开。");
+    }
+
+    function emitChopFx(itemId) {
+      const zone = $("#cutZone");
+      if (!zone || !StageFx) return;
+      const r = zone.getBoundingClientRect();
+      const color = window.Kitchen3D?.chopColor
+        ? Kitchen3D.chopColor(itemId)
+        : KitchenArt.chopColor(itemId);
+      StageFx.burst(r.left + r.width * 0.5, r.top + r.height * 0.45, color);
+    }
+
+    function emitCookFx(intensity = 1) {
+      const wok = $("#wokZone");
+      if (!wok || !StageFx) return;
+      const r = wok.getBoundingClientRect();
+      StageFx.steam(r.left + r.width * 0.5, r.top + r.height * 0.35, intensity);
+    }
+
+    const PANTRY = {
+      tomato: { name: "番茄", icon: "tomato" },
+      egg: { name: "鸡蛋", icon: "egg" },
+      oil: { name: "食用油", icon: "oil" },
+      salt: { name: "海盐", icon: "salt" },
+      sugar: { name: "细砂糖", icon: "sugar" },
+      greenOnion: { name: "香葱", icon: "greenOnion" },
+      rice: { name: "米饭", icon: "rice" },
+      ham: { name: "火腿", icon: "ham" },
+      tofu: { name: "嫩豆腐", icon: "tofu" },
+      miso: { name: "味噌", icon: "miso" },
+      seaweed: { name: "海苔", icon: "seaweed" },
+      dashi: { name: "日式高汤", icon: "dashi" },
+      flour: { name: "低筋面粉", icon: "flour" },
+      milk: { name: "鲜牛奶", icon: "milk" },
+      strawberry: { name: "草莓", icon: "strawberry" },
+      butter: { name: "黄油", icon: "butter" },
+      potato: { name: "土豆", icon: "potato" },
+      carrot: { name: "胡萝卜", icon: "carrot" },
+      curry: { name: "咖喱块", icon: "curry" },
+      honey: { name: "蜂蜜", icon: "honey" },
+      lemon: { name: "柠檬", icon: "lemon" },
+      chicken: { name: "鸡胸肉", icon: "chicken" },
+      noodle: { name: "鲜面条", icon: "noodle" },
+      soy: { name: "生抽", icon: "soy" },
+      pork: { name: "猪肋排", icon: "pork" },
+      vinegar: { name: "米醋", icon: "vinegar" },
+      pasta: { name: "意大利面", icon: "pasta" },
+      tomatoSauce: { name: "番茄酱", icon: "tomatoSauce" },
+      cheese: { name: "帕玛森", icon: "cheese" },
+      shrimp: { name: "鲜虾", icon: "shrimp" },
+      nori: { name: "寿司海苔", icon: "nori" },
+      cucumber: { name: "黄瓜", icon: "cucumber" },
+      bokchoy: { name: "小白菜", icon: "bokchoy" },
+      garlic: { name: "大蒜", icon: "garlic" },
+      beef: { name: "牛肉片", icon: "beef" },
+      cream: { name: "淡奶油", icon: "cream" },
+      beet: { name: "甜菜", icon: "beet" },
+      cabbage: { name: "卷心菜", icon: "cabbage" },
+      mapo: { name: "郫县豆瓣", icon: "mapo" },
+      onion: { name: "洋葱", icon: "onion" },
+      mushroom: { name: "香菇", icon: "mushroom" },
+      eggplant: { name: "茄子", icon: "eggplant" },
+      chocolate: { name: "巧克力", icon: "chocolate" },
+      bread: { name: "法棍", icon: "bread" },
+      pea: { name: "豌豆", icon: "pea" },
+    };
+
+    const RECIPES = [
+      { id: "tomato-egg", name: "番茄炒蛋", chef: "婵咪", dish: "d-tomato-egg", theme: "linear-gradient(135deg,#ffe8cc,#ffc9c9)",
+        chefTip: "先切番茄、打散鸡蛋，热锅冷油，先炒蛋再下番茄。", need: ["tomato","egg","oil","salt"], decoy: ["sugar","ham"],
+        chops: [
+          { item: "tomato", hits: 4, label: "番茄洗净切成块", mode: "dice" },
+          { item: "egg", hits: 2, label: "鸡蛋打入碗中搅散", mode: "whisk" },
+        ],
+        pour: { item: "oil", label: "热锅冷油，倒入食用油", vessel: "wok" },
+        cook: { targetLow: 42, targetHigh: 68, seconds: 6, label: "中火翻炒至出汁", vessel: "wok" },
+        serve: { toppings: ["greenOnion"], label: "撒上葱花提香" } },
+      { id: "fried-rice", name: "扬州炒饭", chef: "媛咪", dish: "d-fried-rice", theme: "linear-gradient(135deg,#fff3bf,#ffe8cc)",
+        chefTip: "隔夜饭粒粒分明，旺火热油，大火快炒！", need: ["rice","egg","ham","greenOnion"], decoy: ["tomato","noodle"],
+        chops: [
+          { item: "ham", hits: 3, label: "火腿切小丁", mode: "dice" },
+          { item: "egg", hits: 2, label: "鸡蛋打散备用", mode: "whisk" },
+        ],
+        pour: { item: "oil", label: "旺火热油，准备下料", vessel: "wok" },
+        cook: { targetLow: 55, targetHigh: 82, seconds: 7, label: "旺火快炒", vessel: "wok" },
+        serve: { toppings: ["greenOnion"], label: "点缀葱花" } },
+      { id: "miso-soup", name: "味噌汤", chef: "婵咪", dish: "d-miso", theme: "linear-gradient(135deg,#ffd8a8,#ffc9c9)",
+        chefTip: "高汤先加热，豆腐切块，味噌最后化入勿大滚。", need: ["miso","tofu","seaweed","dashi"], decoy: ["salt","milk"],
+        chop: { item: "tofu", hits: 3, label: "豆腐切方块" },
+        pour: { item: "dashi", label: "锅中倒入高汤，小火加热", vessel: "pot" },
+        cook: { targetLow: 35, targetHigh: 55, seconds: 8, label: "小火慢煮", vessel: "pot", mode: "simmer" },
+        serve: { toppings: ["seaweed"], label: "浮上海苔" } },
+      { id: "mapo-tofu", name: "麻婆豆腐", chef: "媛咪", dish: "d-mapo", theme: "linear-gradient(135deg,#ffc9c9,#ffe8cc)",
+        chefTip: "热锅倒油，先煸香豆瓣，再轻推豆腐。", need: ["tofu","beef","mapo","greenOnion"], decoy: ["milk","sugar"],
+        chops: [
+          { item: "beef", hits: 3, label: "牛肉切末", mode: "dice" },
+          { item: "tofu", hits: 3, label: "豆腐改刀方块", mode: "dice" },
+        ],
+        pour: { item: "oil", label: "热锅倒油，准备煸香", vessel: "wok" },
+        cook: { targetLow: 48, targetHigh: 72, seconds: 7, label: "中小火烧制入味", vessel: "wok" },
+        serve: { toppings: ["greenOnion"], label: "撒葱花" } },
+      { id: "sweet-ribs", name: "糖醋排骨", chef: "婵咪", dish: "d-ribs", theme: "linear-gradient(135deg,#ffc9c9,#fab005)",
+        chefTip: "排骨斩段，先煎再裹酱，酸甜要平衡。", need: ["pork","sugar","vinegar","soy"], decoy: ["lemon","butter"],
+        chop: { item: "pork", hits: 4, label: "排骨斩段" },
+        pour: { item: "oil", label: "煎锅倒油，排骨先过油", vessel: "pot" },
+        timings: [{ label: "排骨上色后翻面", hits: 2 }],
+        cook: { targetLow: 50, targetHigh: 75, seconds: 8, label: "收汁至亮红", vessel: "pot" },
+        serve: { toppings: ["greenOnion"], label: "点缀葱花" } },
+      { id: "pancake", name: "草莓松饼", chef: "媛咪", dish: "d-pancake", theme: "linear-gradient(135deg,#ffe8cc,#ffc9c9)",
+        chefTip: "面糊轻拌，平底锅涂黄油，边缘冒泡就翻面。", need: ["flour","egg","milk","strawberry"], decoy: ["butter","honey"],
+        chops: [
+          { item: "egg", hits: 2, label: "鸡蛋与牛奶混合" },
+          { item: "strawberry", hits: 3, label: "草莓切片备用" },
+        ],
+        pour: { item: "butter", label: "平底锅融化黄油", vessel: "pan" },
+        timings: [{ label: "看准气泡，松饼翻面！", hits: 2 }],
+        cook: { targetLow: 38, targetHigh: 58, seconds: 7, label: "平底锅煎至金黄", vessel: "pan" },
+        serve: { toppings: ["strawberry","honey"], label: "摆盘淋蜂蜜" } },
+      { id: "curry-rice", name: "咖喱饭", chef: "婵咪", dish: "d-curry", theme: "linear-gradient(135deg,#fff3bf,#fab005)",
+        chefTip: "土豆胡萝卜切滚刀，加水炖软再加咖喱块。", need: ["rice","curry","potato","carrot"], decoy: ["chicken","lemon"],
+        chops: [
+          { item: "potato", hits: 4, label: "土豆切滚刀块", mode: "dice" },
+          { item: "carrot", hits: 3, label: "胡萝卜切滚刀块", mode: "dice" },
+        ],
+        pour: { item: "oil", label: "炖锅倒油，蔬菜先煸炒", vessel: "pot" },
+        cook: { targetLow: 45, targetHigh: 62, seconds: 9, label: "咕嘟炖咖喱", vessel: "pot", mode: "simmer" },
+        serve: { toppings: ["carrot"], label: "米饭塑圆倒咖喱" } },
+      { id: "pasta", name: "番茄意面", chef: "媛咪", dish: "d-pasta", theme: "linear-gradient(135deg,#ffe8cc,#fab005)",
+        chefTip: "面要 al dente，酱要裹满，蒜片先爆香。", need: ["pasta","tomatoSauce","garlic","cheese"], decoy: ["rice","butter"],
+        chops: [
+          { item: "garlic", hits: 3, label: "蒜切薄片", mode: "slice" },
+        ],
+        boils: [{
+          liquid: "dashi", pourLabel: "大锅烧滚清水", label: "沸水下意面煮至弹牙",
+          targetLow: 88, targetHigh: 100, seconds: 6, vessel: "pot", mode: "simmer",
+        }],
+        pour: { item: "oil", label: "另锅热橄榄油，准备爆香", vessel: "pot" },
+        cook: { targetLow: 52, targetHigh: 70, seconds: 7, label: "中火翻拌酱汁", vessel: "pot" },
+        serve: { toppings: ["cheese"], label: "刨帕玛森" } },
+      { id: "sushi-roll", name: "加州寿司卷", chef: "婵咪", dish: "d-sushi", theme: "linear-gradient(135deg,#e7f5ff,#b2f2bb)",
+        chefTip: "米饭压紧，卷时用力均匀，无需下锅加热。", need: ["rice","shrimp","cucumber","nori"], decoy: ["soy","lemon"],
+        chop: { item: "cucumber", hits: 3, label: "黄瓜切条" },
+        cook: { targetLow: 30, targetHigh: 50, seconds: 6, label: "卷制定型", vessel: "board", mode: "roll" },
+        serve: { toppings: ["shrimp"], label: "切面摆盘" } },
+      { id: "stir-veg", name: "清炒时蔬", chef: "媛咪", dish: "d-veg", theme: "linear-gradient(135deg,#d3f9d8,#b2f2bb)",
+        chefTip: "热锅凉油，蒜片爆香，大火快炒保持脆嫩。", need: ["bokchoy","garlic","oil","salt"], decoy: ["sugar","vinegar"],
+        chops: [
+          { item: "bokchoy", hits: 3, label: "小白菜洗净切段" },
+          { item: "garlic", hits: 2, label: "蒜切薄片" },
+        ],
+        pour: { item: "oil", label: "热锅凉油，准备下蒜", vessel: "wok" },
+        cook: { targetLow: 58, targetHigh: 85, seconds: 5, label: "猛火快炒", vessel: "wok" },
+        serve: { toppings: ["garlic"], label: "蒜片提香" } },
+      { id: "noodle-soup", name: "鸡汤面", chef: "婵咪", dish: "d-noodle", theme: "linear-gradient(135deg,#ffe8cc,#fff3bf)",
+        chefTip: "高汤滚开下面，面条烫三十秒，汤清面爽。", need: ["noodle","chicken","greenOnion","dashi"], decoy: ["egg","soy"],
+        chop: { item: "chicken", hits: 4, label: "熟鸡肉撕成丝" },
+        pour: { item: "dashi", label: "汤锅烧滚高汤", vessel: "pot" },
+        cook: { targetLow: 60, targetHigh: 78, seconds: 6, label: "滚水煮面", vessel: "pot", mode: "simmer" },
+        serve: { toppings: ["greenOnion"], label: "撒一把葱花" } },
+      { id: "crepe", name: "法式可丽饼", chef: "媛咪", dish: "d-crepe", theme: "linear-gradient(135deg,#fff3bf,#ffc9c9)",
+        chefTip: "薄饼要摊圆，锅子涂黄油，奶油别挤太多。", need: ["flour","egg","milk","strawberry"], decoy: ["cheese","ham"],
+        chops: [
+          { item: "egg", hits: 2, label: "鸡蛋与牛奶调成面糊" },
+          { item: "strawberry", hits: 3, label: "草莓切片" },
+        ],
+        pour: { item: "butter", label: "可丽饼锅涂一层黄油", vessel: "pan" },
+        timings: [{ label: "薄饼边缘翘起，立刻翻面", hits: 2 }],
+        cook: { targetLow: 36, targetHigh: 56, seconds: 7, label: "薄煎定型", vessel: "pan" },
+        serve: { toppings: ["cream","strawberry"], label: "卷奶油与水果" } },
+      { id: "borscht", name: "罗宋汤", chef: "婵咪", dish: "d-borscht", theme: "linear-gradient(135deg,#ffc9c9,#e599f7)",
+        chefTip: "甜菜出颜色，牛肉要炖烂，慢火熬煮。", need: ["beef","beet","cabbage","potato"], decoy: ["lemon","honey"],
+        chops: [
+          { item: "beet", hits: 4, label: "甜菜切丝", mode: "strip" },
+          { item: "cabbage", hits: 3, label: "卷心菜切丝", mode: "strip" },
+          { item: "potato", hits: 3, label: "土豆切滚刀", mode: "dice" },
+        ],
+        pour: { item: "oil", label: "汤锅倒油，牛肉先煸炒", vessel: "pot" },
+        cook: { targetLow: 40, targetHigh: 58, seconds: 9, label: "慢火熬煮", vessel: "pot", mode: "simmer" },
+        serve: { toppings: ["cream"], label: "淋一圈奶油" } },
+      { id: "egg-tart", name: "葡式蛋挞", chef: "媛咪", dish: "d-tart", theme: "linear-gradient(135deg,#fff3bf,#fab005)",
+        chefTip: "蛋奶液过筛，进烤箱烤至表面焦糖斑。", need: ["flour","egg","milk","sugar"], decoy: ["strawberry","butter"],
+        chops: [
+          { item: "egg", hits: 2, label: "鸡蛋与牛奶、糖混合", mode: "whisk" },
+          { item: "flour", hits: 2, label: "筛入面粉拌匀", mode: "whisk" },
+        ],
+        cook: { targetLow: 44, targetHigh: 62, seconds: 8, label: "烤箱烘烤", vessel: "oven", mode: "bake", stage: "bake" },
+        serve: { toppings: ["sugar"], label: "筛糖粉" } },
+      { id: "spring-roll", name: "春卷", chef: "婵咪", dish: "d-spring-roll", theme: "linear-gradient(135deg,#fff3bf,#ffe8cc)",
+        chefTip: "馅料切细，包紧不露馅，油温够才酥脆。", need: ["cabbage","carrot","pork","oil"], decoy: ["rice","soy"],
+        chops: [
+          { item: "cabbage", hits: 3, label: "卷心菜切细丝", mode: "strip" },
+          { item: "carrot", hits: 3, label: "胡萝卜切细丝", mode: "strip" },
+          { item: "pork", hits: 3, label: "猪肉切末", mode: "dice" },
+        ],
+        pour: { item: "oil", label: "油锅倒油，准备炸制", vessel: "wok" },
+        cook: { targetLow: 65, targetHigh: 85, seconds: 6, label: "中高油温炸至金黄", vessel: "wok" },
+        serve: { toppings: ["carrot"], label: "沥油摆盘" } },
+      { id: "steamed-egg", name: "蒸水蛋", chef: "媛咪", dish: "d-steam-egg", theme: "linear-gradient(135deg,#ffe8cc,#fff3bf)",
+        chefTip: "温水调蛋液，过筛去泡，小火蒸至镜面。", need: ["egg","dashi","salt","greenOnion"], decoy: ["sugar","soy"],
+        chops: [{ item: "egg", hits: 3, label: "鸡蛋打散，加高汤调匀", mode: "whisk" }],
+        pour: { item: "dashi", label: "蛋液中加入温高汤", vessel: "pot" },
+        timings: [{ label: "蒸至表面凝固，关火焖", hits: 1 }],
+        cook: { targetLow: 30, targetHigh: 48, seconds: 8, label: "小火蒸制", vessel: "pot", mode: "simmer" },
+        serve: { toppings: ["greenOnion"], label: "淋油撒葱花" } },
+      { id: "scallion-noodle", name: "葱油拌面", chef: "婵咪", dish: "d-scallion-noodle", theme: "linear-gradient(135deg,#fff3bf,#d3f9d8)",
+        chefTip: "葱要熬至焦黄，面条过凉更筋道。", need: ["noodle","greenOnion","oil","soy"], decoy: ["garlic","vinegar"],
+        chops: [{ item: "greenOnion", hits: 4, label: "香葱切寸段", mode: "strip" }],
+        boils: [{
+          liquid: "dashi", pourLabel: "烧滚一锅水", label: "沸水下面条煮熟",
+          targetLow: 90, targetHigh: 100, seconds: 5, vessel: "pot", mode: "simmer",
+        }],
+        pour: { item: "oil", label: "另锅倒油，熬葱油", vessel: "wok" },
+        cook: { targetLow: 35, targetHigh: 55, seconds: 6, label: "小火熬葱油至焦香", vessel: "wok", mode: "simmer" },
+        serve: { toppings: ["greenOnion"], label: "葱油淋面拌匀" } },
+      { id: "hot-sour-soup", name: "酸辣汤", chef: "媛咪", dish: "d-hot-sour", theme: "linear-gradient(135deg,#ffd8a8,#ffc9c9)",
+        chefTip: "勾薄芡，醋起锅前放，酸辣平衡。", need: ["mushroom","tofu","pork","vinegar"], decoy: ["miso","sugar"],
+        chops: [
+          { item: "mushroom", hits: 3, label: "香菇切薄片", mode: "slice" },
+          { item: "tofu", hits: 2, label: "豆腐切细丝", mode: "strip" },
+          { item: "pork", hits: 3, label: "猪肉切细丝", mode: "strip" },
+        ],
+        pour: { item: "dashi", label: "汤锅倒入高汤", vessel: "pot" },
+        cook: { targetLow: 55, targetHigh: 72, seconds: 7, label: "滚开下料煮透", vessel: "pot", mode: "simmer" },
+        serve: { toppings: ["mushroom"], label: "撒香菇点缀" } },
+      { id: "garlic-bread", name: "蒜香面包", chef: "婵咪", dish: "d-garlic-bread", theme: "linear-gradient(135deg,#fff3bf,#fab005)",
+        chefTip: "黄油蒜酱要涂均匀，烤至边缘酥脆。", need: ["bread","garlic","butter","salt"], decoy: ["cheese","sugar"],
+        chops: [
+          { item: "garlic", hits: 3, label: "大蒜切蓉", mode: "dice" },
+          { item: "bread", hits: 2, label: "法棍斜切厚片", mode: "slice" },
+        ],
+        pour: { item: "butter", label: "融化黄油，调蒜酱", vessel: "pan" },
+        cook: { targetLow: 42, targetHigh: 58, seconds: 7, label: "烤箱烤至金黄", vessel: "oven", mode: "bake", stage: "bake" },
+        serve: { toppings: ["garlic"], label: "趁热上桌" } },
+      { id: "fish-eggplant", name: "鱼香茄子", chef: "媛咪", dish: "d-fish-eggplant", theme: "linear-gradient(135deg,#e599f7,#ffc9c9)",
+        chefTip: "茄子先过油，鱼香汁要快收。", need: ["eggplant","garlic","mapo","vinegar"], decoy: ["beef","sugar"],
+        chops: [
+          { item: "eggplant", hits: 4, label: "茄子切滚刀块", mode: "dice" },
+          { item: "garlic", hits: 2, label: "蒜切末", mode: "dice" },
+        ],
+        pours: [
+          { item: "oil", label: "热锅倒油，茄子过油", vessel: "wok" },
+        ],
+        cook: { targetLow: 50, targetHigh: 70, seconds: 7, label: "下酱快炒收汁", vessel: "wok" },
+        serve: { toppings: ["garlic"], label: "撒蒜末" } },
+      { id: "chocolate-muffin", name: "巧克力马芬", chef: "媛咪", dish: "d-chocolate-muffin", theme: "linear-gradient(135deg,#5c4033,#ffc9c9)",
+        chefTip: "不要过度搅拌，巧克力块保留颗粒感。", need: ["flour","egg","chocolate","butter"], decoy: ["sugar","milk"],
+        chops: [
+          { item: "chocolate", hits: 3, label: "巧克力切小块", mode: "dice" },
+          { item: "egg", hits: 2, label: "鸡蛋与面粉混合", mode: "whisk" },
+        ],
+        pour: { item: "butter", label: "融化黄油，拌入面糊", vessel: "pan" },
+        cook: { targetLow: 40, targetHigh: 56, seconds: 8, label: "烤箱烘烤", vessel: "oven", mode: "bake", stage: "bake" },
+        serve: { toppings: ["chocolate"], label: "摆盘装饰" } },
+      { id: "fruit-cup", name: "缤纷水果杯", chef: "婵咪", dish: "d-fruit-cup", theme: "linear-gradient(135deg,#ffc9c9,#ffe8cc)",
+        chefTip: "水果切法统一，淋少许蜂蜜。", need: ["strawberry","lemon","honey","cream"], decoy: ["sugar","milk"],
+        chops: [
+          { item: "strawberry", hits: 3, label: "草莓切片", mode: "slice" },
+          { item: "lemon", hits: 2, label: "柠檬切角", mode: "slice" },
+        ],
+        serve: { toppings: ["strawberry","honey"], label: "装杯淋蜂蜜" } },
+    ];
+
+    let progress = loadProgress();
+    let recipe = null, step = 0, score = 100;
+    let slots = [], pickHistory = [];
+    let chopSwipeDist = 0, chopDone = 0;
+    let cookTimer = null, cookHeat = 40, cookGoodTime = 0, cookElapsed = 0, stirDist = 0;
+    let served = {}, plateSlots = {};
+    let dragState = null, pointerCleanup = null;
+
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => [...document.querySelectorAll(s)];
+    const screens = {
+      title: $("#screenTitle"),
+      categories: $("#screenCategories"),
+      menu: $("#screenMenu"),
+      intro: $("#screenIntro"),
+      mode: $("#screenMode"),
+      game: $("#screenGame"),
+      result: $("#screenResult"),
+    };
+
+    function recipeById(id) { return RECIPES.find((r) => r.id === id); }
+
+    function categoryIndex(id) { return CATEGORIES.findIndex((c) => c.id === id); }
+
+    function isCategoryUnlocked(catIdx) {
+      if (catIdx === 0) return true;
+      const prev = CATEGORIES[catIdx - 1];
+      return prev.recipes.every((rid) => (progress.stars[rid] || 0) >= 1);
+    }
+
+    function stepTimeLimit(type) {
+      const base = { pick: 50, chop: 35, pour: 30, cook: 45, boil: 40, season: 30, plate: 40, timing: 28, memory: 40, catch: 35 };
+      let t = base[type] || 35;
+      if (gameMode === "rush") t = Math.round(t * 0.7);
+      if (activeChallenge?.timeMod) t = Math.round(t * activeChallenge.timeMod);
+      return gameMode === "train" ? Math.round(t * 1.8) : t;
+    }
+
+    function stopStepTimer() {
+      if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+    }
+
+    function startStepTimer(type) {
+      stopStepTimer();
+      stepTimedOut = false;
+      stepTimeMax = stepTimeLimit(type);
+      stepTimeLeft = stepTimeMax;
+      updateTimerUI();
+      $("#timerBar").style.opacity = gameMode === "train" ? "0.55" : "1";
+      stepTimer = setInterval(() => {
+        stepTimeLeft -= 1;
+        updateTimerUI();
+        if (stepTimeLeft <= 0 && !stepTimedOut) {
+          stepTimedOut = true;
+          setScore(gameMode === "train" ? 0 : -6, "时间到！加把劲～");
+          stepTimeLeft = Math.round(stepTimeMax * 0.65);
+          stepTimedOut = false;
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const fill = $("#timerFill");
+      const text = $("#timerText");
+      if (!fill || !text) return;
+      const pct = Math.max(0, (stepTimeLeft / stepTimeMax) * 100);
+      fill.style.width = pct + "%";
+      fill.classList.toggle("warn", stepTimeLeft <= 8 && gameMode === "cook");
+      text.textContent = Math.max(0, stepTimeLeft) + "s";
+    }
+
+    function updateNotebook(type) {
+      const pages = NOTEBOOK_PAGES[type] || [flowSteps[step]?.label || "按屏幕提示操作。"];
+      notebookPage = Math.min(notebookPage, pages.length - 1);
+      $("#notebookPage").textContent = pages[notebookPage];
+      $("#pageNum").textContent = `${notebookPage + 1}/${pages.length}`;
+      $("#btnPagePrev").disabled = notebookPage <= 0;
+      $("#btnPageNext").disabled = notebookPage >= pages.length - 1;
+    }
+
+    function renderCategories() {
+      const grid = $("#catGrid");
+      grid.innerHTML = "";
+      CATEGORIES.forEach((cat, i) => {
+        const locked = !isCategoryUnlocked(i);
+        const done = cat.recipes.filter((rid) => (progress.stars[rid] || 0) >= 1).length;
+        const card = document.createElement("div");
+        card.className = "cat-card" + (locked ? " locked" : "");
+        card.innerHTML = `
+          <div class="cat-icon">${cat.icon}</div>
+          <h3>${cat.name}</h3>
+          <p>${locked ? "🔒 完成上一餐段解锁" : `进度 ${done}/${cat.recipes.length}`}</p>`;
+        card.addEventListener("click", () => {
+          if (locked) alert("请先完成上一餐段的所有菜品（至少 1 星）！");
+          else { currentCategory = cat; renderMenu(); showScreen("menu"); }
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function showIntro(r) {
+      recipe = r;
+      fillGfx($("#introPhoto"), "dish", r.dish, "result-dish");
+      $("#introName").textContent = r.name;
+      $("#introFact").textContent = RECIPE_META[r.id]?.fact || r.chefTip;
+      $("#introTip").textContent = `${r.chef} 执教 · ${r.chefTip}`;
+      showScreen("intro");
+    }
+
+    function showModeSelect() {
+      $("#modeDishName").textContent = recipe.name;
+      const preview = drawChallenge();
+      $("#modeChallengePreview").textContent =
+        `正式烹饪 / Rush / 大师模式将随机挑战：例如「${preview.name}」`;
+      showScreen("mode");
+    }
+
+    function startRecipe(r, mode) {
+      cleanupStep();
+      recipe = r;
+      gameMode = mode || gameMode;
+      step = 0;
+      score = 100;
+      combo = 0;
+      breakCombo();
+      activeChallenge = (gameMode === "cook" || gameMode === "rush" || gameMode === "master")
+        ? drawChallenge() : null;
+      if (gameMode === "master") {
+        activeChallenge = { ...drawChallenge(), chefGate: true, heatNarrow: 5 };
+      }
+      notebookHidden = gameMode === "master";
+      flowSteps = buildFlow(r);
+      setupChefGates();
+      slots = []; pickHistory = []; served = {}; plateSlots = {};
+      notebookPage = 0;
+      $("#dishName").textContent = r.name;
+      fillGfx($("#dishPhotoGfx"), "dish", r.dish);
+      $("#liveScore").textContent = gameMode === "train" ? "—" : "100";
+      $("#scoreLabel").textContent = gameMode === "train" ? "训练模式不计分" : "当前得分";
+      $("#scoreRing").style.opacity = gameMode === "train" ? "0.6" : "1";
+      const tag = $("#modeTag");
+      const modeNames = { train: "训练", cook: "正式烹饪", rush: "外卖 Rush", master: "大师挑战" };
+      tag.textContent = modeNames[gameMode] || gameMode;
+      tag.className = "mode-tag" + (gameMode === "cook" ? " cook" : gameMode === "rush" ? " cook" : "");
+      applyChallengeUI();
+      document.querySelector(".notebook").style.opacity = notebookHidden ? "0.45" : "1";
+      showScreen("game");
+      if (window.StageFx) StageFx.resize();
+      renderStep();
+    }
+
+    function vesselTool(vessel) {
+      if (vessel === "wok") return "wok";
+      if (vessel === "pan") return "frying-pan";
+      if (vessel === "oven") return "oven";
+      if (vessel === "board") return "cutting-board";
+      return "pot";
+    }
+
+    function heatToTemp(v) { return Math.round(v * 2.5); }
+
+    function getChopMode(cfg) {
+      if (cfg.mode) return cfg.mode;
+      if (/搅|打|混合|面糊|蛋奶|搅散|调匀/.test(cfg.label)) return "whisk";
+      if (/丁|块|滚刀|斩|改刀|方块/.test(cfg.label)) return "dice";
+      if (/条|丝|段|片/.test(cfg.label)) return "strip";
+      return "slice";
+    }
+
+    function spawnChopPiece(itemId, index) {
+      const pieces = $("#chopPieces");
+      if (!pieces) return;
+      const piece = foodVisual(itemId, "chop-piece");
+      piece.style.left = (10 + (index * 19) % 58) + "%";
+      piece.style.top = (15 + (index * 27) % 50) + "%";
+      piece.style.transform = `scale(${0.32 + (index % 3) * 0.06}) rotate(${(index * 17) % 40 - 20}deg)`;
+      pieces.appendChild(piece);
+    }
+
+    function addSliceMark(index) {
+      const layer = $("#chopSlices");
+      if (!layer) return;
+      const mark = document.createElement("div");
+      mark.className = "slice-mark";
+      mark.style.top = (18 + (index * 14) % 65) + "%";
+      layer.appendChild(mark);
+    }
+
+    function updateChopVisual(cfg, done, total) {
+      const mode = getChopMode(cfg);
+      const p = done / total;
+
+      if (chop3dHandle) {
+        chop3dHandle.setProgress(p, mode);
+        if (done > 0) {
+          chop3dHandle.onChop(mode);
+          emitChopFx(cfg.item);
+        }
+        return;
+      }
+
+      const main = $("#chopMain");
+      const knife = $("#chopKnifeSlot");
+      if (!main) return;
+      knife?.classList.add("chop-knife-flash");
+      setTimeout(() => knife?.classList.remove("chop-knife-flash"), 200);
+
+      if (mode === "whisk") {
+        main.style.transform = `translate(-50%, -50%) scale(${1 - p * 0.12}) rotate(${p * 25}deg)`;
+        main.style.filter = `blur(${p * 1.5}px) saturate(${1 + p * 0.3})`;
+        main.style.opacity = String(1 - p * 0.25);
+      } else if (mode === "dice") {
+        main.style.transform = `translate(-50%, -50%) scale(${Math.max(0.35, 1 - p * 0.65)})`;
+        main.style.clipPath = `inset(${p * 25}% ${p * 15}% ${p * 10}% ${p * 20}%)`;
+        if (done > 0) { spawnChopPiece(cfg.item, done - 1); emitChopFx(cfg.item); }
+      } else if (mode === "strip") {
+        main.style.transform = `translate(-50%, -50%) scale(${1 - p * 0.45}, ${1 - p * 0.2}) rotate(${p * 6}deg)`;
+        main.style.clipPath = `inset(0 ${p * 40}% 0 0)`;
+        if (done > 0) { spawnChopPiece(cfg.item, done - 1); emitChopFx(cfg.item); }
+      } else {
+        main.style.transform = `translate(-50%, -50%) scale(${1 - p * 0.4}) rotate(${-p * 10}deg)`;
+        main.style.clipPath = `polygon(0 ${p * 18}%, 100% ${p * 8}%, 100% 100%, 0 100%)`;
+        if (done > 0) addSliceMark(done);
+        if (done > 1) spawnChopPiece(cfg.item, done - 1);
+        if (done > 0) emitChopFx(cfg.item);
+      }
+    }
+
+    function drawChallenge() {
+      return CHALLENGES[Math.floor(Math.random() * CHALLENGES.length)];
+    }
+
+    function addCombo(n) {
+      if (gameMode === "train") return;
+      combo += n;
+      const el = $("#comboBadge");
+      if (combo >= 2) {
+        el.textContent = `连击 ×${combo}`;
+        el.classList.add("show");
+      }
+    }
+
+    function breakCombo() {
+      combo = 0;
+      const el = $("#comboBadge");
+      el.classList.remove("show");
+      el.textContent = "连击 ×0";
+    }
+
+    function bumpComboOnStep() {
+      if (gameMode !== "train") addCombo(1);
+    }
+
+    function applyChallengeUI() {
+      const badge = $("#challengeBadge");
+      if (activeChallenge && gameMode !== "train") {
+        badge.style.display = "block";
+        badge.textContent = activeChallenge.name + " · " + activeChallenge.desc;
+      } else {
+        badge.style.display = "none";
+      }
+    }
+
+    function buildRushFlow(r) {
+      const specials = ["catch", "timing", "memory"];
+      const special = specials[Math.floor(Math.random() * specials.length)];
+      const steps = [];
+      if (special === "memory") {
+        steps.push({
+          type: "memory", items: r.need.slice(0, Math.min(4, r.need.length)),
+          label: "外卖订单！记住食材", stage: "pick",
+        });
+      } else {
+        steps.push({ type: "pick", label: "外卖订单：快备料！", stage: "pick" });
+      }
+      if (special === "catch") {
+        steps.push({ type: "catch", label: "食材从天上掉下来！快接住", goal: 5, stage: "pick" });
+      } else if (special === "timing") {
+        steps.push({ type: "timing", label: "火候一闪！立刻下手", hits: 2, stage: "cook" });
+      } else {
+        const c = (r.chops || (r.chop ? [r.chop] : []))[0];
+        if (c) {
+          steps.push({
+            type: "chop", item: c.item, swipes: Math.min(3, c.hits), label: c.label,
+            mode: c.mode, stage: "chop",
+          });
+        }
+      }
+      const pour = r.pour || (r.pours ? r.pours[0] : null);
+      if (pour) {
+        steps.push({
+          type: "pour", item: pour.item, label: pour.label, stage: "pour", vessel: pour.vessel || "wok",
+        });
+      }
+      if (r.cook) {
+        steps.push({
+          type: "cook", mode: r.cook.mode || "stir", label: r.cook.label,
+          targetLow: r.cook.targetLow, targetHigh: r.cook.targetHigh,
+          seconds: Math.max(4, (r.cook.seconds || 6) - 2),
+          stage: r.cook.stage || "cook", vessel: r.cook.vessel || "wok",
+        });
+      }
+      steps.push({
+        type: "plate",
+        toppings: r.serve.toppings.slice(0, Math.min(2, r.serve.toppings.length)),
+        label: "打包出餐！", stage: "serve",
+      });
+      return steps;
+    }
+
+    function buildFlow(r) {
+      if (gameMode === "rush") return buildRushFlow(r);
+
+      const useMemory = gameMode === "master" || (activeChallenge?.blindPick && gameMode === "cook");
+      const steps = useMemory
+        ? [{
+            type: "memory", items: r.need.slice(0, Math.min(4, r.need.length)),
+            label: "记住并复现备料顺序", stage: "pick",
+          }]
+        : [{ type: "pick", label: "按菜谱备料：拖到对应格", stage: "pick", blind: activeChallenge?.blindPick }];
+
+      const chopExtra = activeChallenge?.chopExtra || 0;
+      const chopList = r.chops || (r.chop ? [r.chop] : []);
+      chopList.forEach((c) => {
+        steps.push({
+          type: "chop", item: c.item, swipes: c.hits + chopExtra, label: c.label, stage: "chop", mode: c.mode || null,
+        });
+      });
+      const pours = r.pours || (r.pour ? [r.pour] : []);
+      pours.forEach((pour) => {
+        steps.push({
+          type: "pour", item: pour.item, label: pour.label, stage: pour.stage || "pour",
+          vessel: pour.vessel || "pot",
+        });
+      });
+      const boils = r.boils || (r.boil ? [r.boil] : []);
+      boils.forEach((b) => {
+        steps.push({
+          type: "pour", item: b.liquid || "dashi", label: b.pourLabel || "锅中加水，大火烧开",
+          stage: "pour", vessel: b.vessel || "pot",
+        });
+        steps.push({
+          type: "cook", mode: b.mode || "simmer", label: b.label,
+          targetLow: b.targetLow ?? 55, targetHigh: b.targetHigh ?? 78,
+          seconds: b.seconds || 6, stage: b.stage || "cook", vessel: b.vessel || "pot",
+          isBoil: true,
+        });
+      });
+      (r.timings || []).forEach((t) => {
+        steps.push({
+          type: "timing", label: t.label, hits: t.hits || 2, stage: t.stage || "cook",
+        });
+      });
+      if (gameMode === "master" && Math.random() < 0.5) {
+        steps.push({
+          type: "catch", label: "别浪费！接住散落的食材", goal: 4, stage: "pick",
+        });
+      }
+      if (r.cook) {
+        const cookStage = r.cook.stage || (r.cook.mode === "bake" ? "bake" : "cook");
+        const narrow = activeChallenge?.heatNarrow || (gameMode === "master" ? 4 : 0);
+        steps.push({
+          type: "cook",
+          mode: r.cook.mode || "stir",
+          label: r.cook.label,
+          targetLow: r.cook.targetLow + narrow,
+          targetHigh: r.cook.targetHigh - narrow,
+          seconds: r.cook.seconds,
+          stage: cookStage,
+          vessel: r.cook.vessel || "wok",
+        });
+      }
+      const pouredIds = pours.map((p) => p.item);
+      const seasonItems = r.need.filter((id) => SEASON_IDS.includes(id) && !pouredIds.includes(id));
+      const skipSeason = /pancake|tart|crepe|sushi|curry|borscht|muffin|fruit-cup|steam-egg|garlic-bread/.test(r.id);
+      if (seasonItems.length && !skipSeason) {
+        const label = r.id === "miso-soup"
+          ? "关火后化入味噌（勿大滚）"
+          : r.id === "mapo-tofu"
+            ? "加入豆瓣与调料"
+            : r.id === "hot-sour-soup"
+              ? "淋入米醋，酸辣调味"
+              : "拖拽调料到锅里调味";
+        steps.push({
+          type: "season", items: seasonItems.slice(0, 3), label, stage: "season",
+          vessel: pours[0]?.vessel || r.cook?.vessel || "pot",
+        });
+      }
+      steps.push({ type: "plate", toppings: r.serve.toppings, label: r.serve.label, stage: "serve" });
+      return steps;
+    }
+
+    function setupChefGates() {
+      chefGateSteps = new Set();
+      if (gameMode === "train") return;
+      if (activeChallenge?.chefGate || gameMode === "master" || gameMode === "rush") {
+        const candidates = flowSteps.map((s, i) => i).filter((i) =>
+          ["chop", "cook", "timing", "pour"].includes(flowSteps[i].type));
+        const picks = candidates.sort(() => Math.random() - 0.5).slice(0, gameMode === "master" ? 3 : 2);
+        picks.forEach((i) => chefGateSteps.add(i));
+      }
+    }
+
+    function showChefGate(then) {
+      const stage = $("#stageContent");
+      stage.innerHTML = `
+        <div class="chef-gate">
+          <p class="pick-hint">这一步该谁上？点击<strong>${recipe.chef}</strong>！</p>
+          <div class="chef-gate-btns">
+            <button type="button" class="chan" data-chef="婵咪">👩‍🍳 婵咪</button>
+            <button type="button" class="yuan" data-chef="媛咪">👩‍🍳 媛咪</button>
+          </div>
+        </div>`;
+      stage.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.chef === recipe.chef) {
+            addCombo(+2);
+            setScore(+3, "");
+            then();
+          } else {
+            setScore(-6, "叫错主厨啦！");
+            breakCombo();
+            setTimeout(then, 500);
+          }
+        });
+      });
+    }
+
+    function bindPointerCleanup(fn) {
+      if (pointerCleanup) pointerCleanup();
+      pointerCleanup = fn;
+    }
+
+    function cleanupStep() {
+      stopStepTimer();
+      if (cookTimer) clearTimeout(cookTimer);
+      cookTimer = null;
+      if (pointerCleanup) { pointerCleanup(); pointerCleanup = null; }
+      dragState = null;
+      if (window.StageFx) StageFx.clear();
+      chop3dHandle?.dispose();
+      cook3dHandle?.dispose();
+      chop3dHandle = null;
+      cook3dHandle = null;
+      const sc = $("#stageContent");
+      if (sc?._cleanup) { sc._cleanup(); sc._cleanup = null; }
+    }
+
+    function cleanupCook() { cleanupStep(); }
+
+    /* ---- 拖拽工具 ---- */
+    function makeDraggable(el, { id, onDrop }) {
+      el.classList.add("draggable");
+      el.addEventListener("pointerdown", (e) => {
+        if (el.classList.contains("used") || el.classList.contains("placed")) return;
+        e.preventDefault();
+        const ghost = document.createElement("div");
+        ghost.className = "drag-ghost";
+        ghost.appendChild(foodVisual(id, "food-visual"));
+        document.body.appendChild(ghost);
+        dragState = { id, source: el, ghost };
+        el.setPointerCapture(e.pointerId);
+
+        const move = (ev) => {
+          ghost.style.left = ev.clientX + "px";
+          ghost.style.top = ev.clientY + "px";
+          $$(".drop-zone, .plate-slot, .vessel-drop, .wok-zone").forEach((z) => {
+            const r = z.getBoundingClientRect();
+            z.classList.toggle("hover", ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom);
+          });
+        };
+        const up = (ev) => {
+          el.releasePointerCapture(ev.pointerId);
+          ghost.remove();
+          const target = $$(".drop-zone.hover, .plate-slot.hover, .vessel-drop.hover, .wok-zone.hover")[0];
+          $$(".drop-zone, .plate-slot, .vessel-drop, .wok-zone").forEach((z) => z.classList.remove("hover"));
+          if (target && onDrop) onDrop({ id }, target);
+          dragState = null;
+          window.removeEventListener("pointermove", move);
+          window.removeEventListener("pointerup", up);
+        };
+        window.addEventListener("pointermove", move);
+        window.addEventListener("pointerup", up);
+        move(e);
+      });
+    }
+
+    function loadProgress() {
+      try {
+        const v6 = JSON.parse(localStorage.getItem(SAVE_KEY));
+        if (v6) return v6;
+        const v5 = JSON.parse(localStorage.getItem("chanmi-kitchen-v5"));
+        if (v5) return v5;
+        const v3 = JSON.parse(localStorage.getItem("chanmi-kitchen-v3"));
+        if (v3) return v3;
+        const v1 = JSON.parse(localStorage.getItem("chanmi-kitchen-v1"));
+        if (v1) return { stars: v1.stars || {}, unlocked: v1.unlocked || 0 };
+      } catch {}
+      return { stars: {}, unlocked: 0 };
+    }
+
+    function saveProgress() {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(progress));
+      const btn = $("#btnSave");
+      const old = btn.textContent;
+      btn.textContent = "已保存 ✓";
+      setTimeout(() => { btn.textContent = old; }, 900);
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach((el) => el.classList.remove("active"));
+      screens[name].classList.add("active");
+      $("#mainTopbar").style.display = name === "title" ? "none" : "flex";
+    }
+
+    function setScore(delta, reason) {
+      if (gameMode === "train") return;
+      if (delta < 0) breakCombo();
+      score = Math.max(0, Math.min(100, score + Math.round(delta * 10) / 10));
+      if (combo >= 2 && delta > 0) score = Math.min(100, score + combo);
+      $("#liveScore").textContent = Math.round(score);
+      if (reason && delta < 0 && !notebookHidden) {
+        const pg = NOTEBOOK_PAGES[flowSteps[step]?.type];
+        if (pg) $("#notebookPage").textContent = "⚠ " + reason + "\n\n" + pg[notebookPage];
+      }
+    }
+
+    function setStagePhoto(key) {
+      const el = $("#stagePhoto");
+      el.className = "stage-photo " + key;
+    }
+
+    function renderMenu() {
+      const grid = $("#recipeGrid");
+      grid.innerHTML = "";
+      const cat = currentCategory || CATEGORIES[0];
+      $("#menuCategoryTitle").textContent = cat.name;
+      const catIdx = categoryIndex(cat.id);
+      cat.recipes.forEach((rid, i) => {
+        const r = recipeById(rid);
+        if (!r) return;
+        const globalIdx = RECIPES.findIndex((x) => x.id === rid);
+        const locked = i > 0 && (progress.stars[cat.recipes[i - 1]] || 0) < 1;
+        const stars = progress.stars[r.id] || 0;
+        const card = document.createElement("div");
+        card.className = "recipe-card" + (locked ? " locked" : "");
+        card.innerHTML = `
+          <div class="recipe-thumb" style="background:${r.theme}">
+            <div class="dish-cover-wrap" data-dish="${r.dish}"></div>
+            <span class="badge">${locked ? "🔒 未解锁" : r.name}</span>
+          </div>
+          <div class="recipe-body">
+            <h3>${r.name}</h3>
+            <p>${r.chef} 执教 · 第 ${globalIdx + 1} 课</p>
+            <div class="stars">${locked ? "完成上一课解锁" : "★".repeat(stars) + "☆".repeat(3 - stars)}</div>
+          </div>`;
+        card.querySelector(".dish-cover-wrap").appendChild(dishVisual(r.dish, "dish-cover"));
+        card.addEventListener("click", () => {
+          if (locked) alert("先完成本餐段的上一道菜！");
+          else showIntro(r);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function renderStepBar() {
+      $("#stepBar").innerHTML = flowSteps.map((s, i) => {
+        let cls = "step-dot";
+        if (i < step) cls += " done";
+        if (i === step) cls += " current";
+        const short = s.label.length > 8 ? s.label.slice(0, 7) + "…" : s.label;
+        return `<div class="${cls}">${i + 1}. ${short}</div>`;
+      }).join("");
+    }
+
+    function runStepContent(cur) {
+      if (cur.type === "pick") renderPick(cur);
+      else if (cur.type === "memory") renderMemory(cur);
+      else if (cur.type === "catch") renderCatch(cur);
+      else if (cur.type === "timing") renderTiming(cur);
+      else if (cur.type === "chop") renderChopSwipe(cur);
+      else if (cur.type === "pour") renderPour(cur);
+      else if (cur.type === "cook") renderCookStir(cur);
+      else if (cur.type === "season") renderSeason(cur);
+      else if (cur.type === "plate") renderPlateDrag(cur);
+    }
+
+    function renderStep() {
+      cleanupStep();
+      renderStepBar();
+      const cur = flowSteps[step];
+      notebookPage = 0;
+      const nbType = cur.type === "cook" && cur.isBoil ? "boil" : cur.type;
+      if (!notebookHidden) updateNotebook(nbType);
+      else $("#notebookPage").textContent = "大师模式：笔记本已收起，靠记忆哦～";
+      setStagePhoto(cur.stage);
+      const startTimer = () => startStepTimer(nbType);
+      if (chefGateSteps.has(step)) {
+        showChefGate(() => { runStepContent(cur); startTimer(); });
+      } else {
+        runStepContent(cur);
+        startTimer();
+      }
+    }
+
+    function nextStep() {
+      if (stepAdvancing) return;
+      stepAdvancing = true;
+      stopStepTimer();
+      bumpComboOnStep();
+      if (step < flowSteps.length - 1) {
+        step++;
+        stepAdvancing = false;
+        renderStep();
+      } else {
+        stepAdvancing = false;
+        finishGame();
+      }
+    }
+
+    function renderPick(cfg) {
+      const blind = cfg?.blind || activeChallenge?.blindPick;
+      const ids = [...new Set([...recipe.need, ...recipe.decoy])].sort(() => Math.random() - 0.5);
+      slots = recipe.need.map(() => null);
+      pickHistory = [];
+      const stage = $("#stageContent");
+      stage.innerHTML = `
+        <p class="pick-hint" id="pickHint">${blind ? "盲盒备料：格子不显示名称，靠记忆来！" : "把下方食材<strong>拖到</strong>对应格子里 · 拖错可再拖走覆盖"}</p>
+        <div class="prep-board" id="slotGrid"></div>
+        <div class="step-actions">
+          <button class="pill ghost" id="btnUndo" type="button">↩ 撤销</button>
+          <button class="pill ghost" id="btnClear" type="button">清空</button>
+        </div>
+        <div class="pantry" id="pantry"></div>
+        <button class="action-btn" id="btnPickDone" disabled type="button">备料完成，开始切配</button>`;
+
+      recipe.need.forEach((needId, i) => {
+        const slot = document.createElement("div");
+        slot.className = "drop-zone slot";
+        slot.dataset.index = i;
+        slot.dataset.need = needId;
+        slot.innerHTML = `<span>${blind ? "?" : PANTRY[needId].name}</span>`;
+        slot.addEventListener("pointerup", () => {
+          if (slots[i]) { slots[i] = null; updatePickUI(); }
+        });
+        $("#slotGrid").appendChild(slot);
+      });
+
+      ids.forEach((id) => {
+        const btn = document.createElement("div");
+        btn.className = "item-btn";
+        btn.dataset.id = id;
+        btn.appendChild(foodVisual(id));
+        const label = document.createElement("span");
+        label.textContent = PANTRY[id].name;
+        btn.appendChild(label);
+        makeDraggable(btn, {
+          id,
+          onDrop: (p, target) => {
+            if (!target.classList.contains("slot")) return;
+            const idx = +target.dataset.index;
+            slots[idx] = p.id;
+            pickHistory.push({ idx, id: p.id });
+            if (p.id !== recipe.need[idx]) setScore(-4, "放错格子了，再拖一次换掉");
+            updatePickUI();
+          },
+        });
+        $("#pantry").appendChild(btn);
+      });
+
+      $("#btnUndo").addEventListener("click", undoPick);
+      $("#btnClear").addEventListener("click", clearPick);
+      $("#btnPickDone").addEventListener("click", () => {
+        if (isPickComplete()) nextStep();
+        else setScore(-3, "食材还没配对哦～");
+      });
+      updatePickUI();
+    }
+
+    function undoPick() {
+      if (!pickHistory.length) return;
+      const last = pickHistory.pop();
+      slots[last.idx] = null;
+      updatePickUI();
+    }
+
+    function clearPick() {
+      slots = recipe.need.map(() => null);
+      pickHistory = [];
+      updatePickUI();
+    }
+
+    function flashSlot(i, wrong) {
+      const el = $("#slotGrid").children[i];
+      if (!el) return;
+      el.classList.add(wrong ? "wrong" : "filled");
+      setTimeout(() => el.classList.remove("wrong"), 400);
+    }
+
+    function isPickComplete() {
+      return slots.length === recipe.need.length &&
+        slots.every((id, i) => id === recipe.need[i]);
+    }
+
+    function updatePickUI() {
+      const grid = $("#slotGrid");
+      if (!grid) return;
+      [...grid.children].forEach((el, i) => {
+        const id = slots[i];
+        const needId = recipe.need[i];
+        el.className = "drop-zone slot" + (id ? " filled" : "");
+        if (id) {
+          if (id !== needId) el.classList.add("wrong");
+          el.innerHTML = `<span class="x">✕</span><span>${PANTRY[id].name}</span>`;
+          el.insertBefore(foodVisual(id), el.querySelector("span:last-child"));
+        } else {
+          el.innerHTML = `<span>${PANTRY[needId].name}</span>`;
+        }
+      });
+
+      const usedIds = slots.filter(Boolean);
+      document.querySelectorAll("#pantry .item-btn").forEach((btn) => {
+        btn.classList.toggle("used", usedIds.includes(btn.dataset.id));
+      });
+
+      const hint = $("#pickHint");
+      const missing = slots.filter((s) => s === null).length;
+      const wrongCount = slots.filter((id, i) => id && id !== recipe.need[i]).length;
+      if (isPickComplete()) hint.textContent = "完美！所有食材正确，可以开始了";
+      else if (wrongCount) hint.textContent = `有 ${wrongCount} 格不对，拖个新的覆盖即可`;
+      else if (missing) hint.textContent = `还有 ${missing} 个空位，拖拽食材上来`;
+      else hint.textContent = "顺序或种类不对，点击格子修改";
+
+      $("#btnPickDone").disabled = !isPickComplete();
+    }
+
+    function renderTiming(cfg) {
+      let hits = 0;
+      let timingDone = false;
+      const need = cfg.hits || 2;
+      let pos = 0, dir = 1, animId;
+      let zone = { lo: 30 + Math.random() * 25, hi: 0 };
+      zone.hi = zone.lo + 16;
+
+      $("#stageContent").innerHTML = `
+        <p class="pick-hint">${cfg.label}</p>
+        <div class="timing-game">
+          <div class="timing-track-lg">
+            <div class="timing-zone-lg" id="timingZone"></div>
+            <div class="timing-cursor-lg" id="timingCursor"></div>
+          </div>
+          <button class="action-btn" id="btnTimingHit" type="button">动手！</button>
+          <p id="timingCount" style="margin-top:8px;color:var(--muted2);">0 / ${need}</p>
+        </div>`;
+
+      const zoneEl = $("#timingZone");
+      const cursor = $("#timingCursor");
+      const paintZone = () => {
+        zoneEl.style.left = zone.lo + "%";
+        zoneEl.style.width = (zone.hi - zone.lo) + "%";
+      };
+      paintZone();
+
+      const loop = () => {
+        pos += dir * 2.4;
+        if (pos >= 100) { pos = 100; dir = -1; }
+        if (pos <= 0) { pos = 0; dir = 1; }
+        cursor.style.left = pos + "%";
+        animId = requestAnimationFrame(loop);
+      };
+      animId = requestAnimationFrame(loop);
+
+      $("#btnTimingHit").addEventListener("click", () => {
+        if (pos >= zone.lo && pos <= zone.hi) {
+          hits++;
+          addCombo(1);
+          $("#timingCount").textContent = `${hits} / ${need}`;
+          zone.lo = 20 + Math.random() * 55;
+          zone.hi = zone.lo + 14 + Math.random() * 8;
+          paintZone();
+          if (!timingDone && hits >= need) {
+            timingDone = true;
+            cancelAnimationFrame(animId);
+            setTimeout(nextStep, 450);
+          }
+        } else {
+          setScore(-5, "时机不对，再试一次！");
+        }
+      });
+      bindPointerCleanup(() => cancelAnimationFrame(animId));
+    }
+
+    function renderMemory(cfg) {
+      const seq = cfg.items || recipe.need.slice(0, 3);
+      let phase = "show";
+      let input = [];
+      let memoryDone = false;
+
+      $("#stageContent").innerHTML = `
+        <p class="pick-hint" id="memHint">记住闪过的食材顺序！</p>
+        <div class="memory-flash" id="memFlash"></div>
+        <div class="pantry" id="memPick" style="display:none;"></div>`;
+
+      const flash = $("#memFlash");
+      seq.forEach((id, i) => {
+        setTimeout(() => {
+          flash.innerHTML = "";
+          flash.appendChild(foodVisual(id));
+        }, i * 700);
+      });
+      setTimeout(() => {
+        phase = "input";
+        flash.innerHTML = "";
+        $("#memHint").textContent = "按顺序点击还原（0/" + seq.length + "）";
+        $("#memPick").style.display = "flex";
+        const pool = [...new Set([...seq, ...recipe.decoy.slice(0, 2)])].sort(() => Math.random() - 0.5);
+        pool.forEach((id) => {
+          const btn = document.createElement("div");
+          btn.className = "item-btn";
+          btn.appendChild(foodVisual(id));
+          btn.appendChild(Object.assign(document.createElement("span"), { textContent: PANTRY[id].name }));
+          btn.addEventListener("click", () => {
+            if (phase !== "input") return;
+            const expect = seq[input.length];
+            if (id === expect) {
+              input.push(id);
+              btn.style.opacity = "0.35";
+              btn.style.pointerEvents = "none";
+              addCombo(1);
+              $("#memHint").textContent = "按顺序点击还原（" + input.length + "/" + seq.length + "）";
+              if (!memoryDone && input.length >= seq.length) {
+                memoryDone = true;
+                setTimeout(nextStep, 500);
+              }
+            } else {
+              setScore(-6, "顺序错了！");
+              input = [];
+              $("#memPick").querySelectorAll(".item-btn").forEach((b) => {
+                b.style.opacity = "1";
+                b.style.pointerEvents = "auto";
+              });
+            }
+          });
+          $("#memPick").appendChild(btn);
+        });
+      }, seq.length * 700 + 600);
+    }
+
+    function renderCatch(cfg) {
+      const goodPool = recipe.need.slice(0, 4);
+      const badPool = recipe.decoy.slice(0, 2);
+      let caught = 0;
+      let catchDone = false;
+      const goal = cfg.goal || 5;
+      let basketX = 180;
+      let spawnTimer;
+
+      $("#stageContent").innerHTML = `
+        <p class="pick-hint">${cfg.label} · 移动鼠标控制接篮</p>
+        <div class="catch-zone" id="catchZone">
+          <div class="catch-basket" id="catchBasket"></div>
+        </div>
+        <p id="catchCount" style="text-align:center;color:var(--muted2);">0 / ${goal}</p>`;
+
+      const zone = $("#catchZone");
+      const basket = $("#catchBasket");
+
+      const moveBasket = (ev) => {
+        const r = zone.getBoundingClientRect();
+        basketX = Math.max(40, Math.min(r.width - 40, ev.clientX - r.left));
+        basket.style.left = basketX + "px";
+      };
+      zone.addEventListener("pointermove", moveBasket);
+      zone.addEventListener("pointerdown", (e) => { zone.setPointerCapture(e.pointerId); moveBasket(e); });
+
+      const spawn = () => {
+        const isGood = Math.random() < 0.72;
+        const id = isGood
+          ? goodPool[Math.floor(Math.random() * goodPool.length)]
+          : badPool[Math.floor(Math.random() * badPool.length)] || goodPool[0];
+        const el = foodVisual(id, "catch-item");
+        el.style.left = (10 + Math.random() * 75) + "%";
+        el.style.animationDuration = (2.2 + Math.random() * 1.2) + "s";
+        zone.appendChild(el);
+        const fallMs = parseFloat(el.style.animationDuration) * 1000;
+        const check = setInterval(() => {
+          const fr = el.getBoundingClientRect();
+          const br = basket.getBoundingClientRect();
+          if (fr.bottom >= br.top && fr.top <= br.bottom &&
+              fr.left < br.right && fr.right > br.left) {
+            clearInterval(check);
+            el.remove();
+            if (isGood) {
+              caught++;
+              addCombo(1);
+              $("#catchCount").textContent = `${caught} / ${goal}`;
+              if (!catchDone && caught >= goal) {
+                catchDone = true;
+                clearInterval(spawnTimer);
+                setTimeout(nextStep, 400);
+              }
+            } else {
+              setScore(-4, "接错了！");
+            }
+          }
+        }, 40);
+        setTimeout(() => { clearInterval(check); el.remove(); }, fallMs + 100);
+      };
+      spawnTimer = setInterval(spawn, 750);
+      bindPointerCleanup(() => {
+        clearInterval(spawnTimer);
+        zone.removeEventListener("pointermove", moveBasket);
+      });
+    }
+
+    function renderChopSwipe(cfg) {
+      chopDone = 0; chopSwipeDist = 0;
+      let chopFinished = false;
+      const mode = getChopMode(cfg);
+      const isWhisk = mode === "whisk";
+      const showArrows = gameMode === "train";
+      const modeHint = { whisk: "划圈搅拌", dice: "左右划动切丁", strip: "顺纹划动切条", slice: "左右划动切片" };
+      $("#stageContent").innerHTML = `
+        <p class="pick-hint">在砧板上<strong>${modeHint[mode] || "划动切配"}</strong>${showArrows ? " · 跟随绿色箭头" : ""}</p>
+        <div class="chop-scene" style="position:relative;">
+          <div class="gesture-arrows${showArrows ? "" : " hidden"}" id="chopArrows">
+            ${isWhisk
+              ? '<span class="arrow-g circle">↻</span>'
+              : '<span class="arrow-g left">←</span><span class="arrow-g right">→</span>'}
+          </div>
+          <div class="cutting-zone" id="cutZone">
+            <div class="scene-3d-chop" id="chop3d"></div>
+          </div>
+        </div>
+        <div class="chop-meter"><div id="chopBar"></div></div>
+        <p style="font-size:.85rem;color:var(--muted2);" id="chopCount">0 / ${cfg.swipes} ${isWhisk ? "次" : "刀"}</p>`;
+
+      const mountChop3d = () => {
+        const host = $("#chop3d");
+        if (!host || !window.Kitchen3D?.ready) return;
+        chop3dHandle = Kitchen3D.mountChopScene(host, cfg.item);
+        updateChopVisual(cfg, 0, cfg.swipes);
+      };
+
+      if (window.Kitchen3D?.ready) {
+        requestAnimationFrame(() => requestAnimationFrame(mountChop3d));
+        const prevCleanup = $("#stageContent")._cleanup;
+        $("#stageContent")._cleanup = () => {
+          prevCleanup?.();
+          chop3dHandle?.dispose();
+          chop3dHandle = null;
+        };
+      } else {
+        const zone = $("#cutZone");
+        zone.innerHTML = `
+          <div class="chop-pieces" id="chopPieces"></div>
+          <div class="chop-slices" id="chopSlices"></div>
+          <div class="chop-main" id="chopMain"></div>`;
+        const knifeSlot = document.createElement("div");
+        knifeSlot.id = "chopKnifeSlot";
+        knifeSlot.className = "chop-knife";
+        zone.before(knifeSlot);
+        knifeSlot.appendChild(toolVisual("knife", "chop-knife"));
+        $("#chopMain").appendChild(foodVisual(cfg.item, "chop-item"));
+        updateChopVisual(cfg, 0, cfg.swipes);
+      }
+
+      let lastX = null;
+      const zone = $("#cutZone");
+      const onMove = (ev) => {
+        const x = ev.clientX;
+        if (lastX !== null) {
+          chopSwipeDist += Math.abs(x - lastX);
+          if (chopSwipeDist >= 70) {
+            chopSwipeDist = 0;
+            chopDone++;
+            $("#chopCount").textContent = `${chopDone} / ${cfg.swipes} ${isWhisk ? "次" : "刀"}`;
+            $("#chopBar").style.width = (chopDone / cfg.swipes * 100) + "%";
+            updateChopVisual(cfg, chopDone, cfg.swipes);
+            if (!chopFinished && chopDone >= cfg.swipes) {
+              chopFinished = true;
+              zone.removeEventListener("pointermove", onMove);
+              zone.removeEventListener("pointerup", onEnd);
+              zone.removeEventListener("pointerleave", onEnd);
+              setTimeout(nextStep, 450);
+            }
+          }
+        }
+        lastX = x;
+      };
+      const onEnd = () => { lastX = null; };
+      zone.addEventListener("pointermove", onMove);
+      zone.addEventListener("pointerdown", (e) => { lastX = e.clientX; zone.setPointerCapture(e.pointerId); });
+      zone.addEventListener("pointerup", onEnd);
+      zone.addEventListener("pointerleave", onEnd);
+      bindPointerCleanup(() => {
+        zone.removeEventListener("pointermove", onMove);
+        zone.removeEventListener("pointerup", onEnd);
+        zone.removeEventListener("pointerleave", onEnd);
+      });
+    }
+
+    function renderPour(cfg) {
+      let poured = false;
+      const tool = vesselTool(cfg.vessel);
+      const panClass = cfg.vessel === "pan" ? " pan-shape" : "";
+      $("#stageContent").innerHTML = `
+        <p class="pick-hint">${cfg.label}</p>
+        <div class="pot-area">
+          <div class="vessel-drop drop-zone${panClass}" id="pourPot">
+            <div class="vessel-gfx" id="pourPotGfx"></div>
+            <div class="vessel-overlay" id="potFill"></div>
+          </div>
+        </div>
+        <div class="pour-source-row" id="pourRow"></div>`;
+      fillGfx($("#pourPotGfx"), "tool", tool);
+
+      const addPour = (id, correct) => {
+        const el = document.createElement("div");
+        el.className = "item-btn";
+        el.appendChild(foodVisual(id));
+        el.appendChild(Object.assign(document.createElement("span"), { textContent: PANTRY[id].name }));
+        makeDraggable(el, {
+          id,
+          onDrop: (p, target) => {
+            if (target.id !== "pourPot" || poured) return;
+            if (correct && p.id === cfg.item) {
+              poured = true;
+              $("#pourPot").classList.add("filled");
+              el.classList.add("placed");
+              setTimeout(nextStep, 600);
+            } else setScore(-5, `不对，这里应该用${PANTRY[cfg.item].name}！`);
+          },
+        });
+        $("#pourRow").appendChild(el);
+      };
+      addPour(cfg.item, true);
+      recipe.decoy.filter((id) => id !== cfg.item).slice(0, 1).forEach((id) => addPour(id, false));
+    }
+
+    function renderCookStir(cfg) {
+      cookHeat = 0; cookGoodTime = 0; cookElapsed = 0; stirDist = 0;
+      let cookFinished = false;
+      const needMs = cfg.seconds * 1000;
+      let lastStirX = null, lastStirY = null;
+      const isBake = cfg.mode === "bake";
+      const isRoll = cfg.mode === "roll";
+      const isSimmer = cfg.mode === "simmer" || cfg.isBoil;
+      const tLo = cfg.targetLow;
+      const tHi = cfg.targetHigh;
+      const hint = cfg.isBoil
+        ? `把<strong>火力</strong>调到绿色区间（${tLo}–${tHi}），保持沸腾`
+        : isBake
+          ? `预热烤箱，火力维持在绿色区间（${tLo}–${tHi}）`
+          : isRoll
+            ? "在竹帘上<strong>均匀卷紧</strong>定型"
+            : isSimmer
+              ? `小火慢煮：火力保持在绿色区间（${tLo}–${tHi}）`
+              : `划圈翻炒，把<strong>火力</strong>保持在绿色区间内（${tLo}–${tHi}）`;
+
+      $("#stageContent").innerHTML = `
+        <p class="pick-hint">${hint}</p>
+        <div style="position:relative;width:min(100%,320px);margin:0 auto;">
+          <div class="gesture-arrows${gameMode === "train" && !isBake ? "" : " hidden"}" style="inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:220px;height:220px;">
+            <span class="arrow-g circle">↻</span>
+          </div>
+          <div class="wok-zone has-3d${isBake ? " bake-mode" : ""}" id="wokZone">
+            <div class="scene-3d-cook" id="cook3d"></div>
+          </div>
+        </div>
+        <div class="stir-meter"><div id="stirBar"></div></div>
+        <div class="conveyor">
+          <div class="conveyor-marker"></div>
+          <div class="conveyor-track">
+            <span class="conveyor-block">${cfg.isBoil ? "加热至沸腾" : "划圈翻炒"}</span>
+            <span class="conveyor-block">目标火力 ${tLo}–${tHi}</span>
+            <span class="conveyor-block">保持节奏</span>
+            <span class="conveyor-block">${cfg.isBoil ? "加热至沸腾" : "划圈翻炒"}</span>
+            <span class="conveyor-block">目标火力 ${tLo}–${tHi}</span>
+            <span class="conveyor-block">保持节奏</span>
+          </div>
+        </div>
+        <div class="heat-panel">
+          <div class="heat-zone-badge adjust" id="heatZoneBadge">调节火力中…</div>
+          <div class="heat-readout" id="heatReadout"><span id="heatPower">0</span><small> 火力</small></div>
+          <div class="heat-readout-sub" id="heatTempHint">约 0°C · 滑块对准绿色区间</div>
+          <div class="heat-track-wrap">
+            <div class="heat-target-band" id="heatTargetBand"></div>
+            <input type="range" class="heat-slider" id="heatSlider" min="0" max="100" value="0" />
+          </div>
+          <div class="flame-bar" id="flameBar"></div>
+          <p style="font-size:.72rem;color:var(--muted2);margin-top:6px;">
+            ${isBake ? "预热烤箱" : "拖动滑块调火力"} · 绿色条 = 最佳区间 ${tLo}–${tHi}
+          </p>
+        </div>
+        <p style="font-size:.78rem;color:var(--muted2);margin-top:6px;" id="cookStatus">0%</p>`;
+
+      const band = $("#heatTargetBand");
+      band.style.left = cfg.targetLow + "%";
+      band.style.width = (cfg.targetHigh - cfg.targetLow) + "%";
+
+      if (window.Kitchen3D?.ready) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            cook3dHandle = Kitchen3D.mountCookScene($("#cook3d"), recipe.dish, {
+              isBake, isRoll, isSimmer,
+              ingredients: recipe.need,
+              targetLow: cfg.targetLow,
+              targetHigh: cfg.targetHigh,
+            });
+          });
+        });
+        const prevCleanup = $("#stageContent")._cleanup;
+        $("#stageContent")._cleanup = () => {
+          prevCleanup?.();
+          cook3dHandle?.dispose();
+          cook3dHandle = null;
+        };
+      } else {
+        const slot = document.createElement("div");
+        slot.className = "wok-food";
+        slot.id = "wokFoodSlot";
+        $("#wokZone").appendChild(slot);
+        slot.appendChild(dishVisual(recipe.dish));
+      }
+
+      const wok = $("#wokZone");
+      const slider = $("#heatSlider");
+      const readout = $("#heatReadout");
+      const powerEl = $("#heatPower");
+      const tempHint = $("#heatTempHint");
+      const zoneBadge = $("#heatZoneBadge");
+      const flameBar = $("#flameBar");
+
+      let lastSliderInput = Date.now();
+      let outZoneSince = null;
+      let lastHeatPenalty = 0;
+      const HEAT_GRACE_MS = 2000;
+      const WARMUP_MS = 4000;
+      const OUT_ZONE_PENALTY_MS = 1500;
+      const PENALTY_COOLDOWN_MS = 3000;
+
+      const syncHeatUI = () => {
+        const v = +slider.value;
+        const temp = heatToTemp(v);
+        powerEl.textContent = v;
+        tempHint.textContent = `约 ${temp}°C · 目标 ${cfg.targetLow}–${cfg.targetHigh}`;
+        flameBar.style.opacity = String(0.2 + v / 120);
+        flameBar.classList.toggle("active", v > 5);
+        const inZone = v >= cfg.targetLow && v <= cfg.targetHigh;
+        const adjusting = Date.now() - lastSliderInput < HEAT_GRACE_MS;
+        readout.className = "heat-readout" + (inZone ? " ok" : v > cfg.targetHigh ? " hot" : v > 15 ? " warm" : "");
+        if (adjusting) {
+          zoneBadge.className = "heat-zone-badge adjust";
+          zoneBadge.textContent = "调节火力中…（不计分）";
+        } else if (inZone) {
+          zoneBadge.className = "heat-zone-badge ok";
+          zoneBadge.textContent = "✓ 火力合适，继续烹饪";
+        } else if (v > cfg.targetHigh) {
+          zoneBadge.className = "heat-zone-badge hot";
+          zoneBadge.textContent = "↓ 火力过高，往左调";
+        } else if (v < cfg.targetLow) {
+          zoneBadge.className = "heat-zone-badge cold";
+          zoneBadge.textContent = cookElapsed < WARMUP_MS ? "↑ 加热中，继续升温" : "↑ 火力不足，往右调";
+        }
+        if (cook3dHandle) cook3dHandle.setHeat(v, inZone);
+      };
+
+      slider.addEventListener("input", () => {
+        lastSliderInput = Date.now();
+        syncHeatUI();
+      });
+      syncHeatUI();
+
+      const onStir = (ev) => {
+        if (lastStirX !== null) {
+          stirDist += Math.hypot(ev.clientX - lastStirX, ev.clientY - lastStirY);
+          wok.classList.add("stirring");
+          if (cook3dHandle) cook3dHandle.setStirring(true);
+          clearTimeout(wok._stirT);
+          wok._stirT = setTimeout(() => {
+            wok.classList.remove("stirring");
+            if (cook3dHandle) cook3dHandle.setStirring(false);
+          }, 150);
+        }
+        lastStirX = ev.clientX; lastStirY = ev.clientY;
+      };
+      wok.addEventListener("pointerdown", (e) => { wok.setPointerCapture(e.pointerId); lastStirX = e.clientX; lastStirY = e.clientY; });
+      wok.addEventListener("pointermove", onStir);
+      wok.addEventListener("pointerup", () => { lastStirX = null; lastStirY = null; if (cook3dHandle) cook3dHandle.setStirring(false); });
+
+      const tick = () => {
+        if (cookFinished) return;
+        cookHeat = +slider.value;
+        syncHeatUI();
+        const now = Date.now();
+        const inZone = cookHeat >= cfg.targetLow && cookHeat <= cfg.targetHigh;
+        const stirOk = cfg.isBoil || isBake || stirDist >= 8;
+        const adjusting = now - lastSliderInput < HEAT_GRACE_MS;
+        const warmingUp = cookElapsed < WARMUP_MS && cookHeat < cfg.targetLow;
+
+        if (inZone && stirOk) {
+          outZoneSince = null;
+          cookGoodTime += 100;
+          if (Math.random() < 0.35) emitCookFx(1.2);
+        } else if (!adjusting && !warmingUp && cookHeat > 0 && !isRoll) {
+          if (!outZoneSince) outZoneSince = now;
+          else if (
+            now - outZoneSince > OUT_ZONE_PENALTY_MS &&
+            now - lastHeatPenalty > PENALTY_COOLDOWN_MS
+          ) {
+            lastHeatPenalty = now;
+            if (cookHeat > cfg.targetHigh) {
+              setScore(-1, "火力持续过高，请降至绿色区间");
+            } else if (cookHeat < cfg.targetLow) {
+              setScore(-1, "火力持续不足，请升至绿色区间");
+            }
+          }
+        } else {
+          outZoneSince = null;
+        }
+
+        if (stirDist >= 8) stirDist -= 8;
+        cookElapsed += 100;
+        const pct = Math.min(100, (cookGoodTime / needMs) * 100);
+        $("#stirBar").style.width = pct + "%";
+        const statusTag = inZone && stirOk ? "✓ 烹饪中" : adjusting ? "调火中" : warmingUp ? "升温中" : stirOk ? "候火" : "请翻炒";
+        $("#cookStatus").textContent = `${statusTag} · ${Math.floor(pct)}% · 火力 ${cookHeat}`;
+        if (cook3dHandle) cook3dHandle.setProgress(pct / 100, inZone && stirOk);
+        if (cookGoodTime >= needMs) {
+          cookFinished = true;
+          nextStep();
+          return;
+        }
+        if (cookElapsed > needMs * 2.5) {
+          cookFinished = true;
+          setScore(-8, "超时了…");
+          nextStep();
+          return;
+        }
+        cookTimer = setTimeout(tick, 100);
+      };
+      cookTimer = setTimeout(tick, 100);
+      bindPointerCleanup(() => {
+        wok.removeEventListener("pointermove", onStir);
+        slider.removeEventListener("input", syncHeatUI);
+      });
+    }
+
+    function renderSeason(cfg) {
+      const done = new Set();
+      const tool = vesselTool(cfg.vessel);
+      $("#stageContent").innerHTML = `
+        <p class="pick-hint">${cfg.label}</p>
+        <div class="pot-area">
+          <div class="vessel-drop drop-zone filled" id="seasonPot">
+            <div class="vessel-gfx" id="seasonPotGfx"></div>
+            <div class="vessel-overlay"></div>
+          </div>
+        </div>
+        <div class="pour-source-row" id="seasonRow"></div>`;
+      fillGfx($("#seasonPotGfx"), "tool", tool);
+
+      cfg.items.forEach((id) => {
+        const el = document.createElement("div");
+        el.className = "item-btn";
+        el.appendChild(foodVisual(id));
+        el.appendChild(Object.assign(document.createElement("span"), { textContent: PANTRY[id].name }));
+        makeDraggable(el, {
+          id,
+          onDrop: (p, target) => {
+            if (target.id !== "seasonPot") return;
+            if (cfg.items.includes(p.id) && !done.has(p.id)) {
+              done.add(p.id);
+              el.classList.add("placed");
+              if (done.size >= cfg.items.length) setTimeout(nextStep, 500);
+            } else if (!cfg.items.includes(p.id)) setScore(-4, "这味不对…");
+          },
+        });
+        $("#seasonRow").appendChild(el);
+      });
+    }
+
+    function renderPlateDrag(cfg) {
+      served = {}; plateSlots = {};
+      $("#stageContent").innerHTML = `
+        <p class="pick-hint" id="plateHint">把装饰<strong>拖到菜品中间</strong></p>
+        <div class="plate-zone" id="plateZone">
+          <div class="dish-center drop-zone plate-dish-drop" id="plateDishDrop">
+            <div class="dish-center-inner" id="plateDishSlot"></div>
+          </div>
+        </div>
+        <div class="pantry" id="garnishRow" style="margin-top:14px;"></div>
+        <button class="action-btn" id="btnServeDone" disabled type="button">上菜出堂</button>`;
+
+      $("#plateDishSlot").appendChild(dishVisual(recipe.dish, "plate-dish"));
+
+      const pool = [...new Set([...cfg.toppings, ...recipe.decoy.slice(0, 1)])].sort(() => Math.random() - 0.5);
+      pool.forEach((id) => {
+        const el = document.createElement("div");
+        el.className = "item-btn";
+        el.appendChild(foodVisual(id));
+        el.appendChild(Object.assign(document.createElement("span"), { textContent: PANTRY[id].name }));
+        makeDraggable(el, {
+          id,
+          onDrop: (p, target) => {
+            if (!target.classList.contains("plate-dish-drop")) return;
+            if (cfg.toppings.includes(p.id) && !served[p.id]) {
+              served[p.id] = true;
+              const garnish = document.createElement("div");
+              garnish.className = "plate-garnish";
+              garnish.appendChild(foodVisual(p.id));
+              $("#plateDishDrop").appendChild(garnish);
+              el.classList.add("placed");
+              updatePlateUI(cfg);
+            } else if (!cfg.toppings.includes(p.id)) setScore(-4, "这装饰不对");
+          },
+        });
+        $("#garnishRow").appendChild(el);
+      });
+      $("#btnServeDone").addEventListener("click", finishGame);
+      updatePlateUI(cfg);
+    }
+
+    function updatePlateUI(cfg) {
+      const ok = cfg.toppings.every((id) => served[id]);
+      $("#btnServeDone").disabled = !ok;
+      const hint = $("#plateHint");
+      if (ok) hint.textContent = "摆盘完美！点击上菜";
+      else {
+        const miss = cfg.toppings.filter((id) => !served[id]);
+        hint.textContent = `还需要摆：${miss.map((id) => PANTRY[id].name).join("、")}`;
+      }
+    }
+
+    function finishGame() {
+      cleanupStep();
+      const isTrain = gameMode === "train";
+      if (!isTrain && activeChallenge?.scoreBonus) score = Math.min(100, score + activeChallenge.scoreBonus);
+      if (!isTrain && combo >= 3) score = Math.min(100, score + 5);
+      const stars = isTrain ? 0 : (score >= 90 ? 3 : score >= 70 ? 2 : score >= 45 ? 1 : 0);
+      if (!isTrain && stars >= 1) {
+        const prev = progress.stars[recipe.id] || 0;
+        if (stars > prev) progress.stars[recipe.id] = stars;
+        saveProgress();
+      }
+      const grade = isTrain ? "练" : score >= 90 ? "A" : score >= 75 ? "B" : score >= 60 ? "C" : score >= 45 ? "D" : "F";
+      const smileys = { A: "😄", B: "😊", C: "🙂", D: "😐", F: "😢", "练": "👨‍🍳" };
+      const modeLabel = { train: "训练", cook: "正式", rush: "Rush", master: "大师" };
+      const msgs = {
+        3: [`${recipe.chef}：太棒了，工作室招牌水准！`, `${modeLabel[gameMode] || ""}模式完美通关～`],
+        2: [`${recipe.chef}：很好吃，再精细一点就完美。`, "离三星只差一点点～"],
+        1: [`${recipe.chef}：及格啦，多练几次！`, "味道已经像样了。"],
+        0: isTrain
+          ? [`训练完成！`, "试试正式烹饪或外卖 Rush 吧。"]
+          : [`${recipe.chef}：别灰心，再练一次！`, "下次一定更好。"],
+      };
+      const pool = msgs[stars];
+      $("#resultSmiley").textContent = smileys[grade] || "😊";
+      $("#resultGrade").textContent = isTrain ? "训练完成" : "评级 " + grade;
+      fillGfx($("#resultPhoto"), "dish", recipe.dish, "result-dish");
+      $("#resultTitle").textContent = isTrain
+        ? `${recipe.name} · 训练完成`
+        : (stars ? `${recipe.name} 完成！` : "这次有点翻车了…");
+      $("#resultStars").textContent = isTrain ? "—" : "★".repeat(stars) + "☆".repeat(3 - stars);
+      const extra = [];
+      if (activeChallenge && !isTrain) extra.push("挑战：" + activeChallenge.name);
+      if (combo >= 2 && !isTrain) extra.push(`最高连击 ×${combo}`);
+      $("#resultMsg").textContent = isTrain
+        ? pool.join("\n")
+        : `${pool[0]}\n得分 ${Math.round(score)} · ${pool[1]}${extra.length ? "\n" + extra.join(" · ") : ""}`;
+      showScreen("result");
+    }
+
+    $("#btnStart").addEventListener("click", () => { showScreen("categories"); renderCategories(); });
+    $("#btnBackCats").addEventListener("click", () => { showScreen("categories"); renderCategories(); });
+    $("#btnToMode").addEventListener("click", showModeSelect);
+    $("#btnBackIntro").addEventListener("click", () => showIntro(recipe));
+    $("#btnTrain").addEventListener("click", () => startRecipe(recipe, "train"));
+    $("#btnCook").addEventListener("click", () => startRecipe(recipe, "cook"));
+    $("#btnRush").addEventListener("click", () => startRecipe(recipe, "rush"));
+    $("#btnMaster").addEventListener("click", () => startRecipe(recipe, "master"));
+    $("#btnPagePrev").addEventListener("click", () => {
+      if (notebookPage > 0) { notebookPage--; updateNotebook(flowSteps[step]?.type); }
+    });
+    $("#btnPageNext").addEventListener("click", () => {
+      const type = flowSteps[step]?.type;
+      const pages = NOTEBOOK_PAGES[type] || [];
+      if (notebookPage < pages.length - 1) { notebookPage++; updateNotebook(type); }
+    });
+    $("#btnMenu").addEventListener("click", () => { cleanupStep(); showScreen("categories"); renderCategories(); });
+    $("#btnBackMenu").addEventListener("click", () => { showScreen("menu"); renderMenu(); });
+    $("#btnRetry").addEventListener("click", () => { if (recipe) showModeSelect(); });
+    $("#btnSave").addEventListener("click", saveProgress);
+    showRenderBadge();
+    initStageFx();
+  </script>
+</body>
+</html>
