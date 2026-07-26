@@ -3,9 +3,8 @@ title: "婵咪 · 兴趣地图"
 type: portrait
 person: 婵咪
 tags: [画像, 兴趣]
-confidence: 需更新
 created: 2026-07-11
-updated: 2026-07-11
+updated: 2026-07-26
 related:
   - "[[overview.md]]"
   - "[[../../domains/01-school/reading-guides.md]]"

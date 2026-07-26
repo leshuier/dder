@@ -118,3 +118,35 @@ UCA mistake-bridge 1784427908106: 移项漏变号
 - status: open
 - confidence: 练习中
 - memory_id: `urn:dder:memory:evt-9a23b29108a9`
+
+### [2026-07-26] 错题 {#urn:dder:memory:evt-18a2b97957c9}
+
+飞书路径冒烟：2026-07-26T17:55:49+08:00 移项漏变号
+
+- status: open
+- confidence: 练习中
+- memory_id: `urn:dder:memory:evt-18a2b97957c9`
+
+### [2026-07-26] 错题 {#urn:dder:memory:evt-mistake-19f9e96e1d8}
+
+UCA mistake-bridge 1785072116184: 移项漏变号
+
+- status: open
+- confidence: 练习中
+- memory_id: `urn:dder:memory:evt-mistake-19f9e96e1d8`
+
+### [2026-07-26] 错题 {#urn:dder:memory:evt-656af67c2685}
+
+飞书路径冒烟：2026-07-26T21:24:19+08:00 移项漏变号
+
+- status: open
+- confidence: 练习中
+- memory_id: `urn:dder:memory:evt-656af67c2685`
+
+### [2026-07-26] 错题 {#urn:dder:memory:evt-681c0cc2a98a}
+
+Hermes smoke：2026-07-26T22:39:49+08:00 移项漏变号
+
+- status: open
+- confidence: 练习中
+- memory_id: `urn:dder:memory:evt-681c0cc2a98a`
