@@ -158,3 +158,247 @@
 ## [2026-07-19] ingest | 婵咪 | 错题-飞书验收 11:02 移项漏变号
 - actor: hermes
 - 更新: wiki/people/婵咪/mistakes/math.md, wiki/log.md
+
+## [2026-07-26] ingest | 婵咪 | 错题-飞书路径冒烟：2026-07-26T17:55:49+08:00 移项漏变号
+- actor: hermes
+- 更新: wiki/people/婵咪/mistakes/math.md, wiki/log.md
+
+## [2026-07-26] ingest | 婵咪 | 错题-UCA mistake-bridge 1785072116184: 移项漏变号
+- actor: uca-runtime
+- 更新: wiki/people/婵咪/mistakes/math.md, wiki/log.md
+
+## [2026-07-26] ingest | 婵咪 | 错题-飞书路径冒烟：2026-07-26T21:24:19+08:00 移项漏变号
+- actor: hermes
+- 更新: wiki/people/婵咪/mistakes/math.md, wiki/log.md
+
+## [2026-07-26] ingest | 婵咪 | 错题-Hermes smoke：2026-07-26T22:39:49+08:00 移
+- actor: hermes
+- 更新: wiki/people/婵咪/mistakes/math.md, wiki/log.md
+
+## [2026-07-26] ingest | 百科 | concept-一元一次方程
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/concept-2f828ac6.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | reading-简爱
+- actor: hermes
+- 更新: wiki/domains/01-school/reading/reading-9402ba95.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-语文：字词解码
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chinese-字词解码.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-语文：句子理解
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chinese-句子理解.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-语文：段落概括
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chinese-段落概括.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-语文：文章主旨
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chinese-文章主旨.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-语文：记叙文阅读
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chinese-记叙文阅读.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-语文：说明文阅读
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chinese-说明文阅读.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-语文：议论文阅读
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chinese-议论文阅读.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-语文：古诗词鉴赏
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chinese-古诗词鉴赏.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-语文：文言文基础
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chinese-文言文基础.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-语文：作文结构
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chinese-作文结构.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-物理：机械运动
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/physics-机械运动.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-物理：声现象
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/physics-声现象.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-物理：物态变化
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/physics-物态变化.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-物理：光现象
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/physics-光现象.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-物理：透镜成像
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/physics-透镜成像.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-物理：质量和密度
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/physics-质量和密度.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-物理：力与运动
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/physics-力与运动.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-物理：压强
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/physics-压强.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-物理：浮力
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/physics-浮力.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-物理：简单机械
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/physics-简单机械.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-英语：一般现在时
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/english-一般现在时.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-英语：现在进行时
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/english-现在进行时.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-英语：一般过去时
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/english-一般过去时.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-英语：一般将来时
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/english-一般将来时.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-英语：可数与不可数名词
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/english-可数与不可数名词.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-英语：形容词比较级与最高级
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/english-形容词比较级与最.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-英语：频度副词
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/english-频度副词.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-英语：祈使句
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/english-祈使句.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-英语：There be 句型
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/english-There be.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-英语：时间与条件状语从句
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/english-时间与条件状语从.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：有理数与数轴
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-有理数与数轴.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：绝对值
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-绝对值.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：有理数运算
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-有理数运算.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：科学记数法与近似数
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-科学记数法与近似数.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：整式（单项式与多项式）
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-整式-单项式与多项式.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：等式的基本性质
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-等式的基本性质.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：一元一次方程
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-一元一次方程.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：一元一次方程应用题
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-一元一次方程应用题.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：二元一次方程组
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-二元一次方程组.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：消元法（代入消元、加减消元）
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-消元法-代入消元-加减消元.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：点、线、面、体
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-点-线-面-体.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：直线、射线、线段
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-直线-射线-线段.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：角
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-角.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：相交线与垂直
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-相交线与垂直.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：平行线（全书最核心的"关系生成器"）
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-平行线-全书最核心的-关系生成器.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：平面直角坐标系
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-平面直角坐标系.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：函数的概念
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-函数的概念.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：正比例函数 $y=kx$
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-正比例函数-y-kx.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：一次函数 $y=kx+b$
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-一次函数-y-kx-b.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：一次函数与方程/不等式的关系
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-一次函数与方程-不等式的关系.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：数据收集方法（全面调查 vs 抽样调查）
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-数据收集方法-全面调查-vs-抽样调查.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：频数与频率
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-频数与频率.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：统计图表
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-统计图表.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：平均数（算术平均数与加权平均数）
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-平均数-算术平均数与加权平均数.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-数学：中位数与众数
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/math-中位数与众数.md, wiki/log.md, wiki/encyclopedia.md
