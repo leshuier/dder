@@ -402,3 +402,155 @@
 ## [2026-07-26] ingest | 百科 | concept-数学：中位数与众数
 - actor: hermes
 - 更新: wiki/domains/01-school/concepts/math-中位数与众数.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-生物：生命的基本特征
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/bio-生命的基本特征.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-生物：细胞结构与功能
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/bio-细胞结构与功能.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-生物：细胞分裂与生长
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/bio-细胞分裂与生长.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-生物：生物分类
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/bio-生物分类.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-生物：植物三大作用
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/bio-植物三大作用.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-生物：人体消化系统
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/bio-人体消化系统.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-生物：人体循环系统
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/bio-人体循环系统.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-生物：人体呼吸系统
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/bio-人体呼吸系统.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-生物：神经系统与反射
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/bio-神经系统与反射.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-生物：传染病与免疫
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/bio-传染病与免疫.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-地理：地球与地球仪
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/geo-地球与地球仪.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-地理：地图三要素
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/geo-地图三要素.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-地理：陆地和海洋
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/geo-陆地和海洋.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-地理：天气与气候
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/geo-天气与气候.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-地理：世界人口
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/geo-世界人口.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-地理：中国地理概况
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/geo-中国地理概况.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-地理：中国气候
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/geo-中国气候.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-地理：中国自然资源
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/geo-中国自然资源.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-地理：中国经济发展
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/geo-中国经济发展.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-地理：世界区域地理
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/geo-世界区域地理.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-历史：史前时期
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/hist-史前时期.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-历史：夏商周
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/hist-夏商周.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-历史：秦统一中国
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/hist-秦统一中国.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-历史：秦汉时期
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/hist-秦汉时期.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-历史：三国两晋南北朝
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/hist-三国两晋南北朝.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-历史：隋唐时期
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/hist-隋唐时期.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-历史：宋元时期
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/hist-宋元时期.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-历史：明清时期
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/hist-明清时期.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-历史：中国近代史开端
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/hist-中国近代史开端.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-历史：辛亥革命与新文化运动
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/hist-辛亥革命与新文化.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-化学：物质的变化与性质
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chem-物质的变化与性质.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-化学：空气与氧气
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chem-空气与氧气.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-化学：水与溶液
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chem-水与溶液.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-化学：碳和碳的氧化物
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chem-碳和碳的氧化物.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-化学：金属与金属材料
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chem-金属与金属材料.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-化学：酸碱盐
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chem-酸碱盐.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-化学：化学方程式与计算
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chem-化学方程式与计算.md, wiki/log.md, wiki/encyclopedia.md
+
+## [2026-07-26] ingest | 百科 | concept-化学：微粒构成物质
+- actor: hermes
+- 更新: wiki/domains/01-school/concepts/chem-微粒构成物质.md, wiki/log.md, wiki/encyclopedia.md

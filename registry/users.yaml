@@ -20,6 +20,15 @@ users:
       feishu_open_id: ""
     visibility_default: private
 
+  - id: leshui
+    display_name: 乐水
+    wiki_person: null
+    forgejo_username: leshui
+    roles: [parent, admin]
+    channels:
+      feishu_open_id: "ou_86d410ce95d174358e5f30955ada93dc"
+    visibility_default: family
+
   - id: parent
     display_name: 家长
     wiki_person: null
