@@ -513,7 +513,8 @@
 |------|------|
 | [encyclopedia.md](encyclopedia.md) | **百科总索引** |
 | [README.md](domains/01-school/README.md) | 学校域入口 |
-| [reading-guides.md](domains/01-school/reading-guides.md) | 名著导读索引 |
+| [reading-guides.md](domains/01-school/reading-guides.md) | 名著导读索引（含12部中考快速备考） |
+| [reading-quickref/README.md](domains/01-school/reading-quickref/README.md) | 中考12部名著快速备考（故事速览+考点） |
 | [textbooks-catalog.md](domains/01-school/textbooks-catalog.md) | 18 科教材 |
 | [supplementary-catalog.md](domains/01-school/supplementary-catalog.md) | D:\data + 点豆 |
 | [GUIDE-interaction.md](domains/01-school/GUIDE-interaction.md) | AI 快捷指令 |

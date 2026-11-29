@@ -554,3 +554,9 @@
 ## [2026-07-26] ingest | 百科 | concept-化学：微粒构成物质
 - actor: hermes
 - 更新: wiki/domains/01-school/concepts/chem-微粒构成物质.md, wiki/log.md, wiki/encyclopedia.md
+## [2026-07-21] import | 中考12部名著快速备考
+- actor: hermes
+- 来源: D:\data\reading-quickref\
+- 归入: wiki/domains/01-school/reading-quickref/（12部中考名著，含故事速览+四层框架考点）
+- 更新: wiki/domains/01-school/reading-guides.md, wiki/index.md
+
