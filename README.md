@@ -38,6 +38,16 @@ Forgejo Issue = 可选工单，**不是**记忆事实源。
 
 **版本**：英语 **外研版-new**；语文/历史/道法 **统编**；其余主科 **人教**。
 
+## 相关仓库与上下文
+
+| 仓库 / 路径 | 用途 |
+|------|------|
+| `../work-family`（本机 `/home/test/code/work-family`） | 个人资料 / 教材 / 方案总库；乐园总宗旨见 `docs/dder-games-mission.md`，各馆方案见 `docs/plans/`，教材图谱在 `jiaocai-wiki/` |
+| `playground/dder-games/` | 婵咪媛咪乐园静态小游戏（独立仓 `leshuier/dder-games`），push 即发布 |
+
+- 分工：**work-family = 原始资料/教材/规划**；**dder = Knowledge SoT + Memory**；**dder-games = 互动游戏实现**
+- 改游戏或新增专题前，先对齐 `work-family/docs/dder-games-mission.md` 的专题清单与成功标准
+
 ## 常用命令
 
 ```bash

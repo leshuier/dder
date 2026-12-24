@@ -18,6 +18,18 @@
 | `.hermes.md` | Hermes 飞书 Gateway 行为 |
 | `skills/dder-wiki/SKILL.md` | Hermes skill 命令 |
 
+## 相关仓库与上下文
+
+| 路径（本机） | 角色 |
+|------|------|
+| `/home/test/code/work-family` | 个人资料 / 教材 / 方案总库。**乐园宗旨**：`docs/dder-games-mission.md`（2026-12-15 教育讨论沉淀）；各馆方案：`docs/plans/`；教材知识图谱：`jiaocai-wiki/`（独立仓）；教材照片：`jiaocai/` |
+| `playground/dder-games/` | 婵咪媛咪乐园静态小游戏实现（独立仓 `leshuier/dder-games`），push `main` 即发布；页脚标专题类型 |
+| 本仓其余部分 | Knowledge SoT + Memory + 飞书/Hermes；**不要**把 work-family 的教材 PDF / 照片 / 大文件复制进本仓 |
+
+- 改游戏 / 列新专题前，先读 `work-family/docs/dder-games-mission.md` 的专题清单与成功标准
+- 三处边界：**work-family = 原始资料与规划；dder = Knowledge/Memory；dder-games = 互动实现**
+- 本机路径仅作上下文；文档里不要写死隐私绝对路径
+
 ## Git / 隐私
 
 - **允许**在本仓 `git commit` / `push`（用户要求时）
