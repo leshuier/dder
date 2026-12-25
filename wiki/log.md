@@ -560,3 +560,15 @@
 - 归入: wiki/domains/01-school/reading-quickref/（12部中考名著，含故事速览+四层框架考点）
 - 更新: wiki/domains/01-school/reading-guides.md, wiki/index.md
 
+
+## [2026-12-25] ingest | 百科 | concept-物理：力、质量、惯性与概念边界
+- person: shared
+- actor: opencode
+- source: https://chat.deepseek.com/share/omq9i3eham7ks3y9uv
+- 更新: wiki/domains/01-school/concepts/physics-力-质量-惯性概念边界.md（新建）, wiki/domains/01-school/concepts/physics-力与运动.md, wiki/domains/01-school/concepts/physics-质量和密度.md, wiki/encyclopedia.md, wiki/index.md, wiki/log.md
+
+## [2026-12-25] ingest | 百科 | concept-物理：受力分析与施力方（压力 vs 重力）
+- person: shared
+- actor: opencode
+- source: https://chat.deepseek.com/share/i0cpwdgywlsf1dudw0
+- 更新: wiki/domains/01-school/concepts/physics-受力分析与施力方.md（新建）, wiki/domains/01-school/concepts/physics-力与运动.md, wiki/domains/01-school/concepts/physics-压强.md, wiki/domains/01-school/concepts/physics-力-质量-惯性概念边界.md, wiki/encyclopedia.md, wiki/index.md, wiki/log.md

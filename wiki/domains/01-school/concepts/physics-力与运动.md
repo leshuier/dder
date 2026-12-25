@@ -5,8 +5,8 @@ domain: school
 tags: ["物理", "人教版", "八年级"]
 confidence: 练习中
 created: 2026-07-26
-updated: 2026-07-26
-related: []
+updated: 2026-12-25
+related: ["physics-力-质量-惯性概念边界.md", "physics-受力分析与施力方.md"]
 sources: []
 ---
 
@@ -23,3 +23,5 @@ sources: []
 ## 关联
 
 - 错题：[[../../people/婵咪/mistakes/_index.md]]
+- 概念边界：[[physics-力-质量-惯性概念边界.md]]
+- 受力分析：[[physics-受力分析与施力方.md]]

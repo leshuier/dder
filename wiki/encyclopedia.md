@@ -3,7 +3,7 @@ title: 成长百科
 type: catalog
 domain: school
 tags: [百科, 索引]
-updated: 2026-07-11
+updated: 2026-12-25
 ---
 
 # 成长百科
@@ -102,6 +102,8 @@ updated: 2026-07-11
 | 物理：压强 | [[domains/01-school/concepts/physics-压强.md]] | 2026-07-26 |
 | 物理：力与运动 | [[domains/01-school/concepts/physics-力与运动.md]] | 2026-07-26 |
 | 物理：质量和密度 | [[domains/01-school/concepts/physics-质量和密度.md]] | 2026-07-26 |
+| 物理：力、质量、惯性与概念边界 | [[domains/01-school/concepts/physics-力-质量-惯性概念边界.md]] | 2026-12-25 |
+| 物理：受力分析与施力方（压力 vs 重力） | [[domains/01-school/concepts/physics-受力分析与施力方.md]] | 2026-12-25 |
 | 物理：透镜成像 | [[domains/01-school/concepts/physics-透镜成像.md]] | 2026-07-26 |
 | 物理：光现象 | [[domains/01-school/concepts/physics-光现象.md]] | 2026-07-26 |
 | 物理：物态变化 | [[domains/01-school/concepts/physics-物态变化.md]] | 2026-07-26 |
